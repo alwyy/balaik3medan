@@ -1517,10 +1517,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 reportContentWrap.innerHTML = `
                     <div class="empty-report-card" id="emptyReportState">
                         <h3>Data Laporan Belum Dipublikasikan</h3>
-                        <p>
-                            Belum ada data capaian kinerja yang dipush dari CMS untuk ${tipe === 'tahunan' ? 'Tahun ' + tahun : 'Bulan ' + bulan + '/' + tahun}.
-                            Data akan otomatis terhubung dan tampil di sini begitu dipublikasikan melalui CMS.
-                        </p>
                     </div>
                 `;
             }

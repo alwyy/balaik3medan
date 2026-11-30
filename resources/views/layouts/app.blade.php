@@ -13,9 +13,9 @@
     <meta name="darkreader-lock" content="true">
 
     <!-- Favicon / Web Icon -->
-    <link rel="icon" type="image/png" href="{{ asset('assets/logokemnaker.png') }}">
-    <link rel="shortcut icon" type="image/png" href="{{ asset('assets/logokemnaker.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('assets/logokemnaker.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('assets/logokemnaker_blue.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('assets/logokemnaker_blue.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/logokemnaker_blue.png') }}">
 
     <!-- CSS Utama -->
     <link rel="stylesheet" href="{{ asset('style.css') }}?v={{ file_exists(public_path('style.css')) ? filemtime(public_path('style.css')) : time() }}">
@@ -99,7 +99,7 @@
 
             <!-- TENTANG KAMI -->
             <div class="dropdown">
-                <a href="#" class="nav-link drop-btn {{ in_array($activePage ?? '', ['about', 'tugas-fungsi', 'struktur']) ? 'active' : '' }}">Tentang Kami ▾</a>
+                <a href="#" class="nav-link drop-btn {{ in_array($activePage ?? '', ['about', 'tugas-fungsi', 'struktur']) ? 'active' : '' }}">Tentang Kami <span class="nav-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a>
                 <div class="dropdown-menu">
                     <a href="{{ url('/#about') }}">Profil Balai K3</a>
                     <a href="{{ url('tugas-fungsi') }}">Tugas &amp; Fungsi</a>
@@ -109,7 +109,7 @@
 
             <!-- PELAYANAN PUBLIK -->
             <div class="dropdown">
-                <a href="#" class="nav-link drop-btn {{ in_array($activePage ?? '', ['maklumat', 'standar', 'jadwal', 'jenis', 'layanan']) ? 'active' : '' }}">Pelayanan Publik ▾</a>
+                <a href="#" class="nav-link drop-btn {{ in_array($activePage ?? '', ['maklumat', 'standar', 'jadwal', 'jenis', 'layanan']) ? 'active' : '' }}">Pelayanan Publik <span class="nav-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a>
                 <div class="dropdown-menu">
                     <a href="{{ url('maklumat') }}">Maklumat Pelayanan</a>
                     <a href="{{ url('standar') }}">Standar Pelayanan</a>
@@ -120,7 +120,7 @@
 
             <!-- INFORMASI -->
             <div class="dropdown">
-                <a href="#" class="nav-link drop-btn {{ in_array($activePage ?? '', ['galeri', 'capaian-kinerja']) ? 'active' : '' }}">Informasi ▾</a>
+                <a href="#" class="nav-link drop-btn {{ in_array($activePage ?? '', ['galeri', 'capaian-kinerja']) ? 'active' : '' }}">Informasi <span class="nav-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a>
                 <div class="dropdown-menu">
                     <a href="{{ url('galeri') }}">Galeri Kegiatan</a>
                     <a href="{{ url('capaian-kinerja') }}">Capaian Kinerja</a>
@@ -129,6 +129,9 @@
 
             <!-- KONTAK -->
             <a href="{{ url('/#contact') }}" class="nav-link">Kontak</a>
+
+            <!-- PENGADUAN -->
+            <a href="https://tinyurl.com/FormPengaduanBalaiK3Medan" target="_blank" rel="noopener noreferrer" class="nav-link">Pengaduan</a>
 
         </nav>
 
@@ -226,7 +229,7 @@
                     </li>
                 </ul>
 
-                <a href="https://bit.ly/Pengaduan_BK3Medan" target="_blank" rel="noopener noreferrer" class="footer-pengaduan-btn">
+                <a href="https://tinyurl.com/FormPengaduanBalaiK3Medan" target="_blank" rel="noopener noreferrer" class="footer-pengaduan-btn">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                         <polyline points="14 2 14 8 20 8"/>

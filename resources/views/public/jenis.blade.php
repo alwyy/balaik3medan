@@ -543,6 +543,25 @@ $tglFormal = date('j') . ' ' . ($bulanIndo[(int)date('n')] ?? date('F')) . ' ' .
     .service-card-item {
         padding: 20px 18px;
     }
+
+    .services-cta-box {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 22px 18px;
+        gap: 18px;
+    }
+
+    .services-cta-btn {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 11px 12px;
+        font-size: 12px;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
 }
 </style>
 

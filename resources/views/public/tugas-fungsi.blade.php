@@ -6,6 +6,8 @@
     max-width: 1200px;
     margin: auto;
     padding: 35px 20px 60px;
+    position: relative;
+    z-index: 2;
 }
 
 /* ==========================================================================
@@ -306,9 +308,80 @@
         font-size: 13px;
     }
 }
+
+/* =========================================================
+   ABSTRACT DECORATION FIX
+   ========================================================= */
+
+.subpage-decor-wrapper {
+    position: relative;
+    overflow: clip;
+    isolation: isolate;
+}
+
+.subpage-decor {
+    position: absolute;
+    width: 420px;
+    height: auto;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.045;
+}
+
+.subpage-decor-img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Dekorasi kiri atas */
+.decor-top-left {
+    top: 80px;
+    left: -230px;
+}
+
+/* Dekorasi kanan bawah */
+.decor-bottom-right {
+    right: -230px;
+    bottom: 0;
+}
+
+/* Pastikan konten berada di atas dekorasi */
+.tugas-wrapper {
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 768px) {
+    .subpage-decor {
+        width: 280px;
+        opacity: 0.035;
+    }
+
+    .decor-top-left {
+        left: -160px;
+        top: 100px;
+    }
+
+    .decor-bottom-right {
+        right: -160px;
+        bottom: 0;
+    }
+}
 </style>
 
-<div class="tugas-wrapper">
+<div class="subpage-decor-wrapper">
+
+    <!-- DEKORASI LINE ABSTRACT (KIRI ATAS & KANAN BAWAH) -->
+    <div class="subpage-decor decor-top-left" aria-hidden="true">
+        <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="subpage-decor-img">
+    </div>
+
+    <div class="subpage-decor decor-bottom-right" aria-hidden="true">
+        <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="subpage-decor-img">
+    </div>
+
+    <div class="tugas-wrapper">
 
     <!-- ==========================================================================
          BAGIAN ATAS: TUGAS DAN FUNGSI UTAMA
@@ -482,5 +555,6 @@
         &copy; 2026 Balai Keselamatan dan Kesehatan Kerja Medan &mdash; Kementerian Ketenagakerjaan RI
     </div>
 
+</div>
 </div>
 @endsection

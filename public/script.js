@@ -398,11 +398,17 @@ document.addEventListener("DOMContentLoaded", function () {
             zoom: window.innerWidth <= 768 ? 5 : 6
         };
 
-        // 2. Inisialisasi Peta Leaflet Resmi 9 Provinsi Wilayah Kerja
+        // 2. Inisialisasi Peta Leaflet Resmi 9 Provinsi Wilayah Kerja (nonaktif saat awal dibuka)
+        let isMapActive = false;
         const map = L.map("wilayah-map", {
             center: defaultView.center,
             zoom: defaultView.zoom,
-            scrollWheelZoom: false, // Aman dari scroll-trap, aktif saat kursor di area peta
+            dragging: false,
+            touchZoom: false,
+            doubleClickZoom: false,
+            scrollWheelZoom: false,
+            boxZoom: false,
+            keyboard: false,
             zoomControl: true,
             attributionControl: false
         });
@@ -438,10 +444,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const markers = {};
         const provinceButtons = document.querySelectorAll(".wilayah-item[data-province]");
 
-        // Di desktop: aktifkan scrollWheelZoom saat mouse di dalam peta, matikan saat keluar
+        // Di desktop: aktifkan scrollWheelZoom saat mouse di dalam peta hanya jika peta sedang aktif
         if (mapWrap) {
             mapWrap.addEventListener("mouseenter", () => {
-                map.scrollWheelZoom.enable();
+                if (isMapActive) {
+                    map.scrollWheelZoom.enable();
+                }
             });
             mapWrap.addEventListener("mouseleave", () => {
                 map.scrollWheelZoom.disable();
@@ -465,7 +473,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // 3. Buat Markers untuk 9 Provinsi Resmi
         Object.keys(provinces).forEach(key => {
             const data = provinces[key];
-            const icon = createMarkerIcon(data.isPusat, key === "sumut");
+            const icon = createMarkerIcon(data.isPusat, false);
             const marker = L.marker(data.coords, { icon: icon })
                 .bindPopup(createPopupContent(data), { offset: [0, -10], closeButton: true });
 
@@ -516,12 +524,37 @@ document.addEventListener("DOMContentLoaded", function () {
         provinceButtons.forEach(btn => {
             btn.addEventListener("click", function () {
                 const key = this.getAttribute("data-province");
+                setMapInteractive(true);
                 setActiveProvince(key, true);
             });
         });
 
-        // Tombol Reset Tampilan Peta
+        // Tombol Reset Tampilan Peta sekaligus Switch Aktif/Nonaktif Peta
         const btnReset = document.getElementById("btnResetMap");
+        const setMapInteractive = (active) => {
+            isMapActive = active;
+            const handlers = ["dragging", "touchZoom", "doubleClickZoom", "boxZoom", "keyboard"];
+            handlers.forEach((h) => {
+                if (map[h]) {
+                    active ? map[h].enable() : map[h].disable();
+                }
+            });
+            if (!active) {
+                map.scrollWheelZoom.disable();
+            }
+            if (btnReset) {
+                btnReset.classList.toggle("is-active", active);
+                btnReset.setAttribute("aria-pressed", active ? "true" : "false");
+                const label = btnReset.querySelector("span");
+                if (label) {
+                    label.textContent = active ? "Reset" : "Aktifkan";
+                }
+            }
+        };
+
+        // Pastikan peta nonaktif saat awal dibuka
+        setMapInteractive(false);
+
         if (btnReset) {
             btnReset.addEventListener("click", function () {
                 map.closePopup();
@@ -535,15 +568,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 });
 
                 map.flyTo(defaultView.center, defaultView.zoom, { duration: 1.2 });
+                setMapInteractive(!isMapActive);
             });
         }
 
         // Ukuran render peta & setup awal
         setTimeout(() => {
             map.invalidateSize();
-            if (markers["sumut"]) {
-                markers["sumut"].openPopup();
-            }
         }, 400);
 
         setTimeout(() => map.invalidateSize(), 1000);
