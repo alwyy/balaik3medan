@@ -13,9 +13,9 @@
     <meta name="darkreader-lock" content="true">
 
     <!-- Favicon / Web Icon -->
-    <link rel="icon" type="image/png" href="{{ asset('assets/logokemnaker.png') }}">
-    <link rel="shortcut icon" type="image/png" href="{{ asset('assets/logokemnaker.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('assets/logokemnaker.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('assets/logokemnaker_blue.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('assets/logokemnaker_blue.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/logokemnaker_blue.png') }}">
 
     <!-- CSS Utama -->
     <link rel="stylesheet" href="{{ asset('style.css') }}?v={{ file_exists(public_path('style.css')) ? filemtime(public_path('style.css')) : time() }}">
@@ -28,10 +28,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- GSAP 3.12.5, ScrollTrigger & Flip (GreenSock) -->
+    <!-- GSAP 3.12.5 & ScrollTrigger (GreenSock) -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
+
+    <!-- Lenis Smooth Scroll 1.1.20 (Darkroom Engineering) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 
     <!-- Motion.dev (MIT) - Animation Library -->
     <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
@@ -69,7 +72,7 @@
 <a href="#main-content" class="skip-link">Loncat ke konten utama</a>
 
 <!-- NAVBAR -->
-<header class="navbar {{ empty($isHome) ? 'scrolled subpage-nav' : '' }}" id="navbar" role="banner">
+<header class="navbar {{ empty($isHome) ? 'subpage-nav' : '' }}" id="navbar" role="banner">
     <div class="container">
 
         <!-- LOGO -->
@@ -96,7 +99,7 @@
 
             <!-- TENTANG KAMI -->
             <div class="dropdown">
-                <a href="#" class="nav-link drop-btn {{ in_array($activePage ?? '', ['about', 'tugas-fungsi', 'struktur']) ? 'active' : '' }}">Tentang Kami ▾</a>
+                <a href="#" class="nav-link drop-btn {{ in_array($activePage ?? '', ['about', 'tugas-fungsi', 'struktur']) ? 'active' : '' }}">Tentang Kami <span class="nav-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a>
                 <div class="dropdown-menu">
                     <a href="{{ url('/#about') }}">Profil Balai K3</a>
                     <a href="{{ url('tugas-fungsi') }}">Tugas &amp; Fungsi</a>
@@ -106,7 +109,7 @@
 
             <!-- PELAYANAN PUBLIK -->
             <div class="dropdown">
-                <a href="#" class="nav-link drop-btn {{ in_array($activePage ?? '', ['maklumat', 'standar', 'jadwal', 'jenis', 'layanan']) ? 'active' : '' }}">Pelayanan Publik ▾</a>
+                <a href="#" class="nav-link drop-btn {{ in_array($activePage ?? '', ['maklumat', 'standar', 'jadwal', 'jenis', 'layanan']) ? 'active' : '' }}">Pelayanan Publik <span class="nav-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a>
                 <div class="dropdown-menu">
                     <a href="{{ url('maklumat') }}">Maklumat Pelayanan</a>
                     <a href="{{ url('standar') }}">Standar Pelayanan</a>
@@ -117,7 +120,7 @@
 
             <!-- INFORMASI -->
             <div class="dropdown">
-                <a href="#" class="nav-link drop-btn {{ in_array($activePage ?? '', ['galeri', 'capaian-kinerja']) ? 'active' : '' }}">Informasi ▾</a>
+                <a href="#" class="nav-link drop-btn {{ in_array($activePage ?? '', ['galeri', 'capaian-kinerja']) ? 'active' : '' }}">Informasi <span class="nav-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a>
                 <div class="dropdown-menu">
                     <a href="{{ url('galeri') }}">Galeri Kegiatan</a>
                     <a href="{{ url('capaian-kinerja') }}">Capaian Kinerja</a>
@@ -127,15 +130,16 @@
             <!-- KONTAK -->
             <a href="{{ url('/#contact') }}" class="nav-link">Kontak</a>
 
+            <!-- PENGADUAN -->
+            <a href="https://tinyurl.com/FormPengaduanBalaiK3Medan" target="_blank" rel="noopener noreferrer" class="nav-link">Pengaduan</a>
+
         </nav>
 
     </div>
 </header>
 
 <!-- MAIN CONTENT WRAPPER -->
-<main id="main-content" role="main">
-    @yield('content')
-</main>
+<main id="main-content" role="main">@yield('content')</main>
 
 <!-- FOOTER RESMI BALAI K3 MEDAN -->
 <footer class="site-footer {{ empty($isHome) ? 'subpage-footer' : 'home-footer' }}" role="contentinfo">
@@ -225,7 +229,7 @@
                     </li>
                 </ul>
 
-                <a href="https://bit.ly/Pengaduan_BK3Medan" target="_blank" rel="noopener noreferrer" class="footer-pengaduan-btn">
+                <a href="https://tinyurl.com/FormPengaduanBalaiK3Medan" target="_blank" rel="noopener noreferrer" class="footer-pengaduan-btn">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                         <polyline points="14 2 14 8 20 8"/>

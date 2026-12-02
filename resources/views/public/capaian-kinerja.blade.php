@@ -1,35 +1,43 @@
 @extends('layouts.app')
 
 @section('content')
-﻿<?php
+<?php
 /**
  * Capaian Kinerja & Sasaran Strategis - Balai K3 Medan
- * Desain Resmi Pemerintahan (Clean, Authoritative & Monochromatic Navy)
- * Tanpa kesimpulan objek buatan, warna tidak variatif/berlebihan, dan tanpa ruang kosong.
+ * Desain Resmi Pemerintahan (Clean, Authoritative, Minimalist Navy)
+ * Bebas Data Dummy - Seluruh opsi dan konten dinamis 100% terhubung ke data riil yang dipush dari CMS.
+ * Pengurangan icon berlebih: Tipografi resmi, data-first, dan responsif di semua perangkat.
  */
 
-$meta = $kinerja['meta'] ?? [
-    'tahun' => 2026,
-    'periode_laporan' => 'Januari 2026'
-];
-$summary = $summary ?? [];
-$kpiList = $kpi ?? [];
-$sasaranList = $sasaran ?? [];
-$sebaran = $sebaran ?? [];
-$companies = $companies ?? [];
+$meta = $bundle['meta'] ?? [];
+$activeReport = $report ?? null;
+$options = $options ?? [];
 
-// Helper inline SVG icons & badge Rupiah untuk KPI agar pasti muncul dan konsisten
-$kpiSvgIcons = [
-    'pnbp' => '<span style="font-size: 14px; font-weight: 800; font-family: var(--font-title, \'Montserrat\', sans-serif); letter-spacing: -0.02em; line-height: 1;">Rp</span>',
-    'perusahaan' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>',
-    'peserta' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-    'sosialisasi' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m9 8 2 2 4-4"/></svg>'
-];
+$hasMonthly = !empty($options['has_monthly']);
+$hasYearly = !empty($options['has_yearly']);
+$monthlyYears = $options['monthly_years'] ?? [];
+$monthlyMap = $options['monthly_map'] ?? [];
+$yearlyYears = $options['yearly_years'] ?? [];
+$yearlyMap = $options['yearly_map'] ?? [];
+
+$currentTipe = $activeTipe ?? ($options['default_tipe'] ?? 'bulanan');
+$currentTahun = (int)($activeTahun ?? ($options['default_tahun'] ?? 2026));
+$currentBulan = (string)($activeBulan ?? ($options['default_bulan'] ?? '01'));
+
+$availableMonthsForCurrentYear = $monthlyMap[$currentTahun] ?? [];
+
+$periodeLabel = $activeReport['periode_label'] ?? ($currentTipe === 'tahunan' ? 'Tahun ' . $currentTahun : 'Periode Laporan');
+$badgePeriode = $activeReport['badge_periode'] ?? ($currentTipe === 'tahunan' ? 'Laporan Tahunan' : 'Laporan Bulanan');
+$summary = $activeReport['ringkasan_eksekutif'] ?? [];
+$kpiList = $activeReport['kpi_utama'] ?? [];
+$sasaranList = $activeReport['sasaran_strategis'] ?? [];
+$sebaran = $activeReport['sebaran_peserta_webinar'] ?? [];
+$companies = $activeReport['perusahaan_mitra'] ?? [];
 ?>
 
 <style>
 /* ==========================================================================
-   HALAMAN CAPAIAN KINERJA (TEMA RESMI PEMERINTAHAN - MONOKROMATIK NAVY)
+   HALAMAN CAPAIAN KINERJA - DATA-FIRST RESMI (MINIMALIS & RESPONTIF)
    ========================================================================== */
 .capaian-page-wrap {
     background: var(--color-bg, #f8fafc);
@@ -40,19 +48,18 @@ $kpiSvgIcons = [
     overflow: hidden;
 }
 
-/* Dekorasi Garis Abstrak K3 (Kiri Atas & Kanan Bawah) */
+/* Dekorasi Garis Halus K3 (Kiri Atas & Kanan Bawah) */
 .capaian-decor {
     position: absolute;
     pointer-events: none;
     z-index: 1;
     user-select: none;
-    opacity: 0.12;
-    transition: opacity 0.3s ease;
+    opacity: 0.08;
 }
 
 .capaian-decor.decor-top-left {
-    top: -40px;
-    left: -70px;
+    top: -50px;
+    left: -80px;
     width: 440px;
     max-width: 36vw;
     height: auto;
@@ -60,8 +67,8 @@ $kpiSvgIcons = [
 }
 
 .capaian-decor.decor-bottom-right {
-    bottom: -60px;
-    right: -80px;
+    bottom: -70px;
+    right: -90px;
     width: 500px;
     max-width: 40vw;
     height: auto;
@@ -82,35 +89,35 @@ $kpiSvgIcons = [
     z-index: 2;
 }
 
-/* HEADER SECTION */
+/* ==========================================================================
+   HEADER SECTION (MINIMALIST)
+   ========================================================================== */
 .capaian-header {
     text-align: center;
-    max-width: 820px;
-    margin: 0 auto 30px;
+    max-width: 840px;
+    margin: 0 auto 26px;
 }
 
 .capaian-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
+    display: inline-block;
     background: rgba(9, 55, 125, 0.06);
     border: 1px solid rgba(9, 55, 125, 0.16);
     color: var(--color-primary, #09377D);
     padding: 5px 14px;
     border-radius: 9999px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     margin-bottom: 12px;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     font-family: var(--font-title, 'Montserrat', sans-serif);
 }
 
 .capaian-title {
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 800;
     color: var(--color-primary, #09377D);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     margin-bottom: 10px;
     line-height: 1.25;
     font-family: var(--font-title, 'Montserrat', sans-serif);
@@ -120,53 +127,211 @@ $kpiSvgIcons = [
     font-size: 15px;
     color: var(--color-text-muted, #475569);
     line-height: 1.6;
-    margin: 0 auto 16px;
-    max-width: 720px;
+    margin: 0 auto;
+    max-width: 740px;
 }
 
-.capaian-meta-bar {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
+/* ==========================================================================
+   MENU FILTER PERIODE CMS: BULANAN & TAHUNAN (DINAMIS 100% SESUAI DATA)
+   ========================================================================== */
+.report-period-panel {
     background: #ffffff;
-    padding: 7px 18px;
-    border-radius: 9999px;
     border: 1px solid var(--color-border, #e2e8f0);
-    box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.03));
-    font-size: 13px;
-    color: var(--color-primary, #09377D);
-    font-weight: 600;
+    border-radius: var(--radius-xl, 14px);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    padding: 18px 22px;
+    margin-bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
-.capaian-meta-bar span {
+.report-period-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 12px;
+}
+
+/* Segmented Control untuk Tipe Laporan */
+.report-type-toggle {
+    display: inline-flex;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 10px;
+    gap: 4px;
+}
+
+.report-type-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    padding: 7px 18px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font-title, 'Montserrat', sans-serif);
+    transition: all 0.2s ease;
+    user-select: none;
     display: inline-flex;
     align-items: center;
     gap: 6px;
 }
 
-.capaian-meta-bar .divider {
-    color: #cbd5e1;
+.report-type-btn.active {
+    background: var(--color-primary, #09377D);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(9, 55, 125, 0.25);
+}
+
+.report-type-btn:hover:not(.active) {
+    color: var(--color-primary, #09377D);
+    background: rgba(9, 55, 125, 0.05);
+}
+
+.report-type-btn .count-tag {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 9999px;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.report-type-btn.active .count-tag {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+.report-cms-status {
+    font-size: 12.5px;
+    color: #64748b;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot-pulse {
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+/* Baris Selector Periode */
+.report-selectors-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.selector-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.selector-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-text-muted, #64748b);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.pills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.period-pill {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    padding: 6px 14px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.18s ease;
+    user-select: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.period-pill:hover {
+    border-color: #cbd5e1;
+    color: var(--color-primary, #09377D);
+    background: #ffffff;
+}
+
+.period-pill.active {
+    background: var(--color-primary, #09377D);
+    color: #ffffff;
+    border-color: var(--color-primary, #09377D);
+    box-shadow: 0 2px 6px rgba(9, 55, 125, 0.2);
+}
+
+/* Active Context Banner Bar */
+.report-active-bar {
+    background: #f8fafc;
+    border: 1px solid #edf2f7;
+    border-radius: 8px;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.active-bar-text {
+    color: #334155;
+}
+
+.active-bar-text strong {
+    color: var(--color-primary, #09377D);
+}
+
+.active-bar-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #64748b;
+    font-size: 12px;
 }
 
 /* ==========================================================================
-   KPI HIGHLIGHT CARDS (UNIFIED TONE - NO RAINBOW VARIATION)
+   KPI HIGHLIGHT CARDS (MURNI TIPOGRAFI, BEBAS ICON)
    ========================================================================== */
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
-    margin-bottom: 30px;
+    margin-bottom: 26px;
 }
 
 .kpi-card {
     background: #ffffff;
     border: 1px solid var(--color-border, #e2e8f0);
-    border-radius: var(--radius-lg, 14px);
-    padding: 20px 18px;
-    box-shadow: var(--shadow-sm, 0 2px 8px rgba(15, 23, 42, 0.03));
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border-radius: 12px;
+    padding: 22px 20px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -174,63 +339,47 @@ $kpiSvgIcons = [
 }
 
 .kpi-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(9, 55, 125, 0.08);
-}
-
-.kpi-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-}
-
-.kpi-icon-wrap {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(9, 55, 125, 0.06);
-    color: var(--color-primary, #09377D);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(9, 55, 125, 0.07);
+    border-color: #cbd5e1;
 }
 
 .kpi-label {
-    font-size: 12.5px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 700;
     color: var(--color-text-muted, #64748b);
     text-transform: uppercase;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
 }
 
 .kpi-value {
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 800;
     color: var(--color-primary, #09377D);
     line-height: 1.15;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
     font-family: var(--font-title, 'Montserrat', sans-serif);
     letter-spacing: -0.02em;
 }
 
 .kpi-desc {
     font-size: 12.5px;
-    color: var(--color-text-muted, #64748b);
-    line-height: 1.4;
+    color: #64748b;
+    line-height: 1.45;
     margin-top: auto;
 }
 
 /* ==========================================================================
-   CONTENT CARD WRAPPER
+   CONTENT BOX (BOX TITLES BEBAS DARI ICON)
    ========================================================================== */
 .content-box {
     background: #ffffff;
-    border-radius: var(--radius-xl, 16px);
+    border-radius: 14px;
     border: 1px solid var(--color-border, #e2e8f0);
-    box-shadow: var(--shadow-sm, 0 2px 8px rgba(15, 23, 42, 0.03));
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     padding: 26px 28px;
-    margin-bottom: 28px;
+    margin-bottom: 26px;
 }
 
 .box-title-wrap {
@@ -240,22 +389,17 @@ $kpiSvgIcons = [
     flex-wrap: wrap;
     gap: 12px;
     margin-bottom: 20px;
-    padding-bottom: 12px;
+    padding-bottom: 14px;
     border-bottom: 1px solid var(--color-border, #e2e8f0);
 }
 
 .box-title {
-    font-size: 18.5px;
+    font-size: 18px;
     font-weight: 700;
     color: var(--color-primary, #09377D);
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    margin: 0;
+    line-height: 1.3;
     font-family: var(--font-title, 'Montserrat', sans-serif);
-}
-
-.box-title svg {
-    color: var(--color-primary, #09377D);
 }
 
 .box-tag {
@@ -264,7 +408,7 @@ $kpiSvgIcons = [
     padding: 4px 10px;
     border-radius: 9999px;
     background: #f8fafc;
-    color: var(--color-text-muted, #475569);
+    color: #475569;
     border: 1px solid #e2e8f0;
 }
 
@@ -274,13 +418,13 @@ $kpiSvgIcons = [
 .targets-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
 }
 
 .target-item {
     background: #f8fafc;
     border: 1px solid var(--color-border, #e2e8f0);
-    border-radius: var(--radius-lg, 10px);
+    border-radius: 10px;
     padding: 16px 18px;
     transition: all 0.2s ease;
 }
@@ -288,7 +432,7 @@ $kpiSvgIcons = [
 .target-item:hover {
     border-color: #cbd5e1;
     background: #ffffff;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
 }
 
 .target-header {
@@ -300,30 +444,46 @@ $kpiSvgIcons = [
 }
 
 .target-title {
-    font-size: 15.5px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--color-primary, #09377D);
     margin-bottom: 2px;
 }
 
 .target-indicator {
-    font-size: 13.5px;
+    font-size: 13px;
     color: var(--color-text-body, #334155);
     font-weight: 500;
 }
 
 .target-badge {
     padding: 4px 10px;
-    border-radius: 9999px;
+    border-radius: 6px;
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+    display: inline-block;
     background: rgba(9, 55, 125, 0.06);
     color: var(--color-primary, #09377D);
     border: 1px solid rgba(9, 55, 125, 0.16);
+}
+
+.target-badge.badge-success {
+    background: rgba(16, 185, 129, 0.08);
+    color: #065f46;
+    border-color: rgba(16, 185, 129, 0.25);
+}
+
+.target-badge.badge-running {
+    background: rgba(9, 55, 125, 0.06);
+    color: var(--color-primary, #09377D);
+    border-color: rgba(9, 55, 125, 0.16);
+}
+
+.target-badge.badge-scheduled {
+    background: #f1f5f9;
+    color: #64748b;
+    border-color: #e2e8f0;
 }
 
 .progress-wrap {
@@ -340,7 +500,7 @@ $kpiSvgIcons = [
 }
 
 .progress-target-text {
-    color: var(--color-text-muted, #64748b);
+    color: #64748b;
 }
 
 .progress-realisasi-text {
@@ -359,24 +519,24 @@ $kpiSvgIcons = [
     height: 100%;
     border-radius: 9999px;
     background: var(--color-primary, #09377D);
-    transition: width 0.8s ease;
+    transition: width 0.6s ease;
 }
 
 .target-keterangan {
     font-size: 12.5px;
-    line-height: 1.4;
-    color: var(--color-text-muted, #64748b);
+    line-height: 1.45;
+    color: #64748b;
     padding-top: 6px;
     border-top: 1px dashed #e2e8f0;
     margin-top: 6px;
 }
 
 /* ==========================================================================
-   VISUALISASI PESERTA WEBINAR (SATU PANEL SEIMBANG - ZERO EMPTY SPACE)
+   SEBARAN PESERTA WEBINAR
    ========================================================================== */
 .analytics-panel {
     display: grid;
-    grid-template-columns: 320px 1fr;
+    grid-template-columns: 310px 1fr;
     gap: 32px;
     align-items: center;
 }
@@ -384,7 +544,7 @@ $kpiSvgIcons = [
 .chart-doughnut-wrap {
     position: relative;
     width: 100%;
-    height: 250px;
+    height: 240px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -408,18 +568,18 @@ $kpiSvgIcons = [
 }
 
 .center-lbl {
-    font-size: 11.5px;
-    color: var(--color-text-muted, #64748b);
-    font-weight: 600;
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     margin-top: 3px;
 }
 
 .category-breakdown-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
 .category-row {
@@ -446,9 +606,9 @@ $kpiSvgIcons = [
 }
 
 .cat-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 3px;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
     flex-shrink: 0;
 }
 
@@ -463,7 +623,7 @@ $kpiSvgIcons = [
 
 .cat-progress-bg {
     width: 100%;
-    height: 6px;
+    height: 5px;
     background: #e2e8f0;
     border-radius: 9999px;
     overflow: hidden;
@@ -475,7 +635,7 @@ $kpiSvgIcons = [
 }
 
 /* ==========================================================================
-   PERUSAHAAN MITRA TERLAYANI (RINGKAS & RAPI)
+   PERUSAHAAN TERLAYANI
    ========================================================================== */
 .companies-grid {
     display: grid;
@@ -486,9 +646,9 @@ $kpiSvgIcons = [
 .company-card {
     background: #ffffff;
     border: 1px solid var(--color-border, #e2e8f0);
-    border-radius: var(--radius-lg, 12px);
+    border-radius: 12px;
     padding: 18px;
-    box-shadow: var(--shadow-sm, 0 1px 4px rgba(15, 23, 42, 0.03));
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     display: flex;
     flex-direction: column;
@@ -496,7 +656,7 @@ $kpiSvgIcons = [
 
 .company-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(9, 55, 125, 0.07);
+    box-shadow: 0 6px 18px rgba(9, 55, 125, 0.06);
     border-color: #cbd5e1;
 }
 
@@ -508,37 +668,30 @@ $kpiSvgIcons = [
 }
 
 .company-logo-frame {
-    width: 54px;
-    height: 54px;
+    width: 48px;
+    height: 48px;
     background: #f8fafc;
     border: 1px solid var(--color-border, #e2e8f0);
-    border-radius: 10px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 6px;
+    padding: 5px;
     flex-shrink: 0;
     overflow: hidden;
-    position: relative;
-    transition: all 0.2s ease;
-}
-
-.company-card:hover .company-logo-frame {
-    background: #ffffff;
-    border-color: #cbd5e1;
 }
 
 .company-logo-img {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-    filter: grayscale(100%) opacity(0.7);
-    transition: filter 0.25s ease, transform 0.25s ease;
+    filter: grayscale(100%) opacity(0.75);
+    transition: filter 0.2s ease, transform 0.2s ease;
 }
 
 .company-card:hover .company-logo-img {
     filter: grayscale(0%) opacity(1);
-    transform: scale(1.05);
+    transform: scale(1.04);
 }
 
 .company-avatar-fallback {
@@ -547,17 +700,11 @@ $kpiSvgIcons = [
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 800;
     color: #64748b;
     background: #f1f5f9;
     border-radius: 6px;
-    transition: all 0.25s ease;
-}
-
-.company-card:hover .company-avatar-fallback {
-    color: var(--color-primary, #09377D);
-    background: #e2e8f0;
 }
 
 .company-title-info {
@@ -566,7 +713,7 @@ $kpiSvgIcons = [
 }
 
 .company-name {
-    font-size: 15.5px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--color-primary, #09377D);
     margin-bottom: 2px;
@@ -575,10 +722,7 @@ $kpiSvgIcons = [
 
 .company-bidang {
     font-size: 12.5px;
-    color: var(--color-text-muted, #64748b);
-    display: flex;
-    align-items: center;
-    gap: 5px;
+    color: #64748b;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -596,7 +740,7 @@ $kpiSvgIcons = [
     background: #f1f5f9;
     color: var(--color-primary, #09377D);
     border: 1px solid #e2e8f0;
-    padding: 2px 8px;
+    padding: 3px 8px;
     border-radius: 4px;
     font-size: 11.5px;
     font-weight: 600;
@@ -606,13 +750,10 @@ $kpiSvgIcons = [
     background: rgba(9, 55, 125, 0.06);
     color: var(--color-primary, #09377D);
     border: 1px solid rgba(9, 55, 125, 0.15);
-    padding: 2px 8px;
+    padding: 3px 8px;
     border-radius: 4px;
     font-size: 11.5px;
     font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
 }
 
 .company-details-table {
@@ -634,13 +775,10 @@ $kpiSvgIcons = [
 }
 
 .comp-detail-row .label {
-    width: 75px;
+    width: 65px;
     flex-shrink: 0;
     color: #64748b;
     font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 5px;
 }
 
 .comp-detail-row .val {
@@ -650,9 +788,37 @@ $kpiSvgIcons = [
 }
 
 /* ==========================================================================
+   EMPTY STATE (KETIKA PERIODE BELUM ADA DATA DARI CMS)
+   ========================================================================== */
+.empty-report-card {
+    background: #ffffff;
+    border: 1px dashed var(--color-border, #cbd5e1);
+    border-radius: 14px;
+    padding: 48px 24px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.empty-report-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-primary, #09377D);
+    margin: 0 0 8px;
+    font-family: var(--font-title, 'Montserrat', sans-serif);
+}
+
+.empty-report-card p {
+    font-size: 14px;
+    color: #64748b;
+    max-width: 540px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
    RESPONSIVE
    ========================================================================== */
-@media (max-width: 900px) {
+@media (max-width: 992px) {
     .analytics-panel {
         grid-template-columns: 1fr;
     }
@@ -664,9 +830,9 @@ $kpiSvgIcons = [
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
     .capaian-title {
-        font-size: 22px;
+        font-size: 24px;
     }
     .kpi-grid {
         grid-template-columns: 1fr;
@@ -674,8 +840,20 @@ $kpiSvgIcons = [
     .content-box {
         padding: 20px 16px;
     }
+    .report-period-panel {
+        padding: 16px 14px;
+    }
     .target-header {
         flex-direction: column;
+    }
+    .report-type-toggle {
+        width: 100%;
+    }
+    .report-type-btn {
+        flex: 1;
+        text-align: center;
+        padding: 8px 10px;
+        font-size: 13px;
     }
 }
 </style>
@@ -684,249 +862,319 @@ $kpiSvgIcons = [
 
     <!-- Dekorasi Garis Abstrak K3 (Kiri Atas & Kanan Bawah) -->
     <div class="capaian-decor decor-top-left" aria-hidden="true">
-        <img src="assets/decor_loop_navy.png" alt="" class="capaian-decor-img">
+        <img src="{{ asset('assets/decor_loop_navy.png') }}" alt="" class="capaian-decor-img">
     </div>
     <div class="capaian-decor decor-bottom-right" aria-hidden="true">
-        <img src="assets/decor_loop_navy.png" alt="" class="capaian-decor-img">
+        <img src="{{ asset('assets/decor_loop_navy.png') }}" alt="" class="capaian-decor-img">
     </div>
 
     <div class="capaian-container">
 
         <!-- HEADER SECTION -->
         <header class="capaian-header">
-            <h1 class="capaian-title"><?= htmlspecialchars($meta['title'] ?? 'Sasaran Strategis dan Indikator Kinerja Balai K3 Medan') ?></h1>
-            <p class="capaian-subtitle">
-                <?= htmlspecialchars($summary['deskripsi'] ?? 'Pelaksanaan kegiatan keselamatan dan kesehatan kerja serta realisasi pengujian lingkungan kerja Balai K3 Medan.') ?>
+            <h1 class="capaian-title" id="capaianTitleText">{{ $meta['title'] ?? 'Sasaran Strategis & Capaian Kinerja Balai K3 Medan' }}</h1>
+            <p class="capaian-subtitle" id="capaianDescText">
+                {{ $summary['deskripsi'] ?? 'Pelaksanaan kegiatan keselamatan dan kesehatan kerja serta realisasi pengujian lingkungan kerja Balai K3 Medan.' }}
             </p>
-            <div class="capaian-meta-bar">
-                <span>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    Periode: <strong><?= htmlspecialchars($meta['periode_laporan'] ?? 'Januari 2026') ?></strong>
-                </span>
-                <span class="divider">&bull;</span>
-                <span>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
-                    Regulasi: <strong>Permenaker No. 1/2022</strong>
-                </span>
-                <span class="divider">&bull;</span>
-                <span>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    Status: <strong>Data Terverifikasi</strong>
-                </span>
-            </div>
         </header>
 
-        <!-- KPI UTAMA (4 METRIC CARDS - UNIFIED NAVY COLORWAY) -->
-        <section class="kpi-grid" aria-label="Ringkasan Indikator Kinerja Utama">
-            <?php foreach ($kpiList as $item): 
-                $kpiId = $item['id'] ?? 'pnbp';
-                $svgIcon = $kpiSvgIcons[$kpiId] ?? $kpiSvgIcons['pnbp'];
-            ?>
-                <div class="kpi-card">
-                    <div class="kpi-top">
-                        <div class="kpi-icon-wrap">
-                            <?= $svgIcon ?>
-                        </div>
-                        <span class="kpi-label"><?= htmlspecialchars($item['label'] ?? '') ?></span>
-                    </div>
-                    <div class="kpi-value"><?= htmlspecialchars($item['format'] ?? number_format($item['nilai'] ?? 0)) ?></div>
-                    <div class="kpi-desc"><?= htmlspecialchars($item['keterangan'] ?? '') ?></div>
+        <!-- ==================================================================
+             MENU FILTER PERIODE CMS: MONTHLY REPORT & YEARLY REPORT
+             (OTOMATIS BERIKUT DATA YANG ADA / DIPUSH DARI CMS)
+             ================================================================== -->
+        <section class="report-period-panel" aria-label="Menu Periode Laporan Kinerja">
+            
+            <!-- Baris Atas: Toggle Tipe Laporan (Bulanan vs Tahunan) -->
+            <div class="report-period-top">
+                <div class="report-type-toggle" role="tablist">
+                    <button type="button" 
+                            class="report-type-btn {{ $currentTipe === 'bulanan' ? 'active' : '' }}" 
+                            data-type="bulanan" 
+                            id="btnTypeBulanan"
+                            role="tab"
+                            aria-selected="{{ $currentTipe === 'bulanan' ? 'true' : 'false' }}">
+                        <span>Laporan Bulanan</span>
+                        @if ($options['monthly_count'] ?? 0)
+                            <span class="count-tag">{{ $options['monthly_count'] }}</span>
+                        @endif
+                    </button>
+                    <button type="button" 
+                            class="report-type-btn {{ $currentTipe === 'tahunan' ? 'active' : '' }}" 
+                            data-type="tahunan" 
+                            id="btnTypeTahunan"
+                            role="tab"
+                            aria-selected="{{ $currentTipe === 'tahunan' ? 'true' : 'false' }}">
+                        <span>Laporan Tahunan</span>
+                        @if ($options['yearly_count'] ?? 0)
+                            <span class="count-tag">{{ $options['yearly_count'] }}</span>
+                        @endif
+                    </button>
                 </div>
-            <?php endforeach; ?>
-        </section>
 
-        <!-- SECTION 1: SASARAN STRATEGIS & TARGET VS REALISASI 2026 -->
-        <section class="content-box">
-            <div class="box-title-wrap">
-                <h2 class="box-title">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                    Sasaran Strategis & Target vs Realisasi Tahun <?= htmlspecialchars($meta['tahun'] ?? '2026') ?>
-                </h2>
-                <span class="box-tag">Perjanjian Kinerja Resmi</span>
-            </div>
-
-            <div class="targets-list">
-                <?php foreach ($sasaranList as $sas): 
-                    $targetVal = $sas['target'] ?? 0;
-                    $realVal = $sas['realisasi'] ?? 0;
-                    $persen = $sas['persen'] ?? 0;
-                    $barWidth = min(100, max(0, $persen));
-                ?>
-                    <article class="target-item">
-                        <div class="target-header">
-                            <div>
-                                <div class="target-title">
-                                    <?= htmlspecialchars($sas['sasaran'] ?? '') ?>
-                                </div>
-                                <div class="target-indicator">
-                                    <strong>Indikator:</strong> <?= htmlspecialchars($sas['indikator'] ?? '') ?>
-                                </div>
-                            </div>
-                            <span class="target-badge">
-                                <?php if ($persen >= 100): ?>
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>
-                                    <?= number_format($persen, 1) ?>% (Tercapai)
-                                <?php elseif ($persen > 0): ?>
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                                    <?= number_format($persen, 2) ?>% (Berjalan)
-                                <?php else: ?>
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                                    Terjadwal TW-II
-                                <?php endif; ?>
-                            </span>
-                        </div>
-
-                        <div class="progress-wrap">
-                            <div class="progress-meta">
-                                <span class="progress-target-text">
-                                    Target: <strong><?= number_format($targetVal) ?> <?= htmlspecialchars($sas['satuan'] ?? '') ?></strong>
-                                </span>
-                                <span class="progress-realisasi-text">
-                                    Realisasi: <strong><?= number_format($realVal) ?> <?= htmlspecialchars($sas['satuan'] ?? '') ?></strong>
-                                </span>
-                            </div>
-                            <div class="progress-bar-bg">
-                                <div class="progress-bar-fill" style="width: <?= $barWidth ?>%;"></div>
-                            </div>
-                        </div>
-
-                        <div class="target-keterangan">
-                            <?= htmlspecialchars($sas['keterangan'] ?? '') ?>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
-            </div>
-        </section>
-
-        <!-- SECTION 2: VISUALISASI PESERTA WEBINAR NASIONAL (PADAT, SEIMBANG & ZERO EMPTY SPACE) -->
-        <section class="content-box">
-            <div class="box-title-wrap">
-                <div>
-                    <h2 class="box-title">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-                        <?= htmlspecialchars($sebaran['judul'] ?? 'Rincian Peserta Webinar Nasional (Toolbox Meeting)') ?>
-                    </h2>
+                <div class="report-cms-status">
+                    <span class="status-dot-pulse"></span>
+                    <span>Format Laporan Terintegrasi</span>
                 </div>
-                <span class="box-tag">Total: <?= number_format($sebaran['total'] ?? 590) ?> Peserta Daring</span>
             </div>
 
-            <div class="analytics-panel">
-                <!-- Kolom Kiri: Doughnut Chart dengan Metric Angka di Tengah -->
-                <div class="chart-doughnut-wrap">
-                    <canvas id="chartSebaranPeserta"></canvas>
-                    <div class="chart-center-metric">
-                        <div class="center-num"><?= number_format($sebaran['total'] ?? 590) ?></div>
-                        <div class="center-lbl">Peserta</div>
+            <!-- Baris Selector: Tahun & Bulan (Opsi Dinamis Berdasarkan Data Riil) -->
+            <div class="report-selectors-row" id="reportSelectorsRow">
+                
+                <!-- Selector Tahun (Muncul jika ada tahun yang tersedia) -->
+                <div class="selector-group" id="yearSelectorGroup">
+                    <span class="selector-label">Tahun:</span>
+                    <div class="pills-container" id="yearPillsWrap">
+                        @php
+                            $activeYearsList = ($currentTipe === 'tahunan') ? $yearlyYears : $monthlyYears;
+                        @endphp
+                        @if (!empty($activeYearsList))
+                            @foreach ($activeYearsList as $thn)
+                                <button type="button" 
+                                        class="period-pill {{ $currentTahun === (int)$thn ? 'active' : '' }}" 
+                                        data-year="{{ $thn }}">
+                                    {{ $thn }}
+                                </button>
+                            @endforeach
+                        @else
+                            <span style="font-size: 12.5px; color: #94a3b8; font-style: italic;">Belum ada data tahun</span>
+                        @endif
                     </div>
                 </div>
 
-                <!-- Kolom Kanan: Rincian Lengkap Kategori dengan Bar Proporsional (Mengisi Ruang Rapi) -->
-                <div class="category-breakdown-list">
-                    <?php if (!empty($sebaran['kategori'])): ?>
-                        <?php foreach ($sebaran['kategori'] as $kat): 
-                            $barW = min(100, max(0, $kat['persen'] ?? 0));
-                            $color = $kat['warna'] ?? '#09377D';
-                        ?>
-                            <div class="category-row">
-                                <div class="cat-row-top">
-                                    <div class="cat-label-wrap">
-                                        <span class="cat-dot" style="background: <?= htmlspecialchars($color) ?>;"></span>
-                                        <span><?= htmlspecialchars($kat['label'] ?? '') ?></span>
-                                    </div>
-                                    <div class="cat-stat-nums">
-                                        <strong><?= number_format($kat['jumlah'] ?? 0) ?></strong> Orang
-                                        (<?= number_format($kat['persen'] ?? 0, 1) ?>%)
-                                    </div>
-                                </div>
-                                <div class="cat-progress-bg">
-                                    <div class="cat-progress-bar" style="width: <?= $barW ?>%; background: <?= htmlspecialchars($color) ?>;"></div>
-                                </div>
-                            </div>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
+                <!-- Selector Bulan (Hanya muncul pada mode Laporan Bulanan dan hanya untuk bulan yang ada datanya) -->
+                <div class="selector-group" id="monthSelectorGroup" style="{{ $currentTipe === 'tahunan' ? 'display: none;' : '' }}">
+                    <span class="selector-label">Bulan:</span>
+                    <div class="pills-container" id="monthPillsWrap">
+                        @if (!empty($availableMonthsForCurrentYear))
+                            @foreach ($availableMonthsForCurrentYear as $bId => $bData)
+                                <button type="button" 
+                                        class="period-pill {{ $currentBulan === (string)$bId ? 'active' : '' }}" 
+                                        data-month="{{ $bId }}">
+                                    {{ $bData['nama'] }}
+                                </button>
+                            @endforeach
+                        @else
+                            <span style="font-size: 12.5px; color: #94a3b8; font-style: italic;">Belum ada data bulan</span>
+                        @endif
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Active Context Banner Bar -->
+            <div class="report-active-bar">
+                <div class="active-bar-text">
+                    Menampilkan: <strong id="activePeriodLabel">{{ $periodeLabel }}</strong> &mdash; 
+                    <span id="activeBadgeLabel" style="color: #64748b;">{{ $badgePeriode }}</span>
+                </div>
+                <div class="active-bar-meta">
+                    <span>Regulasi: <strong>{{ $meta['regulasi'] ?? 'Permenaker No. 1/2022' }}</strong></span>
+                    <span>&bull;</span>
+                    <span>Status: <strong>Data Terverifikasi</strong></span>
                 </div>
             </div>
+
         </section>
 
-        <!-- SECTION 3: PERUSAHAAN MITRA TERLAYANI (RINGKAS & RAPI, TANPA PARAMETER) -->
-        <section class="content-box">
-            <div class="box-title-wrap">
-                <div>
-                    <h2 class="box-title">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M16 18h.01"/></svg>
-                        Perusahaan yang Telah Memperoleh Layanan Pengujian K3
-                    </h2>
-                </div>
-                <span class="box-tag">Total: <?= count($companies) ?> Perusahaan</span>
-            </div>
+        <!-- KONTENER KONTEN LAPORAN (ATAU EMPTY STATE JIKA BELUM ADA DATA) -->
+        <div id="reportContentWrap">
+            @if ($activeReport)
+                <!-- ==================================================================
+                     KPI HIGHLIGHT CARDS (MURNI TIPOGRAFI, BEBAS ICON)
+                     ================================================================== -->
+                <section class="kpi-grid" id="kpiGridContainer" aria-label="Ringkasan Indikator Kinerja Utama">
+                    @foreach ($kpiList as $item)
+                        <div class="kpi-card" data-kpi-id="{{ $item['id'] ?? '' }}">
+                            <div class="kpi-label">{{ $item['label'] ?? '' }}</div>
+                            <div class="kpi-value">{{ $item['format'] ?? number_format($item['nilai'] ?? 0) }}</div>
+                            <div class="kpi-desc">{{ $item['keterangan'] ?? '' }}</div>
+                        </div>
+                    @endforeach
+                </section>
 
-            <div class="companies-grid">
-                <?php foreach ($companies as $comp): 
-                    $logoUrl = $comp['resolved_logo'] ?? '';
-                    $domain = $comp['domain'] ?? '';
-                    $initials = $comp['initials'] ?? 'K3';
-                ?>
-                    <article class="company-card">
-                        <div class="company-header">
-                            <!-- Logo Box dengan Internet Auto-fetch & Grayscale-to-Color Hover -->
-                            <div class="company-logo-frame" title="<?= htmlspecialchars($comp['nama'] ?? '') ?>">
-                                <?php if (!empty($logoUrl)): ?>
-                                    <img src="<?= htmlspecialchars($logoUrl) ?>" 
-                                         alt="Logo <?= htmlspecialchars($comp['singkatan'] ?? $comp['nama']) ?>" 
-                                         class="company-logo-img"
-                                         data-domain="<?= htmlspecialchars($domain) ?>"
-                                         data-initials="<?= htmlspecialchars($initials) ?>"
-                                         onerror="handleCompanyLogoError(this)">
-                                <?php else: ?>
-                                    <div class="company-avatar-fallback"><?= htmlspecialchars($initials) ?></div>
-                                <?php endif; ?>
-                            </div>
+                <!-- ==================================================================
+                     SECTION 1: SASARAN STRATEGIS & TARGET VS REALISASI
+                     ================================================================== -->
+                <section class="content-box">
+                    <div class="box-title-wrap">
+                        <h2 class="box-title">
+                            Sasaran Strategis &amp; Target vs Realisasi
+                        </h2>
+                        <span class="box-tag" id="sasaranBoxTag">Perjanjian Kinerja Resmi {{ $currentTahun }}</span>
+                    </div>
 
-                            <div class="company-title-info">
-                                <h3 class="company-name"><?= htmlspecialchars($comp['nama'] ?? '') ?></h3>
-                                <div class="company-bidang">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
-                                    <span><?= htmlspecialchars($comp['bidang'] ?? '') ?></span>
+                    <div class="targets-list" id="targetsListContainer">
+                        @foreach ($sasaranList as $sas)
+                            @php
+                                $targetVal = $sas['target'] ?? 0;
+                                $realVal = $sas['realisasi'] ?? 0;
+                                $persen = $sas['persen'] ?? 0;
+                                $barWidth = min(100, max(0, $persen));
+                                $badgeClass = ($persen >= 100) ? 'badge-success' : (($persen > 0) ? 'badge-running' : 'badge-scheduled');
+                                $badgeText = ($persen >= 100) ? number_format($persen, 1) . '% (Tercapai)' : (($persen > 0) ? number_format($persen, 2) . '% (Berjalan)' : 'Terjadwal TW-II');
+                            @endphp
+                            <article class="target-item">
+                                <div class="target-header">
+                                    <div>
+                                        <div class="target-title">{{ $sas['sasaran'] ?? '' }}</div>
+                                        <div class="target-indicator">
+                                            <strong>Indikator:</strong> {{ $sas['indikator'] ?? '' }}
+                                        </div>
+                                    </div>
+                                    <span class="target-badge {{ $badgeClass }}">{{ $badgeText }}</span>
                                 </div>
+
+                                <div class="progress-wrap">
+                                    <div class="progress-meta">
+                                        <span class="progress-target-text">
+                                            Target: <strong>{{ number_format($targetVal) }} {{ $sas['satuan'] ?? '' }}</strong>
+                                        </span>
+                                        <span class="progress-realisasi-text">
+                                            Realisasi: <strong>{{ number_format($realVal) }} {{ $sas['satuan'] ?? '' }}</strong>
+                                        </span>
+                                    </div>
+                                    <div class="progress-bar-bg">
+                                        <div class="progress-bar-fill" style="width: {{ $barWidth }}%;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="target-keterangan">
+                                    {{ $sas['keterangan'] ?? '' }}
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                </section>
+
+                <!-- ==================================================================
+                     SECTION 2: SEBARAN PESERTA EDUKASI & WEBINAR
+                     ================================================================== -->
+                <section class="content-box">
+                    <div class="box-title-wrap">
+                        <h2 class="box-title" id="sebaranTitle">
+                            {{ $sebaran['judul'] ?? 'Rincian Peserta Webinar Nasional (Toolbox Meeting)' }}
+                        </h2>
+                        <span class="box-tag" id="sebaranTotalTag">Total: {{ number_format($sebaran['total'] ?? 0) }} Peserta</span>
+                    </div>
+
+                    <div class="analytics-panel">
+                        <!-- Kolom Kiri: Doughnut Chart dengan Metric Angka di Tengah -->
+                        <div class="chart-doughnut-wrap">
+                            <canvas id="chartSebaranPeserta"></canvas>
+                            <div class="chart-center-metric">
+                                <div class="center-num" id="chartCenterNum">{{ number_format($sebaran['total'] ?? 0) }}</div>
+                                <div class="center-lbl">Peserta</div>
                             </div>
                         </div>
 
-                        <div class="company-badges">
-                            <span class="comp-badge-service"><?= htmlspecialchars($comp['layanan'] ?? 'Pengujian K3') ?></span>
-                            <span class="comp-badge-status">
-                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                <?= htmlspecialchars($comp['status'] ?? 'Selesai Terverifikasi') ?>
-                            </span>
+                        <!-- Kolom Kanan: Rincian Lengkap Kategori dengan Bar Proporsional -->
+                        <div class="category-breakdown-list" id="categoryBreakdownContainer">
+                            @if (!empty($sebaran['kategori']))
+                                @foreach ($sebaran['kategori'] as $kat)
+                                    @php
+                                        $barW = min(100, max(0, $kat['persen'] ?? 0));
+                                        $color = $kat['warna'] ?? '#09377D';
+                                    @endphp
+                                    <div class="category-row">
+                                        <div class="cat-row-top">
+                                            <div class="cat-label-wrap">
+                                                <span class="cat-dot" style="background: {{ $color }};"></span>
+                                                <span>{{ $kat['label'] ?? '' }}</span>
+                                            </div>
+                                            <div class="cat-stat-nums">
+                                                <strong>{{ number_format($kat['jumlah'] ?? 0) }}</strong> Orang 
+                                                ({{ number_format($kat['persen'] ?? 0, 1) }}%)
+                                            </div>
+                                        </div>
+                                        <div class="cat-progress-bg">
+                                            <div class="cat-progress-bar" style="width: {{ $barW }}%; background: {{ $color }};"></div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            @endif
                         </div>
+                    </div>
+                </section>
 
-                        <div class="company-details-table">
-                            <div class="comp-detail-row">
-                                <span class="label">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                                    Lokasi
-                                </span>
-                                <span class="val"><?= htmlspecialchars($comp['lokasi'] ?? 'Sumatera Utara') ?></span>
-                            </div>
-                            <div class="comp-detail-row">
-                                <span class="label">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                    Periode
-                                </span>
-                                <span class="val"><?= htmlspecialchars($comp['periode'] ?? 'Januari 2026') ?></span>
-                            </div>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
-            </div>
-        </section>
+                <!-- ==================================================================
+                     SECTION 3: PERUSAHAAN MITRA TERLAYANI
+                     ================================================================== -->
+                <section class="content-box">
+                    <div class="box-title-wrap">
+                        <h2 class="box-title">
+                            Perusahaan yang Telah Memperoleh Layanan Pengujian K3
+                        </h2>
+                        <span class="box-tag" id="companiesTotalTag">Total: {{ count($companies) }} Perusahaan</span>
+                    </div>
+
+                    <div class="companies-grid" id="companiesGridContainer">
+                        @foreach ($companies as $comp)
+                            @php
+                                $logoUrl = $comp['resolved_logo'] ?? '';
+                                $domain = $comp['domain'] ?? '';
+                                $initials = $comp['initials'] ?? 'K3';
+                            @endphp
+                            <article class="company-card">
+                                <div class="company-header">
+                                    <div class="company-logo-frame" title="{{ $comp['nama'] ?? '' }}">
+                                        @if (!empty($logoUrl))
+                                            <img src="{{ $logoUrl }}" 
+                                                 alt="Logo {{ $comp['singkatan'] ?? $comp['nama'] }}" 
+                                                 class="company-logo-img"
+                                                 data-domain="{{ $domain }}"
+                                                 data-initials="{{ $initials }}"
+                                                 onerror="handleCompanyLogoError(this)">
+                                        @else
+                                            <div class="company-avatar-fallback">{{ $initials }}</div>
+                                        @endif
+                                    </div>
+
+                                    <div class="company-title-info">
+                                        <h3 class="company-name">{{ $comp['nama'] ?? '' }}</h3>
+                                        <div class="company-bidang">{{ $comp['bidang'] ?? '' }}</div>
+                                    </div>
+                                </div>
+
+                                <div class="company-badges">
+                                    <span class="comp-badge-service">{{ $comp['layanan'] ?? 'Pengujian K3' }}</span>
+                                    <span class="comp-badge-status">{{ $comp['status'] ?? 'Selesai Terverifikasi' }}</span>
+                                </div>
+
+                                <div class="company-details-table">
+                                    <div class="comp-detail-row">
+                                        <span class="label">Lokasi:</span>
+                                        <span class="val">{{ $comp['lokasi'] ?? 'Sumatera Utara' }}</span>
+                                    </div>
+                                    <div class="comp-detail-row">
+                                        <span class="label">Periode:</span>
+                                        <span class="val">{{ $comp['periode'] ?? $periodeLabel }}</span>
+                                    </div>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                </section>
+            @else
+                <!-- EMPTY STATE: JIKA BELUM ADA DATA YANG DIPUSH DARI CMS -->
+                <div class="empty-report-card" id="emptyReportState">
+                    <h3>Data Laporan Belum Dipublikasikan</h3>
+                    <p>
+                        Belum ada data capaian kinerja yang diunggah dari CMS untuk periode yang dipilih.
+                        Data akan otomatis tampil di halaman ini begitu admin mempublikasikan laporan melalui CMS.
+                    </p>
+                </div>
+            @endif
+        </div>
 
     </div>
 </div>
 
 <!-- ==========================================================================
-     SCRIPT CHART.JS & AUTO-FETCH LOGO ERROR HANDLING
+     SCRIPT SINKRONISASI DATA DINAMIS & RESPONSIF DARI CMS
      ========================================================================== -->
 <script>
+window.CAPAIAN_BUNDLE = <?= json_encode($bundle, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+
 /**
  * Fallback Bertingkat Logo Perusahaan dari Internet
  */
@@ -949,27 +1197,108 @@ function handleCompanyLogoError(img) {
     }
 }
 
-/**
- * Inisialisasi Chart.js
- */
 document.addEventListener('DOMContentLoaded', function() {
-    if (typeof Chart === 'undefined') {
-        return;
+    let currentTipe = '<?= $currentTipe ?>';
+    let currentTahun = <?= $currentTahun ?>;
+    let currentBulan = '<?= $currentBulan ?>';
+
+    const btnTypeBulanan = document.getElementById('btnTypeBulanan');
+    const btnTypeTahunan = document.getElementById('btnTypeTahunan');
+    const monthSelectorGroup = document.getElementById('monthSelectorGroup');
+    const yearPillsWrap = document.getElementById('yearPillsWrap');
+    const monthPillsWrap = document.getElementById('monthPillsWrap');
+    const reportContentWrap = document.getElementById('reportContentWrap');
+
+    let doughnutChartInstance = null;
+
+    const bundle = window.CAPAIAN_BUNDLE || {};
+    const options = bundle.options || {};
+    const bulananMap = bundle.bulanan || {};
+    const tahunanMap = bundle.tahunan || {};
+
+    // Render pills tahun sesuai tipe aktif
+    function updateYearPills() {
+        if (!yearPillsWrap) return;
+        const years = (currentTipe === 'tahunan') ? (options.yearly_years || []) : (options.monthly_years || []);
+        
+        if (years.length === 0) {
+            yearPillsWrap.innerHTML = '<span style="font-size: 12.5px; color: #94a3b8; font-style: italic;">Belum ada data tahun</span>';
+            return;
+        }
+
+        let html = '';
+        years.forEach(thn => {
+            const activeCls = (currentTahun === parseInt(thn, 10)) ? 'active' : '';
+            html += `<button type="button" class="period-pill ${activeCls}" data-year="${thn}">${thn}</button>`;
+        });
+        yearPillsWrap.innerHTML = html;
     }
 
-    Chart.defaults.font.family = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-    Chart.defaults.color = '#64748b';
+    // Render pills bulan sesuai tahun yang dipilih
+    function updateMonthPills() {
+        if (!monthPillsWrap) return;
+        if (currentTipe === 'tahunan') {
+            if (monthSelectorGroup) monthSelectorGroup.style.display = 'none';
+            return;
+        }
 
-    // DOUGHNUT CHART SEBARAN PESERTA DENGAN MONOKROMATIK NAVY PALETTE
-    const sebaranData = <?= json_encode($sebaran['kategori'] ?? []) ?>;
-    const doughnutCanvas = document.getElementById('chartSebaranPeserta');
+        if (monthSelectorGroup) monthSelectorGroup.style.display = 'flex';
+        const monthsForYear = (options.monthly_map && options.monthly_map[currentTahun]) ? options.monthly_map[currentTahun] : {};
+        const monthKeys = Object.keys(monthsForYear);
 
-    if (doughnutCanvas && sebaranData.length > 0) {
-        const labels = sebaranData.map(item => item.label);
-        const dataValues = sebaranData.map(item => item.jumlah);
-        const bgColors = sebaranData.map(item => item.warna || '#09377D');
+        if (monthKeys.length === 0) {
+            monthPillsWrap.innerHTML = '<span style="font-size: 12.5px; color: #94a3b8; font-style: italic;">Belum ada data bulan</span>';
+            return;
+        }
 
-        new Chart(doughnutCanvas, {
+        let html = '';
+        monthKeys.forEach(bId => {
+            const bData = monthsForYear[bId];
+            const activeCls = (currentBulan === String(bId)) ? 'active' : '';
+            html += `<button type="button" class="period-pill ${activeCls}" data-month="${bId}">${bData.nama || bId}</button>`;
+        });
+        monthPillsWrap.innerHTML = html;
+    }
+
+    // Mengambil dataset aktif
+    function getActiveDataset(tipe, tahun, bulan) {
+        if (tipe === 'tahunan') {
+            return tahunanMap[String(tahun)] || null;
+        } else {
+            const key = tahun + '-' + String(bulan).padStart(2, '0');
+            return bulananMap[key] || null;
+        }
+    }
+
+    // Update Chart.js
+    function initOrUpdateChart(sebaranData, totalPeserta) {
+        if (typeof Chart === 'undefined') return;
+
+        Chart.defaults.font.family = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        Chart.defaults.color = '#64748b';
+
+        const doughnutCanvas = document.getElementById('chartSebaranPeserta');
+        if (!doughnutCanvas) return;
+
+        const categories = (sebaranData && sebaranData.kategori) ? sebaranData.kategori : [];
+        const labels = categories.map(item => item.label);
+        const dataValues = categories.map(item => item.jumlah);
+        const bgColors = categories.map(item => item.warna || '#09377D');
+
+        const centerNumEl = document.getElementById('chartCenterNum');
+        if (centerNumEl) {
+            centerNumEl.textContent = (totalPeserta || 0).toLocaleString('id-ID');
+        }
+
+        if (doughnutChartInstance) {
+            doughnutChartInstance.data.labels = labels;
+            doughnutChartInstance.data.datasets[0].data = dataValues;
+            doughnutChartInstance.data.datasets[0].backgroundColor = bgColors;
+            doughnutChartInstance.update();
+            return;
+        }
+
+        doughnutChartInstance = new Chart(doughnutCanvas, {
             type: 'doughnut',
             data: {
                 labels: labels,
@@ -997,7 +1326,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 const val = context.raw || 0;
                                 const total = context.dataset.data.reduce((a, b) => a + b, 0);
                                 const percentage = total ? ((val / total) * 100).toFixed(1) : 0;
-                                return ' ' + context.label + ': ' + val + ' orang (' + percentage + '%)';
+                                return ' ' + context.label + ': ' + val.toLocaleString('id-ID') + ' orang (' + percentage + '%)';
                             }
                         }
                     }
@@ -1005,6 +1334,267 @@ document.addEventListener('DOMContentLoaded', function() {
                 cutout: '72%'
             }
         });
+    }
+
+    // Render ulang tampilan utama saat opsi diubah
+    function renderReportView(tipe, tahun, bulan) {
+        updateYearPills();
+        updateMonthPills();
+
+        const dataset = getActiveDataset(tipe, tahun, bulan);
+
+        const activePeriodLabel = document.getElementById('activePeriodLabel');
+        const activeBadgeLabel = document.getElementById('activeBadgeLabel');
+        const capaianDescText = document.getElementById('capaianDescText');
+
+        if (dataset) {
+            if (activePeriodLabel) activePeriodLabel.textContent = dataset.periode_label || '';
+            if (activeBadgeLabel) activeBadgeLabel.textContent = dataset.badge_periode || (tipe === 'tahunan' ? 'Laporan Tahunan' : 'Laporan Bulanan');
+            if (capaianDescText && dataset.ringkasan_eksekutif) {
+                capaianDescText.textContent = dataset.ringkasan_eksekutif.deskripsi || '';
+            }
+
+            // Bangun tampilan data lengkap
+            let html = `
+                <!-- KPI GRID -->
+                <section class="kpi-grid" id="kpiGridContainer" aria-label="Ringkasan Indikator Kinerja Utama">
+            `;
+            (dataset.kpi_utama || []).forEach(item => {
+                html += `
+                    <div class="kpi-card" data-kpi-id="${item.id || ''}">
+                        <div class="kpi-label">${item.label || ''}</div>
+                        <div class="kpi-value">${item.format || (item.nilai || 0).toLocaleString('id-ID')}</div>
+                        <div class="kpi-desc">${item.keterangan || ''}</div>
+                    </div>
+                `;
+            });
+            html += `</section>`;
+
+            // SASARAN STRATEGIS
+            html += `
+                <section class="content-box">
+                    <div class="box-title-wrap">
+                        <h2 class="box-title">Sasaran Strategis &amp; Target vs Realisasi</h2>
+                        <span class="box-tag">Perjanjian Kinerja Resmi ${tahun}</span>
+                    </div>
+                    <div class="targets-list">
+            `;
+            (dataset.sasaran_strategis || []).forEach(sas => {
+                const targetVal = sas.target || 0;
+                const realVal = sas.realisasi || 0;
+                const persen = sas.persen || 0;
+                const barWidth = Math.min(100, Math.max(0, persen));
+                const badgeClass = (persen >= 100) ? 'badge-success' : ((persen > 0) ? 'badge-running' : 'badge-scheduled');
+                const badgeText = (persen >= 100) ? persen.toFixed(1) + '% (Tercapai)' : ((persen > 0) ? persen.toFixed(2) + '% (Berjalan)' : 'Terjadwal TW-II');
+
+                html += `
+                    <article class="target-item">
+                        <div class="target-header">
+                            <div>
+                                <div class="target-title">${sas.sasaran || ''}</div>
+                                <div class="target-indicator"><strong>Indikator:</strong> ${sas.indikator || ''}</div>
+                            </div>
+                            <span class="target-badge ${badgeClass}">${badgeText}</span>
+                        </div>
+                        <div class="progress-wrap">
+                            <div class="progress-meta">
+                                <span class="progress-target-text">Target: <strong>${targetVal.toLocaleString('id-ID')} ${sas.satuan || ''}</strong></span>
+                                <span class="progress-realisasi-text">Realisasi: <strong>${realVal.toLocaleString('id-ID')} ${sas.satuan || ''}</strong></span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: ${barWidth}%;"></div>
+                            </div>
+                        </div>
+                        <div class="target-keterangan">${sas.keterangan || ''}</div>
+                    </article>
+                `;
+            });
+            html += `</div></section>`;
+
+            // SEBARAN PESERTA WEBINAR
+            const seb = dataset.sebaran_peserta_webinar || {};
+            html += `
+                <section class="content-box">
+                    <div class="box-title-wrap">
+                        <h2 class="box-title">${seb.judul || 'Rincian Peserta Edukasi K3'}</h2>
+                        <span class="box-tag">Total: ${(seb.total || 0).toLocaleString('id-ID')} Peserta</span>
+                    </div>
+                    <div class="analytics-panel">
+                        <div class="chart-doughnut-wrap">
+                            <canvas id="chartSebaranPeserta"></canvas>
+                            <div class="chart-center-metric">
+                                <div class="center-num" id="chartCenterNum">${(seb.total || 0).toLocaleString('id-ID')}</div>
+                                <div class="center-lbl">Peserta</div>
+                            </div>
+                        </div>
+                        <div class="category-breakdown-list">
+            `;
+            (seb.kategori || []).forEach(kat => {
+                const barW = Math.min(100, Math.max(0, kat.persen || 0));
+                const col = kat.warna || '#09377D';
+                html += `
+                    <div class="category-row">
+                        <div class="cat-row-top">
+                            <div class="cat-label-wrap">
+                                <span class="cat-dot" style="background: ${col};"></span>
+                                <span>${kat.label || ''}</span>
+                            </div>
+                            <div class="cat-stat-nums">
+                                <strong>${(kat.jumlah || 0).toLocaleString('id-ID')}</strong> Orang (${(kat.persen || 0).toFixed(1)}%)
+                            </div>
+                        </div>
+                        <div class="cat-progress-bg">
+                            <div class="cat-progress-bar" style="width: ${barW}%; background: ${col};"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div></div></section>`;
+
+            // PERUSAHAAN MITRA
+            const compList = dataset.perusahaan_mitra || [];
+            html += `
+                <section class="content-box">
+                    <div class="box-title-wrap">
+                        <h2 class="box-title">Perusahaan yang Telah Memperoleh Layanan Pengujian K3</h2>
+                        <span class="box-tag">Total: ${compList.length} Perusahaan</span>
+                    </div>
+                    <div class="companies-grid">
+            `;
+            compList.forEach(comp => {
+                const logo = comp.resolved_logo || '';
+                const domain = comp.domain || '';
+                const initials = comp.initials || 'K3';
+                html += `
+                    <article class="company-card">
+                        <div class="company-header">
+                            <div class="company-logo-frame" title="${comp.nama || ''}">
+                                ${logo ? `
+                                    <img src="${logo}" 
+                                         alt="Logo ${comp.singkatan || comp.nama || ''}" 
+                                         class="company-logo-img"
+                                         data-domain="${domain}"
+                                         data-initials="${initials}"
+                                         onerror="handleCompanyLogoError(this)">
+                                ` : `
+                                    <div class="company-avatar-fallback">${initials}</div>
+                                `}
+                            </div>
+                            <div class="company-title-info">
+                                <h3 class="company-name">${comp.nama || ''}</h3>
+                                <div class="company-bidang">${comp.bidang || ''}</div>
+                            </div>
+                        </div>
+                        <div class="company-badges">
+                            <span class="comp-badge-service">${comp.layanan || 'Pengujian K3'}</span>
+                            <span class="comp-badge-status">${comp.status || 'Selesai Terverifikasi'}</span>
+                        </div>
+                        <div class="company-details-table">
+                            <div class="comp-detail-row">
+                                <span class="label">Lokasi:</span>
+                                <span class="val">${comp.lokasi || 'Sumatera Utara'}</span>
+                            </div>
+                            <div class="comp-detail-row">
+                                <span class="label">Periode:</span>
+                                <span class="val">${comp.periode || dataset.periode_label || ''}</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+            html += `</div></section>`;
+
+            if (reportContentWrap) reportContentWrap.innerHTML = html;
+            doughnutChartInstance = null;
+            initOrUpdateChart(seb, seb.total || 0);
+
+        } else {
+            // Render Clean Empty State
+            if (activePeriodLabel) activePeriodLabel.textContent = (tipe === 'tahunan' ? 'Tahun ' + tahun : 'Periode Terpilih');
+            if (activeBadgeLabel) activeBadgeLabel.textContent = (tipe === 'tahunan' ? 'Laporan Tahunan' : 'Laporan Bulanan');
+            
+            if (reportContentWrap) {
+                reportContentWrap.innerHTML = `
+                    <div class="empty-report-card" id="emptyReportState">
+                        <h3>Data Laporan Belum Dipublikasikan</h3>
+                    </div>
+                `;
+            }
+        }
+
+        // Update URL secara transparan
+        const url = new URL(window.location);
+        url.searchParams.set('tipe', tipe);
+        url.searchParams.set('tahun', tahun);
+        if (tipe === 'bulanan') {
+            url.searchParams.set('bulan', bulan);
+        } else {
+            url.searchParams.delete('bulan');
+        }
+        window.history.replaceState({}, '', url);
+    }
+
+    // Toggle Tipe Laporan
+    if (btnTypeBulanan && btnTypeTahunan) {
+        btnTypeBulanan.addEventListener('click', function() {
+            if (currentTipe === 'bulanan') return;
+            currentTipe = 'bulanan';
+            btnTypeBulanan.classList.add('active');
+            btnTypeTahunan.classList.remove('active');
+            
+            const firstMYear = (options.monthly_years && options.monthly_years[0]) ? options.monthly_years[0] : currentTahun;
+            currentTahun = firstMYear;
+            const monthsForYear = (options.monthly_map && options.monthly_map[currentTahun]) ? Object.keys(options.monthly_map[currentTahun]) : [];
+            currentBulan = monthsForYear[0] || '01';
+
+            renderReportView(currentTipe, currentTahun, currentBulan);
+        });
+
+        btnTypeTahunan.addEventListener('click', function() {
+            if (currentTipe === 'tahunan') return;
+            currentTipe = 'tahunan';
+            btnTypeTahunan.classList.add('active');
+            btnTypeBulanan.classList.remove('active');
+            
+            const firstYYear = (options.yearly_years && options.yearly_years[0]) ? options.yearly_years[0] : currentTahun;
+            currentTahun = firstYYear;
+
+            renderReportView(currentTipe, currentTahun, currentBulan);
+        });
+    }
+
+    // Event Handler Pemilihan Tahun
+    if (yearPillsWrap) {
+        yearPillsWrap.addEventListener('click', function(e) {
+            const btn = e.target.closest('.period-pill');
+            if (!btn) return;
+            currentTahun = parseInt(btn.getAttribute('data-year') || '2026', 10);
+            
+            if (currentTipe === 'bulanan') {
+                const monthsForYear = (options.monthly_map && options.monthly_map[currentTahun]) ? Object.keys(options.monthly_map[currentTahun]) : [];
+                if (!monthsForYear.includes(currentBulan)) {
+                    currentBulan = monthsForYear[0] || '01';
+                }
+            }
+
+            renderReportView(currentTipe, currentTahun, currentBulan);
+        });
+    }
+
+    // Event Handler Pemilihan Bulan
+    if (monthPillsWrap) {
+        monthPillsWrap.addEventListener('click', function(e) {
+            const btn = e.target.closest('.period-pill');
+            if (!btn) return;
+            currentBulan = btn.getAttribute('data-month') || '01';
+            renderReportView(currentTipe, currentTahun, currentBulan);
+        });
+    }
+
+    // Initial Chart render
+    const initialDataset = getActiveDataset(currentTipe, currentTahun, currentBulan);
+    if (initialDataset && initialDataset.sebaran_peserta_webinar) {
+        initOrUpdateChart(initialDataset.sebaran_peserta_webinar, initialDataset.sebaran_peserta_webinar.total || 0);
     }
 });
 </script>

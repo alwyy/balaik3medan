@@ -6,6 +6,63 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     /* ==========================================================================
+       0. LENIS SMOOTH SCROLL (DARKROOM ENGINEERING / STUDIO FREIGHT)
+       ========================================================================== */
+    const initLenisSmoothScroll = () => {
+        if (typeof Lenis === "undefined") return;
+
+        const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (prefersReducedMotion) return;
+
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: "vertical",
+            gestureOrientation: "vertical",
+            smoothWheel: true,
+            wheelMultiplier: 1.0,
+            touchMultiplier: 1.5,
+            infinite: false
+        });
+
+        window.lenis = lenis;
+
+        // Synchronize with GSAP ScrollTrigger if available
+        if (typeof ScrollTrigger !== "undefined") {
+            lenis.on("scroll", ScrollTrigger.update);
+        }
+
+        if (typeof gsap !== "undefined") {
+            gsap.ticker.add((time) => {
+                lenis.raf(time * 1000);
+            });
+            gsap.ticker.lagSmoothing(0);
+        } else {
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+        }
+
+        // Smooth scroll for internal anchor links (e.g. href="#layanan")
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener("click", function (e) {
+                const targetId = this.getAttribute("href");
+                if (targetId && targetId.length > 1 && targetId.startsWith("#")) {
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        lenis.scrollTo(targetEl, { offset: -70, duration: 1.2 });
+                    }
+                }
+            });
+        });
+    };
+
+    initLenisSmoothScroll();
+
+    /* ==========================================================================
        1. TOP SHIMMER PROGRESS BAR
        ========================================================================== */
     const topBar = document.getElementById("top-shimmer-bar");
@@ -106,9 +163,9 @@ document.addEventListener("DOMContentLoaded", function () {
        4. NAVBAR SCROLL GLASSMORPHISM
        ========================================================================== */
     const navbar = document.getElementById("navbar");
-    if (navbar && !navbar.classList.contains("subpage-nav")) {
+    if (navbar) {
         const handleScroll = () => {
-            navbar.classList.toggle("scrolled", window.scrollY > 40);
+            navbar.classList.toggle("scrolled", window.scrollY > 20);
         };
         window.addEventListener("scroll", handleScroll, { passive: true });
         handleScroll();
@@ -205,7 +262,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (scrollTopBtn) {
         scrollTopBtn.addEventListener("click", () => {
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (window.lenis) {
+                window.lenis.scrollTo(0, { duration: 1.2 });
+            } else {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
         });
     }
 
@@ -337,11 +398,17 @@ document.addEventListener("DOMContentLoaded", function () {
             zoom: window.innerWidth <= 768 ? 5 : 6
         };
 
-        // 2. Inisialisasi Peta Leaflet Resmi 9 Provinsi Wilayah Kerja
+        // 2. Inisialisasi Peta Leaflet Resmi 9 Provinsi Wilayah Kerja (nonaktif saat awal dibuka)
+        let isMapActive = false;
         const map = L.map("wilayah-map", {
             center: defaultView.center,
             zoom: defaultView.zoom,
-            scrollWheelZoom: false, // Aman dari scroll-trap, aktif saat kursor di area peta
+            dragging: false,
+            touchZoom: false,
+            doubleClickZoom: false,
+            scrollWheelZoom: false,
+            boxZoom: false,
+            keyboard: false,
             zoomControl: true,
             attributionControl: false
         });
@@ -377,10 +444,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const markers = {};
         const provinceButtons = document.querySelectorAll(".wilayah-item[data-province]");
 
-        // Di desktop: aktifkan scrollWheelZoom saat mouse di dalam peta, matikan saat keluar
+        // Di desktop: aktifkan scrollWheelZoom saat mouse di dalam peta hanya jika peta sedang aktif
         if (mapWrap) {
             mapWrap.addEventListener("mouseenter", () => {
-                map.scrollWheelZoom.enable();
+                if (isMapActive) {
+                    map.scrollWheelZoom.enable();
+                }
             });
             mapWrap.addEventListener("mouseleave", () => {
                 map.scrollWheelZoom.disable();
@@ -404,7 +473,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // 3. Buat Markers untuk 9 Provinsi Resmi
         Object.keys(provinces).forEach(key => {
             const data = provinces[key];
-            const icon = createMarkerIcon(data.isPusat, key === "sumut");
+            const icon = createMarkerIcon(data.isPusat, false);
             const marker = L.marker(data.coords, { icon: icon })
                 .bindPopup(createPopupContent(data), { offset: [0, -10], closeButton: true });
 
@@ -455,12 +524,37 @@ document.addEventListener("DOMContentLoaded", function () {
         provinceButtons.forEach(btn => {
             btn.addEventListener("click", function () {
                 const key = this.getAttribute("data-province");
+                setMapInteractive(true);
                 setActiveProvince(key, true);
             });
         });
 
-        // Tombol Reset Tampilan Peta
+        // Tombol Reset Tampilan Peta sekaligus Switch Aktif/Nonaktif Peta
         const btnReset = document.getElementById("btnResetMap");
+        const setMapInteractive = (active) => {
+            isMapActive = active;
+            const handlers = ["dragging", "touchZoom", "doubleClickZoom", "boxZoom", "keyboard"];
+            handlers.forEach((h) => {
+                if (map[h]) {
+                    active ? map[h].enable() : map[h].disable();
+                }
+            });
+            if (!active) {
+                map.scrollWheelZoom.disable();
+            }
+            if (btnReset) {
+                btnReset.classList.toggle("is-active", active);
+                btnReset.setAttribute("aria-pressed", active ? "true" : "false");
+                const label = btnReset.querySelector("span");
+                if (label) {
+                    label.textContent = active ? "Reset" : "Aktifkan";
+                }
+            }
+        };
+
+        // Pastikan peta nonaktif saat awal dibuka
+        setMapInteractive(false);
+
         if (btnReset) {
             btnReset.addEventListener("click", function () {
                 map.closePopup();
@@ -474,15 +568,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 });
 
                 map.flyTo(defaultView.center, defaultView.zoom, { duration: 1.2 });
+                setMapInteractive(!isMapActive);
             });
         }
 
         // Ukuran render peta & setup awal
         setTimeout(() => {
             map.invalidateSize();
-            if (markers["sumut"]) {
-                markers["sumut"].openPopup();
-            }
         }, 400);
 
         setTimeout(() => map.invalidateSize(), 1000);

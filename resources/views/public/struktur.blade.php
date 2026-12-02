@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-﻿<style>
+<style>
 /* ==========================================================================
    STRUKTUR ORGANISASI BALAI K3 MEDAN (COMPACT HIERARCHICAL CHART)
    ========================================================================== */
@@ -9,6 +9,8 @@
     padding: 40px 16px 60px;
     max-width: 1200px;
     margin: 0 auto;
+    position: relative;
+    z-index: 2;
 }
 
 .org-header-area {
@@ -206,8 +208,8 @@
     content: '';
     position: absolute;
     top: 0;
-    left: 25%;
-    right: 25%;
+    left: calc(25% - 8px);
+    right: calc(25% - 8px);
     height: 2px;
     background: #94a3b8;
 }
@@ -238,6 +240,17 @@
     position: relative;
 }
 
+.compact-card.card-wing-leader::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 20px;
+    background: #94a3b8;
+}
+
 .compact-card.card-wing-leader.leader-umum {
     border-top-color: #6CC29C;
 }
@@ -254,6 +267,7 @@
 }
 
 .sub-unit-card {
+    position: relative;
     background: #ffffff;
     border-radius: 12px;
     border: 1px solid #e2e8f0;
@@ -261,6 +275,17 @@
     padding: 15px 16px;
     text-align: left;
     transition: all 0.2s ease;
+}
+
+.sub-unit-card:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 15px;
+    background: #94a3b8;
 }
 
 .sub-unit-card:hover {
@@ -502,6 +527,57 @@
     border-top: 1px solid #e2e8f0;
 }
 
+/* SHARED SUBPAGE DECORATION */
+.subpage-decor-wrapper {
+    position: relative;
+}
+
+.subpage-decor {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    opacity: 0.08;
+}
+
+.subpage-decor.decor-top-left {
+    top: -50px;
+    left: -80px;
+    width: 440px;
+    max-width: 36vw;
+    height: auto;
+    transform: rotate(-14deg);
+}
+
+.subpage-decor.decor-bottom-right {
+    bottom: -70px;
+    right: -90px;
+    width: 500px;
+    max-width: 40vw;
+    height: auto;
+    transform: rotate(166deg) scaleX(-1);
+}
+
+.subpage-decor-img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    .subpage-decor.decor-top-left {
+        width: 280px;
+        max-width: 65vw;
+        left: -100px;
+    }
+
+    .subpage-decor.decor-bottom-right {
+        width: 300px;
+        max-width: 70vw;
+        right: -120px;
+    }
+}
+
 /* ==========================================================================
    RESPONSIVITAS MOBILE
    ========================================================================== */
@@ -580,7 +656,18 @@
 }
 </style>
 
-<div class="org-container">
+<div class="subpage-decor-wrapper">
+
+    <!-- DEKORASI LINE ABSTRACT (KIRI ATAS & KANAN BAWAH) -->
+    <div class="subpage-decor decor-top-left" aria-hidden="true">
+        <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="subpage-decor-img">
+    </div>
+
+    <div class="subpage-decor decor-bottom-right" aria-hidden="true">
+        <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="subpage-decor-img">
+    </div>
+
+    <div class="org-container">
 
     <!-- HEADER -->
     <div class="org-header-area">
@@ -928,6 +1015,7 @@
 
     </div>
 
+</div>
 </div>
 
 <script>

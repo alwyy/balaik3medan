@@ -9,7 +9,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $activities = InstagramModel::getLatestPosts(12);
+        $activities = InstagramModel::getLatestPosts(15);
         $profile = InstagramModel::getProfile();
 
         return view('public.home', [

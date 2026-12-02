@@ -7,29 +7,35 @@ use Illuminate\Http\Request;
 
 class CapaianKinerjaController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $allData = CapaianKinerjaModel::getData();
-        $summary = CapaianKinerjaModel::getSummary();
-        $kpi = CapaianKinerjaModel::getKpiUtama();
-        $sasaran = CapaianKinerjaModel::getSasaranStrategis();
-        $sebaran = CapaianKinerjaModel::getSebaranPeserta();
-        $companies = CapaianKinerjaModel::getPerusahaanMitra();
-        $tren = CapaianKinerjaModel::getTrenBulanan();
-        $sektor = CapaianKinerjaModel::getSebaranSektor();
+        $options = CapaianKinerjaModel::getDynamicOptions();
+
+        $defaultTipe = $options['default_tipe'] ?? 'bulanan';
+        $defaultTahun = $options['default_tahun'] ?? 2026;
+        $defaultBulan = $options['default_bulan'] ?? '01';
+
+        $tipe = $request->query('tipe', $defaultTipe);
+        if (!in_array($tipe, ['bulanan', 'tahunan'])) {
+            $tipe = $defaultTipe;
+        }
+
+        $tahun = (int)$request->query('tahun', $defaultTahun);
+        $bulan = sprintf('%02d', (int)$request->query('bulan', $defaultBulan));
+
+        $activeReport = CapaianKinerjaModel::getReportData($tipe, $tahun, $bulan);
+        $bundle = CapaianKinerjaModel::getAllReportsBundle();
 
         return view('public.capaian-kinerja', [
             'title' => 'Sasaran Strategis & Capaian Kinerja – Balai K3 Medan',
             'activePage' => 'capaian-kinerja',
             'isHome' => false,
-            'kinerja' => $allData,
-            'summary' => $summary,
-            'kpi' => $kpi,
-            'sasaran' => $sasaran,
-            'sebaran' => $sebaran,
-            'companies' => $companies,
-            'tren' => $tren,
-            'sektor' => $sektor
+            'activeTipe' => $tipe,
+            'activeTahun' => $tahun,
+            'activeBulan' => $bulan,
+            'options' => $options,
+            'report' => $activeReport,
+            'bundle' => $bundle
         ]);
     }
 }
