@@ -11,8 +11,12 @@ class LayananController extends Controller
     {
         $meta = JenisLayananModel::getMeta();
         $categories = JenisLayananModel::getCategories();
-        $activeCategory = $request->query('kategori', 'all');
-        $searchKeyword = $request->query('q', '');
+        $validCategoryIds = array_column($categories, 'id');
+
+        $requestedCategory = (string) $request->query('kategori', 'all');
+        $activeCategory = in_array($requestedCategory, $validCategoryIds, true) ? $requestedCategory : 'all';
+
+        $searchKeyword = mb_substr(trim((string) $request->query('q', '')), 0, 100);
 
         $services = JenisLayananModel::getServices($activeCategory, $searchKeyword);
         $allServices = JenisLayananModel::getServices();

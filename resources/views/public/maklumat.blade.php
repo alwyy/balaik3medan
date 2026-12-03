@@ -361,7 +361,7 @@
 
         <!-- WATERMARK OPACITY WARNA DARI LOGO KEMNAKER -->
         <div class="maklumat-watermark" aria-hidden="true">
-            <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= filemtime(APP_ROOT . '/assets/kemnaker_mark.png') ?>" alt="" class="maklumat-watermark-img">
+            <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= file_exists(public_path('assets/kemnaker_mark.png')) ? filemtime(public_path('assets/kemnaker_mark.png')) : time() ?>" alt="" class="maklumat-watermark-img">
         </div>
 
         <div class="maklumat-header">
@@ -371,7 +371,7 @@
                     <img src="<?= asset('assets/binwasnaker.png') ?>" alt="Binwasnaker">
                 </div>
                 <div class="logo-item logo-center">
-                    <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= filemtime(APP_ROOT . '/assets/kemnaker_mark.png') ?>" alt="Kemnaker">
+                    <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= file_exists(public_path('assets/kemnaker_mark.png')) ? filemtime(public_path('assets/kemnaker_mark.png')) : time() ?>" alt="Kemnaker">
                 </div>
                 <div class="logo-item logo-right">
                     <img src="<?= asset('assets/penguji k3.png') ?>" alt="Penguji K3">

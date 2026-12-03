@@ -11,7 +11,7 @@ import os
 import sys
 
 DATA_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'data', 'activities.json')
-ASSETS_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'assets', 'activities')
+ASSETS_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'public', 'assets', 'activities')
 
 def update_posts(posts_data=None):
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)

@@ -25,7 +25,27 @@ Route::get('/standar', [StandarController::class, 'index'])->name('standar');
 Route::get('/struktur', [StrukturController::class, 'index'])->name('struktur');
 Route::get('/tugas-fungsi', [TugasFungsiController::class, 'index'])->name('tugas-fungsi');
 
-// Redirect otomatis file legacy .php ke Clean URL
-Route::get('/{page}.php', function ($page) {
-    return redirect('/' . $page, 301);
+// Redirect otomatis file legacy .php ke Clean URL menggunakan allowlist eksplisit
+Route::get('/{page}.php', function (string $page) {
+    $legacyMap = [
+        'index' => '/',
+        'home' => '/',
+        'galeri' => '/galeri',
+        'capaian-kinerja' => '/capaian-kinerja',
+        'capaian' => '/capaian',
+        'jadwal' => '/jadwal',
+        'jenis' => '/jenis',
+        'layanan' => '/layanan',
+        'maklumat' => '/maklumat',
+        'standar' => '/standar',
+        'struktur' => '/struktur',
+        'tugas-fungsi' => '/tugas-fungsi',
+    ];
+
+    $key = strtolower($page);
+    if (!array_key_exists($key, $legacyMap)) {
+        abort(404);
+    }
+
+    return redirect($legacyMap[$key], 301);
 });

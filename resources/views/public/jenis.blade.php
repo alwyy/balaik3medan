@@ -782,7 +782,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const countDisplay = document.getElementById('serviceCountDisplay');
     const btnResetSearch = document.getElementById('btnResetSearch');
 
-    let currentCategory = '<?= $activeCategory ?>';
+    let currentCategory = @json($activeCategory);
 
     function applyFilterAndSearch() {
         const query = searchInput ? searchInput.value.toLowerCase().trim() : '';

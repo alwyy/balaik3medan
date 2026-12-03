@@ -681,7 +681,7 @@
     <div class="org-view-controls">
         <button type="button" class="btn-org-tab active" id="tabChartBtn" onclick="switchOrgView('chart')">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="6" x="8" y="2" rx="1"/><rect width="8" height="6" x="2" y="16" rx="1"/><rect width="8" height="6" x="14" y="16" rx="1"/><path d="M12 8v4"/><path d="M6 12h12v4"/></svg>
-            <span>Sturuktur Pegawai</span>
+            <span>Struktur Pegawai</span>
         </button>
         <button type="button" class="btn-org-tab" id="tabDataBtn" onclick="switchOrgView('data')">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect width="4" height="7" x="7" y="10" rx="1"/><rect width="4" height="12" x="15" y="5" rx="1"/></svg>
@@ -698,7 +698,7 @@
         <div class="org-node-level-1">
             <div class="compact-card card-pimpinan">
                 <span class="grade-badge badge-eselon-3">Pimpinan Balai &bull; Eselon III</span>
-                <div class="card-title-compact">Plt. Kepala Balai Keselamatan dan Kesehatan Kerja Medan</div>
+                <div class="card-title-compact">Kepala Balai Keselamatan dan Kesehatan Kerja Medan</div>
                 <div class="card-name-compact">dr. Santi Yuliandri, M.Kes</div>
                 <div class="card-nip-compact">NIP. 19830702 200901 2 003</div>
             </div>

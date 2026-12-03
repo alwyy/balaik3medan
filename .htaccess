@@ -1,5 +1,24 @@
+# Block direct access to dotfiles (.env, .git, etc.)
+<IfModule mod_authz_core.c>
+    <FilesMatch "^\.">
+        Require all denied
+    </FilesMatch>
+    <FilesMatch "^(artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|vite\.config\.js|README\.md)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "^\.">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Block direct access to internal application directories and dotfiles
+    RewriteRule ^(\.|app|bootstrap|config|data|database|resources|routes|scripts|storage|tests|vendor)(/|$) - [F,L,NC]
 
     # Arahkan semua permintaan ke folder public Laravel
     RewriteRule ^$ public/ [L]

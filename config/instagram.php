@@ -19,11 +19,11 @@
 
 return [
     // Toggle integrasi API: set true jika token API Instagram sudah siap
-    'api_enabled' => false,
+    'api_enabled' => (bool) env('INSTAGRAM_API_ENABLED', false),
 
     // Kredensial Meta Instagram Basic Display / Graph API
-    'access_token' => getenv('INSTAGRAM_ACCESS_TOKEN') ?: '',
-    'user_id'      => getenv('INSTAGRAM_USER_ID') ?: '',
+    'access_token' => (string) env('INSTAGRAM_ACCESS_TOKEN', ''),
+    'user_id'      => (string) env('INSTAGRAM_USER_ID', ''),
 
     // Informasi Akun Resmi Balai K3 Medan
     'username'     => 'balaik3medan',

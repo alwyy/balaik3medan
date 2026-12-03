@@ -108,17 +108,20 @@
                     ['id' => 12, 'image' => 'assets/activities/post_12.jpg', 'tag' => '#BimbinganTeknis', 'title' => 'Bimbingan Teknis Pegawai Balai K3 Medan', 'caption' => 'Kegiatan bimbingan teknis dan rapat koordinasi pegawai Balai Keselamatan dan Kesehatan Kerja Medan.', 'url' => 'https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw==']
                 ];
                 foreach ($feedActivities as $idx => $act): 
+                    $actUrl = \App\Models\InstagramModel::sanitizeUrl($act['url'] ?? null);
+                    $actImg = \App\Models\InstagramModel::sanitizeImage($act['image'] ?? null);
+                    $actImgSrc = str_starts_with($actImg, 'http') ? $actImg : asset($actImg);
                 ?>
                 <div class="activity-card" data-activity-id="<?= $idx ?>">
                     <div class="activity-card-media img-skeleton-wrap">
-                        <img src="<?= asset($act['image']) ?>" alt="<?= htmlspecialchars($act['title']) ?>" loading="lazy" decoding="async">
+                        <img src="<?= htmlspecialchars($actImgSrc) ?>" alt="<?= htmlspecialchars($act['title']) ?>" loading="lazy" decoding="async">
                         <span class="activity-card-tag"><?= htmlspecialchars($act['tag'] ?? '#KegiatanK3') ?></span>
                     </div>
 
                     <!-- AVATAR LINGKARAN INSTAGRAM DENGAN LOGO KEMNAKER RESMI -->
                     <div class="activity-avatar" title="@balaik3medan (Akun Resmi Balai K3 Medan)">
                         <div class="activity-avatar-ring">
-                            <img src="<?= asset('assets/kemnaker.png') ?>?v=<?= filemtime(APP_ROOT . '/assets/kemnaker.png') ?>" alt="Logo Balai K3 Medan">
+                            <img src="<?= asset('assets/kemnaker.png') ?>?v=<?= file_exists(public_path('assets/kemnaker.png')) ? filemtime(public_path('assets/kemnaker.png')) : time() ?>" alt="Logo Balai K3 Medan">
                         </div>
                         <span class="activity-avatar-ig-badge" title="Instagram Resmi">
                             <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor">
@@ -141,7 +144,7 @@
                         <p class="activity-card-snippet"><?= htmlspecialchars($act['caption']) ?></p>
                         
                         <!-- TOMBOL ACTION (SEPERTI REFERENSI) -->
-                        <a href="<?= htmlspecialchars($act['url']) ?>" target="_blank" rel="noopener noreferrer" class="btn-activity-follow" aria-label="Buka postingan <?= htmlspecialchars($act['title']) ?> di Instagram">
+                        <a href="<?= htmlspecialchars($actUrl) ?>" target="_blank" rel="noopener noreferrer" class="btn-activity-follow" aria-label="Buka postingan <?= htmlspecialchars($act['title']) ?> di Instagram">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
@@ -226,16 +229,15 @@
             <!-- 1. GRAND VISI BANNER CARD -->
             <div class="vm-card-visi">
                 <div class="vm-visi-overlay-pattern"></div>
-                    <div class="vm-quote-icon">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 21c3 0 7-1 7-8V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2 0 4-1 6-3 8z"/>
-                            <path d="M15 21c3 0 7-1 7-8V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2 0 4-1 6-3 8z"/>
-                        </svg>
-                    </div>
-                    <blockquote class="vm-visi-text">
-                        &ldquo;Terpenuhinya syarat Keselamatan dan Kesehatan Kerja (K3) di tempat kerja guna mewujudkan tenaga kerja yang produktif dan sejahtera.&rdquo;
-                    </blockquote>
+                <div class="vm-quote-icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21c3 0 7-1 7-8V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2 0 4-1 6-3 8z"/>
+                        <path d="M15 21c3 0 7-1 7-8V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2 0 4-1 6-3 8z"/>
+                    </svg>
                 </div>
+                <blockquote class="vm-visi-text">
+                    &ldquo;Terpenuhinya syarat Keselamatan dan Kesehatan Kerja (K3) di tempat kerja guna mewujudkan tenaga kerja yang produktif dan sejahtera.&rdquo;
+                </blockquote>
             </div>
 
             <!-- 2. TIGA PILAR MISI -->
@@ -310,6 +312,8 @@
                 </div>
 
             </div>
+        </div>
+    </div>
 </section>
 
 <!-- WILAYAH KERJA -->
@@ -516,11 +520,9 @@
             <?php
             $popupSlides = array_slice($activities ?? $feedActivities ?? [], 0, 15);
             foreach ($popupSlides as $idx => $post):
-                $imgSrc = $post['image'] ?? 'assets/pengujian lingkungan kerja.jpg';
-                if (!str_starts_with($imgSrc, 'http')) {
-                    $imgSrc = asset($imgSrc);
-                }
-                $postUrl = $post['url'] ?? 'https://www.instagram.com/balaik3medan';
+                $safeImg = \App\Models\InstagramModel::sanitizeImage($post['image'] ?? null, 'assets/pengujian lingkungan kerja.jpg');
+                $imgSrc = str_starts_with($safeImg, 'http') ? $safeImg : asset($safeImg);
+                $postUrl = \App\Models\InstagramModel::sanitizeUrl($post['url'] ?? null);
                 $postTitle = $post['title'] ?? 'Kegiatan Balai K3 Medan';
             ?>
             <div class="ig-popup-card" data-index="<?= $idx ?>">
@@ -600,8 +602,9 @@
 .ig-popup-stage {
     position: relative;
     width: 100%;
-    max-width: 880px;
-    height: 580px;
+    max-width: 820px;
+    height: min(540px, 88vh);
+    padding-bottom: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -613,13 +616,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    z-index: 1;
 }
 .ig-popup-card {
     position: absolute;
     width: 100%;
-    max-width: 390px;
+    max-width: 354px;
     background: #ffffff;
-    border-radius: 16px;
+    border-radius: 20px;
     overflow: hidden;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     border: 1px solid rgba(11, 77, 162, 0.14);
@@ -701,7 +705,8 @@
     position: relative;
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
+    max-height: 48vh;
     background: #f8fafc;
     overflow: hidden;
 }
@@ -714,21 +719,21 @@
 }
 .ig-popup-nav {
     position: absolute;
-    top: 50%;
+    top: calc(50% - 16px);
     transform: translateY(-50%);
-    width: 42px;
-    height: 42px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     border: none;
     background: #ffffff;
     color: #0f172a;
-    font-size: 16px;
+    font-size: 18px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-    z-index: 10;
+    z-index: 20;
     transition: transform 0.2s ease, background 0.2s ease;
 }
 .ig-popup-nav:hover {
@@ -736,9 +741,12 @@
     color: #ffffff;
     transform: translateY(-50%) scale(1.08);
 }
-.ig-popup-prev { left: calc(50% - 225px); }
-.ig-popup-next { right: calc(50% - 225px); }
+.ig-popup-prev { left: calc(50% - 205px); }
+.ig-popup-next { right: calc(50% - 205px); }
 @media (max-width: 768px) {
+    .ig-popup-card {
+        max-width: calc(100vw - 32px);
+    }
     .ig-popup-card.is-prev,
     .ig-popup-card.is-next {
         opacity: 0;
@@ -749,7 +757,7 @@
 }
 .ig-popup-dots {
     position: absolute;
-    bottom: -24px;
+    bottom: 0;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -878,10 +886,10 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    prevBtn.addEventListener('click', () => goTo(current - 1));
-    nextBtn.addEventListener('click', () => goTo(current + 1));
+    prevBtn.addEventListener('click', (e) => { e.stopPropagation(); goTo(current - 1); });
+    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); goTo(current + 1); });
     popup.addEventListener('click', (e) => {
-        if (e.target === popup || e.target.classList.contains('ig-popup-stage') || e.target.classList.contains('ig-popup-track')) {
+        if (e.target === popup) {
             closePopup();
         }
     });

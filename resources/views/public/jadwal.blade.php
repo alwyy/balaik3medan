@@ -245,7 +245,7 @@
 
         <div class="logo-container">
             <img src="<?= asset('assets/binwasnaker.png') ?>" alt="Binwasnaker">
-            <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= filemtime(APP_ROOT . '/assets/kemnaker_mark.png') ?>" alt="Kemnaker" class="logo-center-mark">
+            <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= file_exists(public_path('assets/kemnaker_mark.png')) ? filemtime(public_path('assets/kemnaker_mark.png')) : time() ?>" alt="Kemnaker" class="logo-center-mark">
             <img src="<?= asset('assets/penguji k3.png') ?>" alt="Penguji K3">
         </div>
 

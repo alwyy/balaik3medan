@@ -1073,7 +1073,8 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
                                 @foreach ($sebaran['kategori'] as $kat)
                                     @php
                                         $barW = min(100, max(0, $kat['persen'] ?? 0));
-                                        $color = $kat['warna'] ?? '#09377D';
+                                        $rawColor = (string) ($kat['warna'] ?? '#09377D');
+                                        $color = preg_match('/^#[0-9a-fA-F]{3,8}$/', $rawColor) ? $rawColor : '#09377D';
                                     @endphp
                                     <div class="category-row">
                                         <div class="cat-row-top">
@@ -1173,34 +1174,65 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
      SCRIPT SINKRONISASI DATA DINAMIS & RESPONSIF DARI CMS
      ========================================================================== -->
 <script>
-window.CAPAIAN_BUNDLE = <?= json_encode($bundle, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+window.CAPAIAN_BUNDLE = @json($bundle);
+
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function safeLogoUrl(url) {
+    const val = String(url ?? '').trim();
+    if (!val) return '';
+    if (/^https?:\/\//i.test(val)) return val;
+    if (!val.includes('..') && !val.includes(':') && /^assets\/[a-zA-Z0-9_./ -]+$/.test(val)) {
+        return val;
+    }
+    return '';
+}
+
+function safeCssColor(color) {
+    const val = String(color ?? '').trim();
+    return /^#[0-9a-fA-F]{3,8}$/.test(val) ? val : '#09377D';
+}
+
+function isValidDomain(domain) {
+    return /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i.test(String(domain ?? '').trim());
+}
 
 /**
  * Fallback Bertingkat Logo Perusahaan dari Internet
  */
 function handleCompanyLogoError(img) {
-    const domain = img.getAttribute('data-domain');
+    const domain = (img.getAttribute('data-domain') || '').trim();
     const initials = img.getAttribute('data-initials') || 'K3';
     const retryCount = parseInt(img.getAttribute('data-retry') || '0', 10);
 
-    if (domain && retryCount === 0) {
+    if (isValidDomain(domain) && retryCount === 0) {
         img.setAttribute('data-retry', '1');
         img.src = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(domain) + '&sz=128';
-    } else if (domain && retryCount === 1) {
+    } else if (isValidDomain(domain) && retryCount === 1) {
         img.setAttribute('data-retry', '2');
         img.src = 'https://unavatar.io/' + encodeURIComponent(domain);
     } else {
         const frame = img.parentElement;
         if (frame) {
-            frame.innerHTML = '<div class="company-avatar-fallback">' + initials + '</div>';
+            const fallback = document.createElement('div');
+            fallback.className = 'company-avatar-fallback';
+            fallback.textContent = initials;
+            frame.replaceChildren(fallback);
         }
     }
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    let currentTipe = '<?= $currentTipe ?>';
-    let currentTahun = <?= $currentTahun ?>;
-    let currentBulan = '<?= $currentBulan ?>';
+    let currentTipe = @json($currentTipe);
+    let currentTahun = @json($currentTahun);
+    let currentBulan = @json($currentBulan);
 
     const btnTypeBulanan = document.getElementById('btnTypeBulanan');
     const btnTypeTahunan = document.getElementById('btnTypeTahunan');
@@ -1228,8 +1260,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
         let html = '';
         years.forEach(thn => {
-            const activeCls = (currentTahun === parseInt(thn, 10)) ? 'active' : '';
-            html += `<button type="button" class="period-pill ${activeCls}" data-year="${thn}">${thn}</button>`;
+            const safeYear = parseInt(thn, 10) || 2026;
+            const activeCls = (currentTahun === safeYear) ? 'active' : '';
+            html += `<button type="button" class="period-pill ${activeCls}" data-year="${safeYear}">${safeYear}</button>`;
         });
         yearPillsWrap.innerHTML = html;
     }
@@ -1255,7 +1288,7 @@ document.addEventListener('DOMContentLoaded', function() {
         monthKeys.forEach(bId => {
             const bData = monthsForYear[bId];
             const activeCls = (currentBulan === String(bId)) ? 'active' : '';
-            html += `<button type="button" class="period-pill ${activeCls}" data-month="${bId}">${bData.nama || bId}</button>`;
+            html += `<button type="button" class="period-pill ${activeCls}" data-month="${escapeHtml(bId)}">${escapeHtml(bData.nama || bId)}</button>`;
         });
         monthPillsWrap.innerHTML = html;
     }
@@ -1354,17 +1387,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 capaianDescText.textContent = dataset.ringkasan_eksekutif.deskripsi || '';
             }
 
-            // Bangun tampilan data lengkap
+            // Bangun tampilan data lengkap (seluruh nilai dinamis di-escape)
             let html = `
                 <!-- KPI GRID -->
                 <section class="kpi-grid" id="kpiGridContainer" aria-label="Ringkasan Indikator Kinerja Utama">
             `;
             (dataset.kpi_utama || []).forEach(item => {
+                const kpiVal = item.format || (Number(item.nilai || 0)).toLocaleString('id-ID');
                 html += `
-                    <div class="kpi-card" data-kpi-id="${item.id || ''}">
-                        <div class="kpi-label">${item.label || ''}</div>
-                        <div class="kpi-value">${item.format || (item.nilai || 0).toLocaleString('id-ID')}</div>
-                        <div class="kpi-desc">${item.keterangan || ''}</div>
+                    <div class="kpi-card" data-kpi-id="${escapeHtml(item.id || '')}">
+                        <div class="kpi-label">${escapeHtml(item.label || '')}</div>
+                        <div class="kpi-value">${escapeHtml(kpiVal)}</div>
+                        <div class="kpi-desc">${escapeHtml(item.keterangan || '')}</div>
                     </div>
                 `;
             });
@@ -1375,14 +1409,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 <section class="content-box">
                     <div class="box-title-wrap">
                         <h2 class="box-title">Sasaran Strategis &amp; Target vs Realisasi</h2>
-                        <span class="box-tag">Perjanjian Kinerja Resmi ${tahun}</span>
+                        <span class="box-tag">Perjanjian Kinerja Resmi ${escapeHtml(tahun)}</span>
                     </div>
                     <div class="targets-list">
             `;
             (dataset.sasaran_strategis || []).forEach(sas => {
-                const targetVal = sas.target || 0;
-                const realVal = sas.realisasi || 0;
-                const persen = sas.persen || 0;
+                const targetVal = Number(sas.target || 0);
+                const realVal = Number(sas.realisasi || 0);
+                const persen = Number(sas.persen || 0);
                 const barWidth = Math.min(100, Math.max(0, persen));
                 const badgeClass = (persen >= 100) ? 'badge-success' : ((persen > 0) ? 'badge-running' : 'badge-scheduled');
                 const badgeText = (persen >= 100) ? persen.toFixed(1) + '% (Tercapai)' : ((persen > 0) ? persen.toFixed(2) + '% (Berjalan)' : 'Terjadwal TW-II');
@@ -1391,21 +1425,21 @@ document.addEventListener('DOMContentLoaded', function() {
                     <article class="target-item">
                         <div class="target-header">
                             <div>
-                                <div class="target-title">${sas.sasaran || ''}</div>
-                                <div class="target-indicator"><strong>Indikator:</strong> ${sas.indikator || ''}</div>
+                                <div class="target-title">${escapeHtml(sas.sasaran || '')}</div>
+                                <div class="target-indicator"><strong>Indikator:</strong> ${escapeHtml(sas.indikator || '')}</div>
                             </div>
-                            <span class="target-badge ${badgeClass}">${badgeText}</span>
+                            <span class="target-badge ${badgeClass}">${escapeHtml(badgeText)}</span>
                         </div>
                         <div class="progress-wrap">
                             <div class="progress-meta">
-                                <span class="progress-target-text">Target: <strong>${targetVal.toLocaleString('id-ID')} ${sas.satuan || ''}</strong></span>
-                                <span class="progress-realisasi-text">Realisasi: <strong>${realVal.toLocaleString('id-ID')} ${sas.satuan || ''}</strong></span>
+                                <span class="progress-target-text">Target: <strong>${targetVal.toLocaleString('id-ID')} ${escapeHtml(sas.satuan || '')}</strong></span>
+                                <span class="progress-realisasi-text">Realisasi: <strong>${realVal.toLocaleString('id-ID')} ${escapeHtml(sas.satuan || '')}</strong></span>
                             </div>
                             <div class="progress-bar-bg">
                                 <div class="progress-bar-fill" style="width: ${barWidth}%;"></div>
                             </div>
                         </div>
-                        <div class="target-keterangan">${sas.keterangan || ''}</div>
+                        <div class="target-keterangan">${escapeHtml(sas.keterangan || '')}</div>
                     </article>
                 `;
             });
@@ -1416,31 +1450,32 @@ document.addEventListener('DOMContentLoaded', function() {
             html += `
                 <section class="content-box">
                     <div class="box-title-wrap">
-                        <h2 class="box-title">${seb.judul || 'Rincian Peserta Edukasi K3'}</h2>
-                        <span class="box-tag">Total: ${(seb.total || 0).toLocaleString('id-ID')} Peserta</span>
+                        <h2 class="box-title">${escapeHtml(seb.judul || 'Rincian Peserta Edukasi K3')}</h2>
+                        <span class="box-tag">Total: ${Number(seb.total || 0).toLocaleString('id-ID')} Peserta</span>
                     </div>
                     <div class="analytics-panel">
                         <div class="chart-doughnut-wrap">
                             <canvas id="chartSebaranPeserta"></canvas>
                             <div class="chart-center-metric">
-                                <div class="center-num" id="chartCenterNum">${(seb.total || 0).toLocaleString('id-ID')}</div>
+                                <div class="center-num" id="chartCenterNum">${Number(seb.total || 0).toLocaleString('id-ID')}</div>
                                 <div class="center-lbl">Peserta</div>
                             </div>
                         </div>
                         <div class="category-breakdown-list">
             `;
             (seb.kategori || []).forEach(kat => {
-                const barW = Math.min(100, Math.max(0, kat.persen || 0));
-                const col = kat.warna || '#09377D';
+                const katPersen = Number(kat.persen || 0);
+                const barW = Math.min(100, Math.max(0, katPersen));
+                const col = safeCssColor(kat.warna);
                 html += `
                     <div class="category-row">
                         <div class="cat-row-top">
                             <div class="cat-label-wrap">
                                 <span class="cat-dot" style="background: ${col};"></span>
-                                <span>${kat.label || ''}</span>
+                                <span>${escapeHtml(kat.label || '')}</span>
                             </div>
                             <div class="cat-stat-nums">
-                                <strong>${(kat.jumlah || 0).toLocaleString('id-ID')}</strong> Orang (${(kat.persen || 0).toFixed(1)}%)
+                                <strong>${Number(kat.jumlah || 0).toLocaleString('id-ID')}</strong> Orang (${katPersen.toFixed(1)}%)
                             </div>
                         </div>
                         <div class="cat-progress-bg">
@@ -1462,41 +1497,41 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div class="companies-grid">
             `;
             compList.forEach(comp => {
-                const logo = comp.resolved_logo || '';
-                const domain = comp.domain || '';
+                const logo = safeLogoUrl(comp.resolved_logo);
+                const domain = isValidDomain(comp.domain) ? String(comp.domain).trim() : '';
                 const initials = comp.initials || 'K3';
                 html += `
                     <article class="company-card">
                         <div class="company-header">
-                            <div class="company-logo-frame" title="${comp.nama || ''}">
+                            <div class="company-logo-frame" title="${escapeHtml(comp.nama || '')}">
                                 ${logo ? `
-                                    <img src="${logo}" 
-                                         alt="Logo ${comp.singkatan || comp.nama || ''}" 
+                                    <img src="${escapeHtml(logo)}" 
+                                         alt="Logo ${escapeHtml(comp.singkatan || comp.nama || '')}" 
                                          class="company-logo-img"
-                                         data-domain="${domain}"
-                                         data-initials="${initials}"
+                                         data-domain="${escapeHtml(domain)}"
+                                         data-initials="${escapeHtml(initials)}"
                                          onerror="handleCompanyLogoError(this)">
                                 ` : `
-                                    <div class="company-avatar-fallback">${initials}</div>
+                                    <div class="company-avatar-fallback">${escapeHtml(initials)}</div>
                                 `}
                             </div>
                             <div class="company-title-info">
-                                <h3 class="company-name">${comp.nama || ''}</h3>
-                                <div class="company-bidang">${comp.bidang || ''}</div>
+                                <h3 class="company-name">${escapeHtml(comp.nama || '')}</h3>
+                                <div class="company-bidang">${escapeHtml(comp.bidang || '')}</div>
                             </div>
                         </div>
                         <div class="company-badges">
-                            <span class="comp-badge-service">${comp.layanan || 'Pengujian K3'}</span>
-                            <span class="comp-badge-status">${comp.status || 'Selesai Terverifikasi'}</span>
+                            <span class="comp-badge-service">${escapeHtml(comp.layanan || 'Pengujian K3')}</span>
+                            <span class="comp-badge-status">${escapeHtml(comp.status || 'Selesai Terverifikasi')}</span>
                         </div>
                         <div class="company-details-table">
                             <div class="comp-detail-row">
                                 <span class="label">Lokasi:</span>
-                                <span class="val">${comp.lokasi || 'Sumatera Utara'}</span>
+                                <span class="val">${escapeHtml(comp.lokasi || 'Sumatera Utara')}</span>
                             </div>
                             <div class="comp-detail-row">
                                 <span class="label">Periode:</span>
-                                <span class="val">${comp.periode || dataset.periode_label || ''}</span>
+                                <span class="val">${escapeHtml(comp.periode || dataset.periode_label || '')}</span>
                             </div>
                         </div>
                     </article>

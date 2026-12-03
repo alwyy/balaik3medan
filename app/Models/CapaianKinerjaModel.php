@@ -210,13 +210,22 @@ class CapaianKinerjaModel
 
     public static function resolveLogoUrl($company)
     {
-        if (!empty($company['logo_custom'])) {
-            return $company['logo_custom'];
+        if (!empty($company['logo_custom']) && is_string($company['logo_custom'])) {
+            $custom = trim($company['logo_custom']);
+            if (preg_match('#^https?://#i', $custom)) {
+                return $custom;
+            }
+            // Allow safe local relative asset paths only (no path traversal or executable schemes)
+            if (!str_contains($custom, '..') && !str_contains($custom, ':') && preg_match('#^assets/[a-zA-Z0-9_./ -]+$#', $custom)) {
+                return $custom;
+            }
         }
 
-        if (!empty($company['domain'])) {
-            $domain = trim($company['domain']);
-            return 'https://logo.clearbit.com/' . $domain;
+        if (!empty($company['domain']) && is_string($company['domain'])) {
+            $domain = strtolower(trim($company['domain']));
+            if (preg_match('/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/', $domain)) {
+                return 'https://logo.clearbit.com/' . $domain;
+            }
         }
 
         return '';

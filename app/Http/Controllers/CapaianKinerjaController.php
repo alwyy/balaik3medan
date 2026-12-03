@@ -20,8 +20,11 @@ class CapaianKinerjaController extends Controller
             $tipe = $defaultTipe;
         }
 
-        $tahun = (int)$request->query('tahun', $defaultTahun);
-        $bulan = sprintf('%02d', (int)$request->query('bulan', $defaultBulan));
+        $tahunRaw = (int)$request->query('tahun', $defaultTahun);
+        $tahun = ($tahunRaw >= 2000 && $tahunRaw <= 2100) ? $tahunRaw : (int)$defaultTahun;
+
+        $bulanRaw = (int)$request->query('bulan', $defaultBulan);
+        $bulan = ($bulanRaw >= 1 && $bulanRaw <= 12) ? sprintf('%02d', $bulanRaw) : sprintf('%02d', (int)$defaultBulan);
 
         $activeReport = CapaianKinerjaModel::getReportData($tipe, $tahun, $bulan);
         $bundle = CapaianKinerjaModel::getAllReportsBundle();

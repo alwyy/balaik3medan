@@ -500,7 +500,7 @@ $profile = $igProfile ?? [
             <div class="ig-profile-banner">
                 <div class="ig-banner-avatar">
                     <div class="ig-banner-avatar-inner">
-                        <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= filemtime(APP_ROOT . '/assets/kemnaker_mark.png') ?>" alt="Logo Balai K3 Medan">
+                        <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= file_exists(public_path('assets/kemnaker_mark.png')) ? filemtime(public_path('assets/kemnaker_mark.png')) : time() ?>" alt="Logo Balai K3 Medan">
                     </div>
                 </div>
                 <div class="ig-banner-info">
@@ -512,7 +512,7 @@ $profile = $igProfile ?? [
                     </span>
                     <span class="ig-banner-desc">Balai Keselamatan dan Kesehatan Kerja Medan &bull; Kemnaker RI</span>
                 </div>
-                <a href="<?= htmlspecialchars($profile['url'] ?? 'https://www.instagram.com/balaik3medan') ?>" target="_blank" rel="noopener noreferrer" class="ig-banner-link">
+                <a href="<?= htmlspecialchars(\App\Models\InstagramModel::sanitizeUrl($profile['url'] ?? null)) ?>" target="_blank" rel="noopener noreferrer" class="ig-banner-link">
                     <span>Ikuti Akun</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </a>
@@ -523,16 +523,21 @@ $profile = $igProfile ?? [
         <div class="gallery-posts-grid">
             <?php if (!empty($activities)): ?>
                 <?php foreach ($activities as $idx => $act): ?>
+                <?php
+                    $actUrl = \App\Models\InstagramModel::sanitizeUrl($act['url'] ?? null);
+                    $actImg = \App\Models\InstagramModel::sanitizeImage($act['image'] ?? null);
+                    $actImgSrc = str_starts_with($actImg, 'http') ? $actImg : asset($actImg);
+                ?>
                 <div class="gallery-ig-card" data-activity-id="<?= $idx ?>">
                     <div class="gallery-ig-media img-skeleton-wrap">
-                        <img src="<?= asset($act['image']) ?>" alt="<?= htmlspecialchars($act['title']) ?>" loading="lazy" decoding="async">
+                        <img src="<?= htmlspecialchars($actImgSrc) ?>" alt="<?= htmlspecialchars($act['title']) ?>" loading="lazy" decoding="async">
                         <span class="gallery-ig-tag"><?= htmlspecialchars($act['tag'] ?? '#KegiatanK3') ?></span>
                     </div>
 
                     <!-- AVATAR LINGKARAN TENGAH -->
                     <div class="gallery-ig-avatar" title="@balaik3medan (Akun Resmi Balai K3 Medan)">
                         <div class="gallery-ig-avatar-inner">
-                            <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= filemtime(APP_ROOT . '/assets/kemnaker_mark.png') ?>" alt="Logo Balai K3 Medan">
+                            <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= file_exists(public_path('assets/kemnaker_mark.png')) ? filemtime(public_path('assets/kemnaker_mark.png')) : time() ?>" alt="Logo Balai K3 Medan">
                         </div>
                         <span class="gallery-ig-avatar-badge" title="Instagram">
                             <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor">
@@ -552,7 +557,7 @@ $profile = $igProfile ?? [
                         </div>
                         <p class="gallery-ig-snippet"><?= htmlspecialchars($act['caption']) ?></p>
 
-                        <a href="<?= htmlspecialchars($act['url']) ?>" target="_blank" rel="noopener noreferrer" class="gallery-ig-btn" aria-label="Buka postingan <?= htmlspecialchars($act['title']) ?> di Instagram">
+                        <a href="<?= htmlspecialchars($actUrl) ?>" target="_blank" rel="noopener noreferrer" class="gallery-ig-btn" aria-label="Buka postingan <?= htmlspecialchars($act['title']) ?> di Instagram">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
@@ -574,7 +579,7 @@ $profile = $igProfile ?? [
         <div class="gallery-footer-cta">
             <h3>Ikuti Dokumentasi Kegiatan Terkini di Media Sosial</h3>
             <p>Dapatkan informasi terbaru seputar keselamatan kerja, pengujian laboratorium, dan sertifikasi personel K3.</p>
-            <a href="<?= htmlspecialchars($profile['url'] ?? 'https://www.instagram.com/balaik3medan') ?>" target="_blank" rel="noopener noreferrer" class="gallery-btn-primary-ig">
+            <a href="<?= htmlspecialchars(\App\Models\InstagramModel::sanitizeUrl($profile['url'] ?? null)) ?>" target="_blank" rel="noopener noreferrer" class="gallery-btn-primary-ig">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                 </svg>

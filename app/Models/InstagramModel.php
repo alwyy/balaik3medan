@@ -28,25 +28,74 @@ class InstagramModel
     }
 
     /**
+     * Validasi URL eksternal agar hanya mengizinkan skema http/https
+     */
+    public static function sanitizeUrl(?string $url, string $fallback = 'https://www.instagram.com/balaik3medan'): string
+    {
+        $url = trim((string) $url);
+        if ($url !== '' && preg_match('#^https?://#i', $url) && filter_var($url, FILTER_VALIDATE_URL)) {
+            return $url;
+        }
+        return $fallback;
+    }
+
+    /**
+     * Validasi path gambar lokal (assets/...) atau URL http/https
+     */
+    public static function sanitizeImage(?string $image, string $fallback = 'assets/activities/post_1.jpg'): string
+    {
+        $image = trim((string) $image);
+        if ($image === '') {
+            return $fallback;
+        }
+        if (preg_match('#^https?://#i', $image) && filter_var($image, FILTER_VALIDATE_URL)) {
+            return $image;
+        }
+        if (!str_contains($image, '..') && !str_contains($image, ':') && preg_match('#^assets/[a-zA-Z0-9_./ -]+$#', $image)) {
+            return $image;
+        }
+        return $fallback;
+    }
+
+    /**
+     * Normalisasi dan sanitasi item postingan
+     */
+    protected static function sanitizePosts(array $posts, string $defaultAccountUrl = 'https://www.instagram.com/balaik3medan'): array
+    {
+        $safe = [];
+        foreach ($posts as $idx => $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+            $item['image'] = self::sanitizeImage($item['image'] ?? null);
+            $item['url'] = self::sanitizeUrl($item['url'] ?? null, $defaultAccountUrl);
+            $safe[] = $item;
+        }
+        return $safe;
+    }
+
+    /**
      * Mengambil 12 postingan Instagram terbaru
      */
     public static function getLatestPosts($limit = 12)
     {
         $config = self::getConfig();
-        $limit = $limit ?: ($config['post_limit'] ?? 12);
+        $limit = max(1, (int) ($limit ?: ($config['post_limit'] ?? 12)));
+        $defaultUrl = self::sanitizeUrl($config['account_url'] ?? null);
 
         // 1. Cek apakah ada cache yang masih valid
         $cached = self::readCache($config);
         if ($cached !== null && !empty($cached)) {
-            return array_slice($cached, 0, $limit);
+            return array_slice(self::sanitizePosts($cached, $defaultUrl), 0, $limit);
         }
 
         // 2. Jika API diaktifkan dan ada token, coba ambil dari API
         if (!empty($config['api_enabled']) && !empty($config['access_token'])) {
             $apiPosts = self::fetchFromInstagramApi($config);
             if ($apiPosts !== null && !empty($apiPosts)) {
-                self::writeCache($config, $apiPosts);
-                return array_slice($apiPosts, 0, $limit);
+                $sanitized = self::sanitizePosts($apiPosts, $defaultUrl);
+                self::writeCache($config, $sanitized);
+                return array_slice($sanitized, 0, $limit);
             }
         }
 
@@ -93,23 +142,33 @@ class InstagramModel
      */
     protected static function fetchFromInstagramApi($config)
     {
-        $token = $config['access_token'];
-        $limit = $config['post_limit'] ?? 12;
-        $url = "https://graph.instagram.com/me/media?fields=id,caption,media_type,media_url,permalink,thumbnail_url,timestamp&limit={$limit}&access_token={$token}";
+        $token = (string) ($config['access_token'] ?? '');
+        $limit = max(1, min(50, (int) ($config['post_limit'] ?? 12)));
+        $url = "https://graph.instagram.com/me/media?fields=id,caption,media_type,media_url,permalink,thumbnail_url,timestamp&limit={$limit}";
 
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_TIMEOUT, 6);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 4);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
+        curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            'Authorization: Bearer ' . $token,
+            'Accept: application/json',
+        ]);
+        if (defined('CURLPROTO_HTTPS')) {
+            curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTPS);
+        }
 
         $response = curl_exec($ch);
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        $curlError = curl_error($ch);
+        $curlErrno = curl_errno($ch);
         curl_close($ch);
 
         if ($httpCode === 429 || $httpCode !== 200 || empty($response)) {
-            logger()->warning("[Instagram API] Request gagal. Code: {$httpCode}. Error: {$curlError}");
+            logger()->warning("[Instagram API] Request gagal. Code: {$httpCode}. Errno: {$curlErrno}");
             return null;
         }
 
@@ -118,11 +177,15 @@ class InstagramModel
             return null;
         }
 
+        $defaultUrl = self::sanitizeUrl($config['account_url'] ?? null);
         $normalized = [];
         $idx = 1;
         foreach ($result['data'] as $item) {
-            $imageUrl = $item['media_url'] ?? ($item['thumbnail_url'] ?? 'assets/activities/post_1.jpg');
-            $caption = $item['caption'] ?? '';
+            if (!is_array($item)) {
+                continue;
+            }
+            $imageUrl = self::sanitizeImage($item['media_url'] ?? ($item['thumbnail_url'] ?? null));
+            $caption = (string) ($item['caption'] ?? '');
             $lines = explode("\n", trim($caption));
             $title = !empty($lines[0]) ? mb_substr($lines[0], 0, 48) : 'Kegiatan K3 Balai K3 Medan';
 
@@ -133,7 +196,7 @@ class InstagramModel
                 'title' => $title,
                 'caption' => mb_substr($caption, 0, 120) . (mb_strlen($caption) > 120 ? '...' : ''),
                 'date' => isset($item['timestamp']) ? date('d M Y', strtotime($item['timestamp'])) : 'Terbaru',
-                'url' => $item['permalink'] ?? ($config['account_url'] ?? 'https://www.instagram.com/balaik3medan')
+                'url' => self::sanitizeUrl($item['permalink'] ?? null, $defaultUrl)
             ];
             $idx++;
         }
@@ -146,11 +209,12 @@ class InstagramModel
      */
     public static function getFallbackPosts($limit = 12)
     {
+        $limit = max(1, (int) $limit);
         $file = base_path('data/activities.json');
         if (file_exists($file)) {
             $data = json_decode(file_get_contents($file), true);
             if (is_array($data)) {
-                return array_slice($data, 0, $limit);
+                return array_slice(self::sanitizePosts($data), 0, $limit);
             }
         }
         return [];
