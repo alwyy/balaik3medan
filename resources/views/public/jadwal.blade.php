@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<style>
+<style nonce="{{ $cspNonce ?? '' }}">
 .jadwal-page-wrapper {
     display: flex;
     justify-content: center;
@@ -273,6 +273,13 @@
                 <tr><td>Minggu</td><td><span class="badge-libur">Libur</span></td></tr>
             </tbody>
         </table>
+
+        @php
+            $catatanLibur = 'Hari Libur Nasional dan Cuti Bersama mengikuti ketentuan Pemerintah.';
+        @endphp
+        <div style="margin-top:16px;padding:12px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:13px;color:#475569;text-align:left;">
+            <strong>Catatan Hari Libur:</strong> {{ $catatanLibur }}
+        </div>
 
         <div class="jadwal-footer">
             Medan, 2026<br>

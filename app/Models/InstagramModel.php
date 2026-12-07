@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Support\JsonDataStore;
+
 /**
  * InstagramModel
  * Model & Service untuk integrasi postingan Instagram Balai K3 Medan
@@ -18,8 +20,8 @@ class InstagramModel
             'api_enabled' => false,
             'access_token' => '',
             'cache_ttl' => 3600,
-            'cache_file' => base_path('data/instagram_cache.json'),
-            'fallback_file' => base_path('data/activities.json'),
+            'cache_file' => storage_path('app/data/instagram_cache.json'),
+            'fallback_file' => storage_path('app/data/activities.json'),
             'post_limit' => 12,
             'rate_limit_safety' => true,
             'account_url' => 'https://www.instagram.com/balaik3medan',
@@ -138,18 +140,29 @@ class InstagramModel
     }
 
     /**
-     * Memanggil Instagram Graph API / Basic Display API
+     * Memanggil Instagram Graph API (Instagram Login atau Business User ID)
      */
     protected static function fetchFromInstagramApi($config)
     {
-        $token = (string) ($config['access_token'] ?? '');
+        $token = trim((string) ($config['access_token'] ?? ''));
+        if ($token === '') {
+            return null;
+        }
+
         $limit = max(1, min(50, (int) ($config['post_limit'] ?? 12)));
-        $url = "https://graph.instagram.com/me/media?fields=id,caption,media_type,media_url,permalink,thumbnail_url,timestamp&limit={$limit}";
+        $userId = trim((string) ($config['user_id'] ?? ''));
+        $fields = 'id,caption,media_type,media_url,permalink,thumbnail_url,timestamp';
+
+        if ($userId !== '' && preg_match('/^[0-9]+$/', $userId)) {
+            $url = "https://graph.facebook.com/v21.0/{$userId}/media?fields={$fields}&limit={$limit}";
+        } else {
+            $url = "https://graph.instagram.com/me/media?fields={$fields}&limit={$limit}";
+        }
 
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_TIMEOUT, 6);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 8);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 4);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
         curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
@@ -177,26 +190,42 @@ class InstagramModel
             return null;
         }
 
+        return self::normalizeApiMedia($result['data'], $config);
+    }
+
+    /**
+     * Menormalisasi payload media Instagram Graph API menjadi format kartu website.
+     */
+    public static function normalizeApiMedia(array $items, ?array $config = null): array
+    {
+        $config = $config ?? self::getConfig();
         $defaultUrl = self::sanitizeUrl($config['account_url'] ?? null);
         $normalized = [];
         $idx = 1;
-        foreach ($result['data'] as $item) {
+
+        foreach ($items as $item) {
             if (!is_array($item)) {
                 continue;
             }
-            $imageUrl = self::sanitizeImage($item['media_url'] ?? ($item['thumbnail_url'] ?? null));
+            $mediaType = strtoupper((string) ($item['media_type'] ?? 'IMAGE'));
+            $rawImg = ($mediaType === 'VIDEO')
+                ? ($item['thumbnail_url'] ?? ($item['media_url'] ?? null))
+                : ($item['media_url'] ?? ($item['thumbnail_url'] ?? null));
+
+            $imageUrl = self::sanitizeImage($rawImg);
             $caption = (string) ($item['caption'] ?? '');
             $lines = explode("\n", trim($caption));
-            $title = !empty($lines[0]) ? mb_substr($lines[0], 0, 48) : 'Kegiatan K3 Balai K3 Medan';
+            $title = !empty($lines[0]) ? mb_substr($lines[0], 0, 56) : 'Kegiatan K3 Balai K3 Medan';
 
             $normalized[] = [
                 'id' => $item['id'] ?? $idx,
+                'media_type' => $mediaType,
                 'image' => $imageUrl,
                 'tag' => 'Instagram Post',
                 'title' => $title,
-                'caption' => mb_substr($caption, 0, 120) . (mb_strlen($caption) > 120 ? '...' : ''),
+                'caption' => mb_substr($caption, 0, 180) . (mb_strlen($caption) > 180 ? '...' : ''),
                 'date' => isset($item['timestamp']) ? date('d M Y', strtotime($item['timestamp'])) : 'Terbaru',
-                'url' => self::sanitizeUrl($item['permalink'] ?? null, $defaultUrl)
+                'url' => self::sanitizeUrl($item['permalink'] ?? null, $defaultUrl),
             ];
             $idx++;
         }
@@ -205,32 +234,58 @@ class InstagramModel
     }
 
     /**
-     * Membaca postingan cadangan dari data/activities.json
+     * Sinkronisasi manual / terjadwal feed Instagram terbaru ke cache lokal.
+     */
+    public static function syncNow(): array
+    {
+        $config = self::getConfig();
+        if (empty($config['api_enabled']) || trim((string) ($config['access_token'] ?? '')) === '') {
+            return [
+                'synced' => false,
+                'count' => 0,
+                'reason' => 'INSTAGRAM_API_ENABLED=false atau INSTAGRAM_ACCESS_TOKEN belum dikonfigurasi.',
+            ];
+        }
+
+        $apiPosts = self::fetchFromInstagramApi($config);
+        if (empty($apiPosts)) {
+            return [
+                'synced' => false,
+                'count' => 0,
+                'reason' => 'Gagal mengambil data dari Instagram Graph API. Periksa masa berlaku token dan koneksi HTTPS.',
+            ];
+        }
+
+        $defaultUrl = self::sanitizeUrl($config['account_url'] ?? null);
+        $sanitized = self::sanitizePosts($apiPosts, $defaultUrl);
+        self::writeCache($config, $sanitized);
+
+        return [
+            'synced' => true,
+            'count' => count($sanitized),
+            'reason' => 'Berhasil menyinkronkan postingan terbaru dari Instagram.',
+        ];
+    }
+
+    /**
+     * Membaca postingan cadangan dari storage/app/data/activities.json (seed: data/activities.json)
      */
     public static function getFallbackPosts($limit = 12)
     {
         $limit = max(1, (int) $limit);
-        $file = base_path('data/activities.json');
-        if (file_exists($file)) {
-            $data = json_decode(file_get_contents($file), true);
-            if (is_array($data)) {
-                return array_slice(self::sanitizePosts($data), 0, $limit);
-            }
+        $data = JsonDataStore::read('activities.json', []);
+        if (!empty($data)) {
+            return array_slice(self::sanitizePosts($data), 0, $limit);
         }
         return [];
     }
 
     /**
-     * Menyimpan postingan
+     * Menyimpan postingan ke storage/app/data/activities.json
      */
     public static function savePosts(array $posts)
     {
-        $file = base_path('data/activities.json');
-        $dir = dirname($file);
-        if (!is_dir($dir)) {
-            @mkdir($dir, 0755, true);
-        }
-        return file_put_contents($file, json_encode($posts, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) !== false;
+        return JsonDataStore::write('activities.json', $posts);
     }
 
     /**

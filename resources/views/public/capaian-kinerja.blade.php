@@ -35,7 +35,7 @@ $sebaran = $activeReport['sebaran_peserta_webinar'] ?? [];
 $companies = $activeReport['perusahaan_mitra'] ?? [];
 ?>
 
-<style>
+<style nonce="{{ $cspNonce ?? '' }}">
 /* ==========================================================================
    HALAMAN CAPAIAN KINERJA - DATA-FIRST RESMI (MINIMALIS & RESPONTIF)
    ========================================================================== */
@@ -694,6 +694,10 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
     transform: scale(1.04);
 }
 
+.company-logo-fallback-web {
+    border-radius: 5px;
+}
+
 .company-avatar-fallback {
     width: 100%;
     height: 100%;
@@ -911,9 +915,11 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
                     </button>
                 </div>
 
-                <div class="report-cms-status">
+                <div class="report-cms-status" style="gap:10px;flex-wrap:wrap;">
                     <span class="status-dot-pulse"></span>
                     <span>Format Laporan Terintegrasi</span>
+                    <button type="button" id="btnExportCapaianCsv" class="period-pill" title="Unduh data laporan aktif sebagai CSV">Ekspor CSV</button>
+                    <button type="button" id="btnPrintCapaian" class="period-pill" title="Cetak halaman capaian kinerja">Cetak</button>
                 </div>
             </div>
 
@@ -1095,6 +1101,29 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
                             @endif
                         </div>
                     </div>
+
+                    @if (!empty($sebaran['kategori']))
+                        <div style="margin-top:20px;overflow-x:auto;">
+                            <table style="width:100%;border-collapse:collapse;font-size:13px;" aria-label="Tabel data sebaran peserta webinar">
+                                <thead>
+                                    <tr style="background:#f1f5f9;color:#09377D;text-align:left;">
+                                        <th style="padding:9px 12px;border:1px solid #e2e8f0;">Kategori Peserta</th>
+                                        <th style="padding:9px 12px;border:1px solid #e2e8f0;text-align:right;">Jumlah (Orang)</th>
+                                        <th style="padding:9px 12px;border:1px solid #e2e8f0;text-align:right;">Persentase</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($sebaran['kategori'] as $kat)
+                                        <tr>
+                                            <td style="padding:8px 12px;border:1px solid #e2e8f0;">{{ $kat['label'] ?? '' }}</td>
+                                            <td style="padding:8px 12px;border:1px solid #e2e8f0;text-align:right;">{{ number_format($kat['jumlah'] ?? 0) }}</td>
+                                            <td style="padding:8px 12px;border:1px solid #e2e8f0;text-align:right;">{{ number_format($kat['persen'] ?? 0, 1) }}%</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    @endif
                 </section>
 
                 <!-- ==================================================================
@@ -1109,6 +1138,9 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
                     </div>
 
                     <div class="companies-grid" id="companiesGridContainer">
+                        @php
+                            $defaultWebLogo = asset('assets/image_not_found.jpg');
+                        @endphp
                         @foreach ($companies as $comp)
                             @php
                                 $logoUrl = $comp['resolved_logo'] ?? '';
@@ -1118,16 +1150,17 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
                             <article class="company-card">
                                 <div class="company-header">
                                     <div class="company-logo-frame" title="{{ $comp['nama'] ?? '' }}">
-                                        @if (!empty($logoUrl))
-                                            <img src="{{ $logoUrl }}" 
-                                                 alt="Logo {{ $comp['singkatan'] ?? $comp['nama'] }}" 
-                                                 class="company-logo-img"
+                                        <img src="{{ !empty($logoUrl) ? $logoUrl : $defaultWebLogo }}" 
+                                             alt="Logo {{ $comp['singkatan'] ?? $comp['nama'] }}" 
+                                             class="company-logo-img{{ empty($logoUrl) ? ' company-logo-fallback-web' : '' }}"
+                                             loading="lazy"
+                                             decoding="async"
+                                             @if (!empty($logoUrl))
                                                  data-domain="{{ $domain }}"
-                                                 data-initials="{{ $initials }}"
-                                                 onerror="handleCompanyLogoError(this)">
-                                        @else
-                                            <div class="company-avatar-fallback">{{ $initials }}</div>
-                                        @endif
+                                             @else
+                                                 data-logo-fallback-done="1"
+                                             @endif
+                                             data-initials="{{ $initials }}">
                                     </div>
 
                                     <div class="company-title-info">
@@ -1173,8 +1206,9 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
 <!-- ==========================================================================
      SCRIPT SINKRONISASI DATA DINAMIS & RESPONSIF DARI CMS
      ========================================================================== -->
-<script>
+<script nonce="{{ $cspNonce ?? '' }}">
 window.CAPAIAN_BUNDLE = @json($bundle);
+const DEFAULT_WEB_LOGO = @json(asset('assets/image_not_found.jpg'));
 
 function escapeHtml(str) {
     return String(str ?? '')
@@ -1205,11 +1239,13 @@ function isValidDomain(domain) {
 }
 
 /**
- * Fallback Bertingkat Logo Perusahaan dari Internet
+ * Fallback Bertingkat Logo Perusahaan dari Internet (fallback akhir: logo web)
  */
 function handleCompanyLogoError(img) {
+    if (img.dataset.logoFallbackDone === '1') {
+        return;
+    }
     const domain = (img.getAttribute('data-domain') || '').trim();
-    const initials = img.getAttribute('data-initials') || 'K3';
     const retryCount = parseInt(img.getAttribute('data-retry') || '0', 10);
 
     if (isValidDomain(domain) && retryCount === 0) {
@@ -1217,15 +1253,12 @@ function handleCompanyLogoError(img) {
         img.src = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(domain) + '&sz=128';
     } else if (isValidDomain(domain) && retryCount === 1) {
         img.setAttribute('data-retry', '2');
-        img.src = 'https://unavatar.io/' + encodeURIComponent(domain);
+        img.src = 'https://unavatar.io/' + encodeURIComponent(domain) + '?fallback=false';
     } else {
-        const frame = img.parentElement;
-        if (frame) {
-            const fallback = document.createElement('div');
-            fallback.className = 'company-avatar-fallback';
-            fallback.textContent = initials;
-            frame.replaceChildren(fallback);
-        }
+        img.dataset.logoFallbackDone = '1';
+        img.removeAttribute('data-domain');
+        img.classList.add('company-logo-fallback-web');
+        img.src = DEFAULT_WEB_LOGO;
     }
 }
 
@@ -1484,7 +1517,15 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                 `;
             });
-            html += `</div></div></section>`;
+            html += `</div></div>`;
+            if ((seb.kategori || []).length > 0) {
+                html += `<div style="margin-top:20px;overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;" aria-label="Tabel data sebaran peserta webinar"><thead><tr style="background:#f1f5f9;color:#09377D;text-align:left;"><th style="padding:9px 12px;border:1px solid #e2e8f0;">Kategori Peserta</th><th style="padding:9px 12px;border:1px solid #e2e8f0;text-align:right;">Jumlah (Orang)</th><th style="padding:9px 12px;border:1px solid #e2e8f0;text-align:right;">Persentase</th></tr></thead><tbody>`;
+                (seb.kategori || []).forEach(kat => {
+                    html += `<tr><td style="padding:8px 12px;border:1px solid #e2e8f0;">${escapeHtml(kat.label || '')}</td><td style="padding:8px 12px;border:1px solid #e2e8f0;text-align:right;">${Number(kat.jumlah || 0).toLocaleString('id-ID')}</td><td style="padding:8px 12px;border:1px solid #e2e8f0;text-align:right;">${Number(kat.persen || 0).toFixed(1)}%</td></tr>`;
+                });
+                html += `</tbody></table></div>`;
+            }
+            html += `</section>`;
 
             // PERUSAHAAN MITRA
             const compList = dataset.perusahaan_mitra || [];
@@ -1504,16 +1545,13 @@ document.addEventListener('DOMContentLoaded', function() {
                     <article class="company-card">
                         <div class="company-header">
                             <div class="company-logo-frame" title="${escapeHtml(comp.nama || '')}">
-                                ${logo ? `
-                                    <img src="${escapeHtml(logo)}" 
-                                         alt="Logo ${escapeHtml(comp.singkatan || comp.nama || '')}" 
-                                         class="company-logo-img"
-                                         data-domain="${escapeHtml(domain)}"
-                                         data-initials="${escapeHtml(initials)}"
-                                         onerror="handleCompanyLogoError(this)">
-                                ` : `
-                                    <div class="company-avatar-fallback">${escapeHtml(initials)}</div>
-                                `}
+                                <img src="${escapeHtml(logo || DEFAULT_WEB_LOGO)}" 
+                                     alt="Logo ${escapeHtml(comp.singkatan || comp.nama || '')}" 
+                                     class="company-logo-img${logo ? '' : ' company-logo-fallback-web'}"
+                                     loading="lazy"
+                                     decoding="async"
+                                     ${logo ? `data-domain="${escapeHtml(domain)}"` : 'data-logo-fallback-done="1"'}
+                                     data-initials="${escapeHtml(initials)}">
                             </div>
                             <div class="company-title-info">
                                 <h3 class="company-name">${escapeHtml(comp.nama || '')}</h3>
@@ -1539,7 +1577,10 @@ document.addEventListener('DOMContentLoaded', function() {
             });
             html += `</div></section>`;
 
-            if (reportContentWrap) reportContentWrap.innerHTML = html;
+            if (reportContentWrap) {
+                reportContentWrap.innerHTML = html;
+                bindCompanyLogoFallbacks(reportContentWrap);
+            }
             doughnutChartInstance = null;
             initOrUpdateChart(seb, seb.total || 0);
 
@@ -1623,6 +1664,59 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!btn) return;
             currentBulan = btn.getAttribute('data-month') || '01';
             renderReportView(currentTipe, currentTahun, currentBulan);
+        });
+    }
+
+    function bindCompanyLogoFallbacks(root) {
+        (root || document).querySelectorAll('img.company-logo-img').forEach(function(img) {
+            if (img.dataset.logoBound) return;
+            img.dataset.logoBound = '1';
+            img.addEventListener('error', function() {
+                handleCompanyLogoError(img);
+            });
+            if (img.complete && img.naturalWidth === 0) {
+                handleCompanyLogoError(img);
+            }
+        });
+    }
+
+    bindCompanyLogoFallbacks(document);
+
+    // CSV Export (aman dari CSV formula injection) & Print
+    function csvCell(val) {
+        let s = String(val ?? '');
+        if (/^[=+\-@\t\r]/.test(s)) {
+            s = "'" + s;
+        }
+        return '"' + s.replace(/"/g, '""') + '"';
+    }
+
+    const btnExportCsv = document.getElementById('btnExportCapaianCsv');
+    if (btnExportCsv) {
+        btnExportCsv.addEventListener('click', function() {
+            const ds = getActiveDataset(currentTipe, currentTahun, currentBulan);
+            if (!ds) return;
+            const rows = [['Bagian', 'Indikator / Item', 'Target', 'Realisasi', 'Persen', 'Keterangan']];
+            (ds.kpi_utama || []).forEach(k => rows.push(['KPI Utama', k.label || '', '', k.format || k.nilai || '', '', k.keterangan || '']));
+            (ds.sasaran_strategis || []).forEach(s => rows.push(['Sasaran Strategis', s.indikator || s.sasaran || '', (s.target ?? '') + ' ' + (s.satuan || ''), (s.realisasi ?? '') + ' ' + (s.satuan || ''), (s.persen ?? '') + '%', s.keterangan || '']));
+            const seb = ds.sebaran_peserta_webinar || {};
+            (seb.kategori || []).forEach(c => rows.push(['Sebaran Peserta', c.label || '', '', c.jumlah ?? 0, (c.persen ?? 0) + '%', '']));
+            const csv = rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'capaian-kinerja-' + currentTipe + '-' + currentTahun + (currentTipe === 'bulanan' ? '-' + currentBulan : '') + '.csv';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(link.href);
+        });
+    }
+
+    const btnPrint = document.getElementById('btnPrintCapaian');
+    if (btnPrint) {
+        btnPrint.addEventListener('click', function() {
+            window.print();
         });
     }
 

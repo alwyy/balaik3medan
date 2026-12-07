@@ -45,12 +45,24 @@ document.addEventListener("DOMContentLoaded", function () {
             requestAnimationFrame(raf);
         }
 
-        // Smooth scroll for internal anchor links (e.g. href="#layanan")
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        // Smooth scroll for internal anchor links (e.g. href="#contact" or "/#about" on same page)
+        document.querySelectorAll('a[href*="#"]').forEach(anchor => {
             anchor.addEventListener("click", function (e) {
-                const targetId = this.getAttribute("href");
-                if (targetId && targetId.length > 1 && targetId.startsWith("#")) {
-                    const targetEl = document.querySelector(targetId);
+                const rawHref = this.getAttribute("href");
+                if (!rawHref || rawHref === "#") return;
+                let targetHash = "";
+                if (rawHref.startsWith("#")) {
+                    targetHash = rawHref;
+                } else {
+                    try {
+                        const parsed = new URL(this.href, window.location.href);
+                        if (parsed.origin === window.location.origin && parsed.pathname === window.location.pathname && parsed.hash.length > 1) {
+                            targetHash = parsed.hash;
+                        }
+                    } catch (_) {}
+                }
+                if (targetHash && targetHash.length > 1) {
+                    const targetEl = document.querySelector(targetHash);
                     if (targetEl) {
                         e.preventDefault();
                         lenis.scrollTo(targetEl, { offset: -70, duration: 1.2 });
@@ -130,9 +142,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const slides = document.querySelectorAll(".slide");
     const slider = document.getElementById("slider");
 
+    const prefersReducedMotionGlobal = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     if (slides.length > 0 && slider) {
         let index = 0;
-        let interval;
+        let interval = null;
 
         function showSlide(i) {
             slides.forEach(slide => slide.classList.remove("active"));
@@ -147,11 +161,15 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         function startSlide() {
+            if (prefersReducedMotionGlobal || interval) return;
             interval = setInterval(nextSlide, 3800);
         }
 
         function stopSlide() {
-            clearInterval(interval);
+            if (interval) {
+                clearInterval(interval);
+                interval = null;
+            }
         }
 
         slider.addEventListener("mouseenter", stopSlide);
@@ -227,9 +245,51 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     /* ==========================================================================
-       7. BUTTON ACTIVE PRESS MICRO-INTERACTION
+       7. BUTTON ACTIVE PRESS MICRO-INTERACTION & HERO CURSOR MOVEMENT
        ========================================================================== */
+    const prefersReducedMotionBtns = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    document.querySelectorAll(".hero-actions .btn").forEach(btn => {
+        if (prefersReducedMotionBtns) return;
+
+        btn.addEventListener("pointermove", function (e) {
+            if (e.pointerType === "touch") return;
+            const rect = this.getBoundingClientRect();
+            const relX = (e.clientX - rect.left) / rect.width - 0.5;
+            const relY = (e.clientY - rect.top) / rect.height - 0.5;
+            this.style.setProperty("--mx", (relX * 10).toFixed(2) + "px");
+            this.style.setProperty("--my", (relY * 8).toFixed(2) + "px");
+        });
+
+        btn.addEventListener("pointerdown", function (e) {
+            this.classList.add("is-pressed");
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height) * 1.4;
+            const ripple = document.createElement("span");
+            ripple.className = "btn-cursor-ripple";
+            ripple.style.width = size + "px";
+            ripple.style.height = size + "px";
+            ripple.style.left = (e.clientX - rect.left - size / 2) + "px";
+            ripple.style.top = (e.clientY - rect.top - size / 2) + "px";
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 580);
+        });
+
+        const resetHeroBtn = function () {
+            btn.classList.remove("is-pressed");
+        };
+
+        btn.addEventListener("pointerup", resetHeroBtn);
+        btn.addEventListener("pointercancel", resetHeroBtn);
+        btn.addEventListener("pointerleave", function () {
+            resetHeroBtn();
+            this.style.setProperty("--mx", "0px");
+            this.style.setProperty("--my", "0px");
+        });
+    });
+
     document.querySelectorAll(".btn, button, .service-card-link").forEach(btn => {
+        if (btn.closest(".hero-actions")) return;
         btn.addEventListener("mousedown", function () {
             this.style.transform = "translateY(0) scale(0.98)";
         });
@@ -293,7 +353,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 badge: "Kantor Pusat Balai K3",
                 risiko: "Kawasan Industri Medan (KIM), manufaktur, pergudangan, PKS kelapa sawit, perkebunan karet, dan pelabuhan internasional.",
                 layananTags: ["#FaktorFisika", "#HigieneIndustri", "#Ergonomi", "#KesehatanKerja", "#BimtekSMK3"],
-                sop: "3–5 Hari Kerja Sampling &bull; Akreditasi KAN LP-608-IDN"
+                sop: "3–5 Hari Kerja Sampling &bull; Akreditasi KAN LP-812-IDN"
             },
             aceh: {
                 name: "Aceh",
@@ -720,8 +780,9 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
-        // Autoplay Interval (berputar sendiri setiap 3.5 detik)
+        // Autoplay Interval (berputar sendiri setiap 3.5 detik, nonaktif jika prefers-reduced-motion)
         const startAutoplay = () => {
+            if (prefersReducedMotionGlobal) return;
             if (autoplayTimer) clearInterval(autoplayTimer);
             autoplayTimer = setInterval(nextSlide, 3500);
         };
@@ -787,46 +848,16 @@ document.addEventListener("DOMContentLoaded", function () {
     initActivityCarousel();
 
     /* ==========================================================================
-       11. INTERACTIVE VISI MISI TABS FILTER
+       11. REDIRECT ANCHOR LAMA KE HALAMAN /tugas-fungsi
        ========================================================================== */
-    const initVisiMisiTabs = () => {
-        const tabs = document.querySelectorAll(".vm-tab-btn");
-        const items = document.querySelectorAll(".vm-item");
-        if (tabs.length === 0 || items.length === 0) return;
-
-        tabs.forEach(tab => {
-            tab.addEventListener("click", () => {
-                const filter = tab.getAttribute("data-filter");
-
-                // Update active tab button
-                tabs.forEach(t => {
-                    t.classList.remove("active");
-                    t.setAttribute("aria-selected", "false");
-                });
-                tab.classList.add("active");
-                tab.setAttribute("aria-selected", "true");
-
-                // Filter items with micro-animation
-                items.forEach(item => {
-                    const category = item.getAttribute("data-category");
-                    if (filter === "all" || category === filter) {
-                        item.classList.remove("vm-hidden");
-                        item.style.opacity = "0";
-                        item.style.transform = "translateY(12px)";
-                        requestAnimationFrame(() => {
-                            item.style.transition = "opacity 0.35s ease, transform 0.35s ease";
-                            item.style.opacity = "1";
-                            item.style.transform = "translateY(0)";
-                        });
-                    } else {
-                        item.classList.add("vm-hidden");
-                    }
-                });
-            });
-        });
+    const legacyHashRedirect = () => {
+        const legacyHash = "#" + "visi-" + "misi";
+        if (window.location.hash && window.location.hash.toLowerCase() === legacyHash) {
+            const baseHref = (document.querySelector("a.logo-area")?.getAttribute("href") || "/").replace(/\/+$/, "");
+            window.location.replace((baseHref === "" ? "" : baseHref) + "/tugas-fungsi");
+        }
     };
-
-    initVisiMisiTabs();
+    legacyHashRedirect();
 
     /* ==========================================================================
        10. GSAP + SCROLLTRIGGER: WORD-BY-WORD TITLE REVEAL (ALL HEADINGS)
@@ -945,8 +976,6 @@ document.addEventListener("DOMContentLoaded", function () {
             ".services-grid",
             ".activity-grid",
             ".gallery-posts-grid",
-            ".vm-grid",
-            ".vm-items-grid",
             ".kpi-grid",
             ".sasaran-grid",
             ".mitra-grid",
@@ -961,7 +990,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (processedElements.has(grid)) return;
                 processedElements.add(grid);
 
-                const cards = grid.querySelectorAll(".service-card, .activity-card, .gallery-ig-card, .vm-item, .vm-card, .kpi-card, .sasaran-box, .mitra-card, .contact-card, .jadwal-card, .jenis-card, .standar-card, .tugas-card");
+                const cards = grid.querySelectorAll(".service-card, .activity-card, .gallery-ig-card, .kpi-card, .sasaran-box, .mitra-card, .contact-card, .jadwal-card, .jenis-card, .standar-card, .tugas-card");
                 if (cards.length === 0) return;
 
                 cards.forEach(card => processedElements.add(card));
@@ -996,7 +1025,6 @@ document.addEventListener("DOMContentLoaded", function () {
             ".service-card",
             ".activity-card",
             ".gallery-ig-card",
-            ".vm-card-visi",
             ".about-image-wrap",
             ".about-image-card",
             ".wilayah-panel",
@@ -1055,7 +1083,6 @@ document.addEventListener("DOMContentLoaded", function () {
             ".service-card",
             ".activity-card",
             ".gallery-ig-card",
-            ".vm-item",
             ".kpi-card",
             ".sasaran-box",
             ".mitra-card",

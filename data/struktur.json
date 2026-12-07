@@ -1,0 +1,142 @@
+{
+  "dasar_hukum": "Pasal 47 Permenaker Nomor 1 Tahun 2022",
+  "ringkasan": "Struktur Balai K3 Medan terdiri atas Kepala Balai, Subbagian Umum, dan Kelompok Jabatan Fungsional.",
+  "verifikasi_ejaan": "TODO(verifikasi ejaan): Mohon verifikasi ejaan seluruh nama pegawai, gelar, NIP, serta item #6/#7 Penguji K3 Ahli Pertama.",
+  "pimpinan": {
+    "nama": "dr. Santi Yuliandri, M.Kes",
+    "jabatan": "Kepala Balai Keselamatan dan Kesehatan Kerja Medan",
+    "kelompok": "Pimpinan Balai",
+    "eselon": "Eselon III",
+    "nip": "19830702 200901 2 003",
+    "catatan": "TODO(verifikasi ejaan)"
+  },
+  "sayap": [
+    {
+      "id": "fungsional",
+      "judul": "Kelompok Jabatan Fungsional",
+      "badge": "Koordinator Keahlian",
+      "koordinator": {
+        "nama": "Syaiful, S.Si, M.K.M",
+        "jabatan": "Penguji K3 Ahli Madya (Sub-Koordinator)",
+        "kelompok": "Kelompok Jabatan Fungsional",
+        "catatan": "TODO(verifikasi ejaan)"
+      },
+      "unit": [
+        {
+          "id": "penguji-muda",
+          "judul": "Penguji K3 Ahli Muda",
+          "kelompok": "Fungsional Penguji K3",
+          "pegawai": [
+            { "nama": "dr. Wayu Putri Wulandari", "jabatan": "Penguji K3 Ahli Muda", "kelompok": "Fungsional Penguji K3", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Fadjar Budi Suhartono, S.K.M", "jabatan": "Penguji K3 Ahli Muda", "kelompok": "Fungsional Penguji K3", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Agus Munandar, S.T", "jabatan": "Penguji K3 Ahli Muda", "kelompok": "Fungsional Penguji K3", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Jufri Cardo Pasaribu, S.T", "jabatan": "Penguji K3 Ahli Muda", "kelompok": "Fungsional Penguji K3", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Prihatmoko Saptinis H, M.K.M", "jabatan": "Penguji K3 Ahli Muda", "kelompok": "Fungsional Penguji K3", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Irza Menka Deviliany K, S.T", "jabatan": "Penguji K3 Ahli Muda", "kelompok": "Fungsional Penguji K3", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Shofia Rija Napitupulu, S.T", "jabatan": "Penguji K3 Ahli Muda", "kelompok": "Fungsional Penguji K3", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "dr. Olin Aditama, M.K.K", "jabatan": "Penguji K3 Ahli Muda", "kelompok": "Fungsional Penguji K3", "catatan": "TODO(verifikasi ejaan)" }
+          ]
+        },
+        {
+          "id": "penguji-pertama",
+          "judul": "Penguji K3 Ahli Pertama",
+          "kelompok": "Fungsional Penguji K3",
+          "pegawai": [
+            { "nama": "Sudana, S.K.M", "jabatan": "Penguji K3 Ahli Pertama", "kelompok": "Fungsional Penguji K3", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Aulia Fadhli Sani Lubis, S.T", "jabatan": "Penguji K3 Ahli Pertama", "kelompok": "Fungsional Penguji K3", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Astri Requita Br Tarigan, S.Si", "jabatan": "Penguji K3 Ahli Pertama", "kelompok": "Fungsional Penguji K3", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Desni J. Sihotang, S.K.M", "jabatan": "Penguji K3 Ahli Pertama", "kelompok": "Fungsional Penguji K3", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Agus Alfianto Sitinjak, SKM", "jabatan": "Penguji K3 Ahli Pertama", "kelompok": "Fungsional Penguji K3", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Jeremy Ocmiidia Eykel Putra", "jabatan": "Penguji K3 Ahli Pertama", "kelompok": "Fungsional Penguji K3", "catatan": "TODO(verifikasi ejaan): periksa apakah tergabung dengan baris berikut" },
+            { "nama": "Siagian, S.T.", "jabatan": "Penguji K3 Ahli Pertama", "kelompok": "Fungsional Penguji K3", "catatan": "TODO(verifikasi ejaan): periksa apakah marga dari baris sebelumnya" }
+          ]
+        },
+        {
+          "id": "fungsional-teknis",
+          "judul": "Fungsional Terampil & Teknis",
+          "kelompok": "Fungsional Lainnya",
+          "pegawai": [
+            { "nama": "Abdul Rahman", "jabatan": "Teknisi Litkayasa Penyelia", "kelompok": "Fungsional Lainnya", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Jernita Tambunan, A.Md", "jabatan": "Pranata Komputer Mahir", "kelompok": "Fungsional Lainnya", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Gunawan Wibisono, S.T", "jabatan": "Arsiparis Ahli Pertama", "kelompok": "Fungsional Lainnya", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Muhammad Arif, S.T", "jabatan": "Arsiparis Ahli Pertama", "kelompok": "Fungsional Lainnya", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Roida Pangaribuan, A.Md, A.K", "jabatan": "Pranata Laboratorium Kesehatan Terampil", "kelompok": "Fungsional Lainnya", "catatan": "TODO(verifikasi ejaan)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subbag-umum",
+      "judul": "Kepala Subbagian Umum",
+      "badge": "Manajemen Operasional • Eselon IV",
+      "koordinator": {
+        "nama": "Muhammad Rizki Nasution, S.H",
+        "jabatan": "Kepala Subbagian Umum",
+        "kelompok": "Subbagian Umum",
+        "nip": "19810412 201101 1 006",
+        "catatan": "TODO(verifikasi ejaan)"
+      },
+      "unit": [
+        {
+          "id": "keuangan-bmn",
+          "judul": "Keuangan, BMN & Pengadaan",
+          "kelompok": "Subbagian Umum",
+          "pegawai": [
+            { "nama": "Miftakhul Zahra Shofrina, S.E", "jabatan": "Analis Pengelolaan Keuangan APBN Ahli Pertama", "kelompok": "Fungsional Lainnya", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Friska Jenifer Manurung, A.Md", "jabatan": "Penata Laksana Barang Terampil (BMN)", "kelompok": "Fungsional Lainnya", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Efrianti Br Purba, A.Md", "jabatan": "Pranata Keuangan APBN Terampil", "kelompok": "Fungsional Lainnya", "catatan": "TODO(verifikasi ejaan)" }
+          ]
+        },
+        {
+          "id": "tata-usaha-ti",
+          "judul": "Tata Usaha, SDM & TI",
+          "kelompok": "Subbagian Umum",
+          "pegawai": [
+            { "nama": "Nur Khalilah, A.Md", "jabatan": "Pengolah Data dan Informasi", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Syamsuddin", "jabatan": "Pengadministrasi Perkantoran", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Rizal Ofgani Purba, S.T", "jabatan": "Penata Kelola Sistem & TI", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Ridwan Hermawan Syah, S.T", "jabatan": "Penata Kelola Sistem & TI", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Muhammad Abi Muzaki, S.Kom", "jabatan": "Penata Kelola Sistem & TI", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" }
+          ]
+        },
+        {
+          "id": "layanan-operasional",
+          "judul": "Layanan Operasional & Sarpras",
+          "kelompok": "Subbagian Umum",
+          "pegawai": [
+            { "nama": "Indria Primiaty, S.Si, M.M", "jabatan": "Penata Layanan Operasional", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Frida Simorangkir, S.K.M", "jabatan": "Penata Layanan Operasional", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Melva Septika, S.K.M", "jabatan": "Penata Layanan Operasional", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Tri Yudika, S.K.M", "jabatan": "Penata Layanan Operasional", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Royto Siagian, S.E", "jabatan": "Penata Layanan Operasional", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Irpan Subhan, S.K.M", "jabatan": "Penata Layanan Operasional", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Sri Juli Indiyati, S.K.M", "jabatan": "Penata Layanan Operasional", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Rina Agustin, S.Pd", "jabatan": "Penelaah Teknis Kebijakan", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Hasmela Revi, M.Kes", "jabatan": "Penelaah Teknis Kebijakan", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Dimas Anggit B, S.T", "jabatan": "Teknisi Sarana dan Prasarana", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Zeffry, S.T", "jabatan": "Teknisi Sarana dan Prasarana", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" },
+            { "nama": "Dedy Haryandy", "jabatan": "Operator Layanan Operasional", "kelompok": "Jabatan Pelaksana & Operasional", "catatan": "TODO(verifikasi ejaan)" }
+          ]
+        }
+      ]
+    }
+  ],
+  "rekap_demografi": {
+    "golongan": [
+      { "label": "Golongan IV (Pembina IV/a)", "jumlah": 4, "catatan": "TODO(konfirmasi)" },
+      { "label": "Golongan III (Penata Tk I, Penata, Penata Muda)", "jumlah": 27, "catatan": "TODO(konfirmasi)" },
+      { "label": "Golongan II (Pengatur II/c)", "jumlah": 4, "catatan": "TODO(konfirmasi)" },
+      { "label": "PPPK (Golongan IX, VII & Lainnya)", "jumlah": 8, "catatan": "TODO(konfirmasi)" }
+    ],
+    "pendidikan": [
+      { "label": "Pasca Sarjana (S2) & Profesi Dokter", "jumlah": 10, "catatan": "TODO(konfirmasi)" },
+      { "label": "Sarjana (S1 / D4)", "jumlah": 25, "catatan": "TODO(konfirmasi)" },
+      { "label": "Diploma (D3)", "jumlah": 5, "catatan": "TODO(konfirmasi)" },
+      { "label": "SLTA / Sederajat", "jumlah": 3, "catatan": "TODO(konfirmasi)" }
+    ],
+    "gender": [
+      { "label": "Laki-laki", "jumlah": 23, "catatan": "TODO(konfirmasi)" },
+      { "label": "Perempuan", "jumlah": 20, "catatan": "TODO(konfirmasi)" }
+    ]
+  }
+}

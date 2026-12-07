@@ -1,0 +1,67 @@
+{
+  "dasar_hukum": "Permenaker RI No. 1 Tahun 2022 tentang Organisasi dan Tata Kerja UPT di Kementerian Ketenagakerjaan",
+  "pasal_rujukan": "Pasal 45 – 49",
+  "tugas": "Melaksanakan pengujian, peningkatan kapasitas dan uji kompetensi personil, pemeriksaan kesehatan kerja, konsultansi, dan peningkatan jejaring di bidang K3.",
+  "fungsi": [
+    {
+      "nomor": "01",
+      "judul": "Penyusunan Rencana, Program dan Anggaran",
+      "deskripsi": "Penyusunan rencana, program dan anggaran.",
+      "kategori_links": []
+    },
+    {
+      "nomor": "02",
+      "judul": "Pelaksanaan Analisis dan Pengujian K3",
+      "deskripsi": "Pelaksanaan analisis dan pengujian K3.",
+      "kategori_links": [
+        { "slug": "pengujian-fisika", "label": "Pengujian Fisika" },
+        { "slug": "pengujian-kimia", "label": "Pengujian Kimia" },
+        { "slug": "pengujian-biologi", "label": "Pengujian Biologi" },
+        { "slug": "pengujian-air", "label": "Pengujian Air" },
+        { "slug": "lingkungan-hidup", "label": "Lingkungan Hidup" }
+      ]
+    },
+    {
+      "nomor": "03",
+      "judul": "Peningkatan Kapasitas & Uji Kompetensi Personil K3",
+      "deskripsi": "Pelaksanaan peningkatan kapasitas dan uji kompetensi personil K3.",
+      "kategori_links": [
+        { "slug": "pelatihan-sosialisasi", "label": "Pelatihan & Sosialisasi" }
+      ]
+    },
+    {
+      "nomor": "04",
+      "judul": "Pelaksanaan Pemeriksaan Kesehatan Kerja",
+      "deskripsi": "Pelaksanaan pemeriksaan kesehatan kerja.",
+      "kategori_links": [
+        { "slug": "kesehatan-kerja", "label": "Kesehatan Kerja" }
+      ]
+    },
+    {
+      "nomor": "05",
+      "judul": "Pelayanan Konsultasi & Rekomendasi Pengendalian K3",
+      "deskripsi": "Pelaksanaan pelayanan konsultasi dan rekomendasi pengendalian K3.",
+      "kategori_links": [
+        { "slug": "konsultasi", "label": "Konsultasi K3" }
+      ]
+    },
+    {
+      "nomor": "06",
+      "judul": "Peningkatan Jejaring K3",
+      "deskripsi": "Peningkatan jejaring K3.",
+      "kategori_links": []
+    },
+    {
+      "nomor": "07",
+      "judul": "Penyusunan Evaluasi dan Pelaporan",
+      "deskripsi": "Penyusunan evaluasi dan pelaporan.",
+      "kategori_links": []
+    },
+    {
+      "nomor": "08",
+      "judul": "Organisasi, SDM, Tata Laksana, Keuangan & BMN",
+      "deskripsi": "Pelaksanaan urusan organisasi dan SDM aparatur, tata laksana, keuangan, rumah tangga, persuratan, kearsipan, perlengkapan, dan pengelolaan BMN.",
+      "kategori_links": []
+    }
+  ]
+}

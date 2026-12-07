@@ -15,7 +15,7 @@ $profile = $igProfile ?? [
 ];
 ?>
 
-<style>
+<style nonce="{{ $cspNonce ?? '' }}">
 /* ==========================================================================
    HALAMAN GALERI KEGIATAN (THEME PUTIH & BERSIH K3 MEDAN)
    ========================================================================== */
@@ -238,15 +238,15 @@ $profile = $igProfile ?? [
 .gallery-ig-media {
     position: relative;
     width: 100%;
-    height: 250px;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
-    background: #f1f5f9;
+    background: #fafafa;
 }
 
 .gallery-ig-media img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
     transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -474,6 +474,118 @@ $profile = $igProfile ?? [
         grid-template-columns: 1fr;
     }
 }
+
+.gallery-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+.gallery-filter-chip {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    padding: 7px 15px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.gallery-filter-chip:hover {
+    border-color: var(--color-primary, #09377D);
+    color: var(--color-primary, #09377D);
+}
+.gallery-filter-chip.active {
+    background: var(--color-primary, #09377D);
+    border-color: var(--color-primary, #09377D);
+    color: #ffffff;
+}
+.gallery-lightbox-trigger {
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: transparent;
+}
+.gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: rgba(10, 15, 28, 0.82);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.gallery-lightbox.is-open {
+    display: flex;
+}
+.gallery-lightbox-dialog {
+    background: #ffffff;
+    border-radius: 18px;
+    max-width: 760px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.gallery-lightbox-media {
+    background: #0f172a;
+    max-height: 62vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.gallery-lightbox-media img {
+    max-width: 100%;
+    max-height: 62vh;
+    object-fit: contain;
+    display: block;
+}
+.gallery-lightbox-body {
+    padding: 18px 22px 22px;
+}
+.gallery-lightbox-title {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-primary, #09377D);
+}
+.gallery-lightbox-caption {
+    margin: 0;
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.55;
+}
+.gallery-lightbox-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+.gallery-lb-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.gallery-lb-btn:hover {
+    border-color: var(--color-primary, #09377D);
+    color: var(--color-primary, #09377D);
+}
 </style>
 
 <div class="gallery-page-wrap">
@@ -519,19 +631,48 @@ $profile = $igProfile ?? [
             </div>
         </div>
 
-        <!-- GRID 10 POSTINGAN TERBARU INSTAGRAM -->
-        <div class="gallery-posts-grid">
+        <!-- FILTER KATEGORI / TAG -->
+        @php
+            $galleryTags = [];
+            foreach ($activities as $actItem) {
+                $t = trim((string) ($actItem['tag'] ?? ''));
+                if ($t !== '' && !in_array($t, $galleryTags, true)) {
+                    $galleryTags[] = $t;
+                }
+            }
+        @endphp
+        @if (!empty($galleryTags))
+            <div class="gallery-filter-row" role="tablist" aria-label="Filter kategori dokumentasi">
+                <button type="button" class="gallery-filter-chip active" data-gallery-tag="all" aria-pressed="true">Semua</button>
+                @foreach ($galleryTags as $gTag)
+                    <button type="button" class="gallery-filter-chip" data-gallery-tag="{{ $gTag }}" aria-pressed="false">{{ $gTag }}</button>
+                @endforeach
+            </div>
+        @endif
+
+        <!-- GRID POSTINGAN TERBARU INSTAGRAM -->
+        <div class="gallery-posts-grid" id="galleryPostsGrid">
             <?php if (!empty($activities)): ?>
                 <?php foreach ($activities as $idx => $act): ?>
                 <?php
                     $actUrl = \App\Models\InstagramModel::sanitizeUrl($act['url'] ?? null);
                     $actImg = \App\Models\InstagramModel::sanitizeImage($act['image'] ?? null);
                     $actImgSrc = str_starts_with($actImg, 'http') ? $actImg : asset($actImg);
+                    $actTag = $act['tag'] ?? '#KegiatanK3';
                 ?>
-                <div class="gallery-ig-card" data-activity-id="<?= $idx ?>">
+                <div class="gallery-ig-card" data-activity-id="<?= $idx ?>" data-tag="<?= htmlspecialchars($actTag) ?>">
                     <div class="gallery-ig-media img-skeleton-wrap">
-                        <img src="<?= htmlspecialchars($actImgSrc) ?>" alt="<?= htmlspecialchars($act['title']) ?>" loading="lazy" decoding="async">
-                        <span class="gallery-ig-tag"><?= htmlspecialchars($act['tag'] ?? '#KegiatanK3') ?></span>
+                        <button type="button"
+                                class="gallery-lightbox-trigger"
+                                data-lb-index="<?= $idx ?>"
+                                data-lb-img="<?= htmlspecialchars($actImgSrc) ?>"
+                                data-lb-title="<?= htmlspecialchars($act['title']) ?>"
+                                data-lb-caption="<?= htmlspecialchars($act['caption']) ?>"
+                                data-lb-url="<?= htmlspecialchars($actUrl) ?>"
+                                aria-label="Perbesar foto <?= htmlspecialchars($act['title']) ?>">
+                            <img src="<?= htmlspecialchars($actImgSrc) ?>" alt="<?= htmlspecialchars($act['title']) ?>" loading="lazy" decoding="async">
+                        </button>
+                        <span class="gallery-ig-tag"><?= htmlspecialchars($actTag) ?></span>
                     </div>
 
                     <!-- AVATAR LINGKARAN TENGAH -->
@@ -589,5 +730,116 @@ $profile = $igProfile ?? [
 
     </div>
 </div>
+
+<!-- LIGHTBOX BER-KEYBOARD -->
+<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="galleryLbTitle">
+    <div class="gallery-lightbox-dialog">
+        <div class="gallery-lightbox-media">
+            <img src="" alt="" id="galleryLbImg">
+        </div>
+        <div class="gallery-lightbox-body">
+            <h3 class="gallery-lightbox-title" id="galleryLbTitle"></h3>
+            <p class="gallery-lightbox-caption" id="galleryLbCaption"></p>
+        </div>
+        <div class="gallery-lightbox-actions">
+            <div style="display:flex;gap:8px;">
+                <button type="button" class="gallery-lb-btn" id="galleryLbPrev" aria-label="Foto sebelumnya">Sebelumnya</button>
+                <button type="button" class="gallery-lb-btn" id="galleryLbNext" aria-label="Foto berikutnya">Berikutnya</button>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+                <a href="https://www.instagram.com/balaik3medan" target="_blank" rel="noopener noreferrer" class="gallery-lb-btn" id="galleryLbExternal" style="text-decoration:none;">Buka Instagram</a>
+                <button type="button" class="gallery-lb-btn" id="galleryLbClose" aria-label="Tutup lightbox">Tutup (Esc)</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script nonce="{{ $cspNonce ?? '' }}">
+document.addEventListener('DOMContentLoaded', function() {
+    const chips = document.querySelectorAll('.gallery-filter-chip');
+    const cards = Array.from(document.querySelectorAll('.gallery-ig-card'));
+    const triggers = Array.from(document.querySelectorAll('.gallery-lightbox-trigger'));
+    const lightbox = document.getElementById('galleryLightbox');
+    const lbImg = document.getElementById('galleryLbImg');
+    const lbTitle = document.getElementById('galleryLbTitle');
+    const lbCaption = document.getElementById('galleryLbCaption');
+    const lbExt = document.getElementById('galleryLbExternal');
+    const lbPrev = document.getElementById('galleryLbPrev');
+    const lbNext = document.getElementById('galleryLbNext');
+    const lbClose = document.getElementById('galleryLbClose');
+
+    let activeLbIndex = 0;
+    let lastFocused = null;
+
+    chips.forEach(function(chip) {
+        chip.addEventListener('click', function() {
+            const tag = chip.getAttribute('data-gallery-tag') || 'all';
+            chips.forEach(function(c) {
+                const isActive = c === chip;
+                c.classList.toggle('active', isActive);
+                c.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+            cards.forEach(function(card) {
+                const cardTag = card.getAttribute('data-tag') || '';
+                card.style.display = (tag === 'all' || cardTag === tag) ? 'flex' : 'none';
+            });
+        });
+    });
+
+    function visibleTriggers() {
+        return triggers.filter(function(t) {
+            const card = t.closest('.gallery-ig-card');
+            return !card || card.style.display !== 'none';
+        });
+    }
+
+    function showLightboxAt(idx) {
+        const list = visibleTriggers();
+        if (!list.length || !lightbox) return;
+        activeLbIndex = (idx + list.length) % list.length;
+        const item = list[activeLbIndex];
+        lbImg.src = item.getAttribute('data-lb-img') || '';
+        lbImg.alt = item.getAttribute('data-lb-title') || '';
+        lbTitle.textContent = item.getAttribute('data-lb-title') || '';
+        lbCaption.textContent = item.getAttribute('data-lb-caption') || '';
+        lbExt.href = item.getAttribute('data-lb-url') || 'https://www.instagram.com/balaik3medan';
+    }
+
+    function openLightbox(trigger) {
+        const list = visibleTriggers();
+        lastFocused = document.activeElement;
+        const idx = list.indexOf(trigger);
+        showLightboxAt(idx >= 0 ? idx : 0);
+        lightbox.classList.add('is-open');
+        if (lbClose) lbClose.focus();
+    }
+
+    function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('is-open');
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+            lastFocused.focus();
+        }
+    }
+
+    triggers.forEach(function(t) {
+        t.addEventListener('click', function() { openLightbox(t); });
+    });
+    if (lbPrev) lbPrev.addEventListener('click', function() { showLightboxAt(activeLbIndex - 1); });
+    if (lbNext) lbNext.addEventListener('click', function() { showLightboxAt(activeLbIndex + 1); });
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    if (lightbox) {
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) closeLightbox();
+        });
+    }
+    document.addEventListener('keydown', function(e) {
+        if (!lightbox || !lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showLightboxAt(activeLbIndex - 1);
+        if (e.key === 'ArrowRight') showLightboxAt(activeLbIndex + 1);
+    });
+});
+</script>
 
 @endsection

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<style>
+<style nonce="{{ $cspNonce ?? '' }}">
 /* ==========================================================================
    STRUKTUR ORGANISASI BALAI K3 MEDAN (COMPACT HIERARCHICAL CHART)
    ========================================================================== */
@@ -654,6 +654,36 @@
         font-size: 10px;
     }
 }
+
+.org-accordion-toggle {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+}
+
+.org-accordion-chevron {
+    display: none;
+    font-size: 13px;
+    color: #475569;
+    transition: transform 0.2s ease;
+}
+
+@media (max-width: 768px) {
+    .org-accordion-chevron {
+        display: inline-block;
+    }
+    .sub-unit-card:not(.is-open) .personil-list-wrap {
+        display: none;
+    }
+    .sub-unit-card.is-open .org-accordion-chevron {
+        transform: rotate(180deg);
+    }
+}
 </style>
 
 <div class="subpage-decor-wrapper">
@@ -679,234 +709,88 @@
 
     <!-- VIEW TAB CONTROLS -->
     <div class="org-view-controls">
-        <button type="button" class="btn-org-tab active" id="tabChartBtn" onclick="switchOrgView('chart')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="6" x="8" y="2" rx="1"/><rect width="8" height="6" x="2" y="16" rx="1"/><rect width="8" height="6" x="14" y="16" rx="1"/><path d="M12 8v4"/><path d="M6 12h12v4"/></svg>
+        <button type="button" class="btn-org-tab active" id="tabChartBtn" data-org-view="chart">
             <span>Struktur Pegawai</span>
         </button>
-        <button type="button" class="btn-org-tab" id="tabDataBtn" onclick="switchOrgView('data')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect width="4" height="7" x="7" y="10" rx="1"/><rect width="4" height="12" x="15" y="5" rx="1"/></svg>
+        <button type="button" class="btn-org-tab" id="tabDataBtn" data-org-view="data">
             <span>Rekapitulasi Pegawai</span>
         </button>
     </div>
 
+    @php
+        $sData = $struktur ?? \App\Models\StrukturModel::getData();
+        $rekapData = $rekap ?? \App\Models\StrukturModel::getRekapitulasi($sData);
+        $pimpinan = $sData['pimpinan'] ?? [];
+        $sayapList = $sData['sayap'] ?? [];
+        $demografi = $rekapData['demografi'] ?? [];
+    @endphp
+    {{-- TODO(verifikasi ejaan): Seluruh ejaan nama pegawai berasal dari data/struktur.json dan menunggu verifikasi pemilik --}}
+
     <!-- ==========================================================================
-         BAGAN HIERARKI POHON KOMPAK
+         BAGAN HIERARKI POHON KOMPAK (DESKTOP) & ACCORDION (MOBILE)
          ========================================================================== -->
     <div class="org-chart-wrap" id="orgChartView">
 
         <!-- LEVEL 1: PIMPINAN (ESELON III) -->
         <div class="org-node-level-1">
             <div class="compact-card card-pimpinan">
-                <span class="grade-badge badge-eselon-3">Pimpinan Balai &bull; Eselon III</span>
-                <div class="card-title-compact">Kepala Balai Keselamatan dan Kesehatan Kerja Medan</div>
-                <div class="card-name-compact">dr. Santi Yuliandri, M.Kes</div>
-                <div class="card-nip-compact">NIP. 19830702 200901 2 003</div>
+                <span class="grade-badge badge-eselon-3">{{ $pimpinan['kelompok'] ?? 'Pimpinan Balai' }} &bull; {{ $pimpinan['eselon'] ?? 'Eselon III' }}</span>
+                <div class="card-title-compact">{{ $pimpinan['jabatan'] ?? 'Kepala Balai Keselamatan dan Kesehatan Kerja Medan' }}</div>
+                <div class="card-name-compact">{{ $pimpinan['nama'] ?? '' }}</div>
+                @if (!empty($pimpinan['nip']))
+                    <div class="card-nip-compact">NIP. {{ $pimpinan['nip'] }}</div>
+                @endif
             </div>
         </div>
 
         <!-- LEVEL 2: DUA SAYAP UTAMA BERDAMPINGAN -->
         <div class="org-wings-level-2">
+            @foreach ($sayapList as $wingIdx => $wing)
+                @php
+                    $isUmum = ($wing['id'] ?? '') === 'subbag-umum';
+                    $koord = $wing['koordinator'] ?? [];
+                @endphp
+                <div class="org-wing-column">
+                    <div class="compact-card card-wing-leader {{ $isUmum ? 'leader-umum' : 'leader-fungsional' }}">
+                        <span class="grade-badge {{ $isUmum ? 'badge-eselon-4' : 'badge-fungsional' }}">{{ $wing['badge'] ?? '' }}</span>
+                        <div class="card-title-compact">{{ $wing['judul'] ?? '' }}</div>
+                        <div class="card-name-compact">{{ $koord['nama'] ?? '' }}</div>
+                        <div class="card-nip-compact">
+                            {{ !empty($koord['nip']) ? 'NIP. ' . $koord['nip'] : ($koord['jabatan'] ?? '') }}
+                        </div>
+                    </div>
 
-            <!-- SAYAP KIRI: KELOMPOK JABATAN FUNGSIONAL -->
-            <div class="org-wing-column">
-                <div class="compact-card card-wing-leader leader-fungsional">
-                    <span class="grade-badge badge-fungsional">Koordinator Keahlian</span>
-                    <div class="card-title-compact">Kelompok Jabatan Fungsional</div>
-                    <div class="card-name-compact">Syaiful, S.Si, M.K.M</div>
-                    <div class="card-nip-compact">Penguji K3 Ahli Madya (Sub-Koordinator)</div>
+                    <div class="sub-units-grid">
+                        @foreach (($wing['unit'] ?? []) as $uIdx => $unit)
+                            @php $pegawaiList = $unit['pegawai'] ?? []; @endphp
+                            <div class="sub-unit-card {{ $wingIdx === 0 && $uIdx === 0 ? 'is-open' : '' }}">
+                                <button type="button"
+                                        class="org-accordion-toggle"
+                                        aria-expanded="{{ $wingIdx === 0 && $uIdx === 0 ? 'true' : 'false' }}">
+                                    <div class="sub-unit-header">
+                                        <span class="sub-unit-title">{{ $unit['judul'] ?? '' }}</span>
+                                        <span style="display:inline-flex;align-items:center;gap:6px;">
+                                            <span class="sub-unit-count">{{ count($pegawaiList) }} Personil</span>
+                                            <span class="org-accordion-chevron" aria-hidden="true">&#9662;</span>
+                                        </span>
+                                    </div>
+                                </button>
+                                <div class="personil-list-wrap">
+                                    @foreach ($pegawaiList as $pIdx => $peg)
+                                        <div class="personil-name-item" style="justify-content:space-between;gap:8px;">
+                                            <span style="display:inline-flex;align-items:center;gap:8px;">
+                                                <span class="personil-no">{{ $pIdx + 1 }}</span>
+                                                <span>{{ $peg['nama'] ?? '' }}</span>
+                                            </span>
+                                            <span style="font-size:11.5px;color:#64748b;">{{ $peg['jabatan'] ?? '' }}</span>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
-
-                <!-- SUB-UNIT BIDANG TUGAS DI BAWAH FUNGSIONAL -->
-                <div class="sub-units-grid">
-                    
-                    <!-- 1. PENGUJI K3 AHLI MUDA -->
-                    <div class="sub-unit-card">
-                        <div class="sub-unit-header">
-                            <span class="sub-unit-title">Penguji K3 Ahli Muda</span>
-                            <span class="sub-unit-count">8 Personil</span>
-                        </div>
-                        <div class="personil-list-wrap">
-                            <div class="personil-name-item"><span class="personil-no">1</span> dr. Wayu Putri Wulandari</div>
-                            <div class="personil-name-item"><span class="personil-no">2</span> Fadjar Budi Suhartono, S.K.M</div>
-                            <div class="personil-name-item"><span class="personil-no">3</span> Agus Munandar, S.T</div>
-                            <div class="personil-name-item"><span class="personil-no">4</span> Jufri Cardo Pasaribu, S.T</div>
-                            <div class="personil-name-item"><span class="personil-no">5</span> Prihatmoko Saptinis H, M.K.M</div>
-                            <div class="personil-name-item"><span class="personil-no">6</span> Irza Menka Deviliany K, S.T</div>
-                            <div class="personil-name-item"><span class="personil-no">7</span> Shofia Rija Napitupulu, S.T</div>
-                            <div class="personil-name-item"><span class="personil-no">8</span> dr. Olin Aditama, M.K.K</div>
-                        </div>
-                    </div>
-
-                    <!-- 2. PENGUJI K3 AHLI PERTAMA -->
-                    <div class="sub-unit-card">
-                        <div class="sub-unit-header">
-                            <span class="sub-unit-title">Penguji K3 Ahli Pertama</span>
-                            <span class="sub-unit-count">7 Personil</span>
-                        </div>
-                        <div class="personil-list-wrap">
-                            <div class="personil-name-item"><span class="personil-no">1</span> Sudana, S.K.M</div>
-                            <div class="personil-name-item"><span class="personil-no">2</span> Aulia Fadhli Sani Lubis, S.T</div>
-                            <div class="personil-name-item"><span class="personil-no">3</span> Astri Requita Br Tarigan, S.Si</div>
-                            <div class="personil-name-item"><span class="personil-no">4</span> Desni J. Sihotang, S.K.M</div>
-                            <div class="personil-name-item"><span class="personil-no">5</span> Agus Alfianto Sitinjak, SKM</div>
-                            <div class="personil-name-item"><span class="personil-no">6</span> Jeremy Ocmiidia Eykel Putra</div>
-                            <div class="personil-name-item"><span class="personil-no">7</span> Siagian, S.T.</div>
-                        </div>
-                    </div>
-
-                    <!-- 3. FUNGSIONAL TEKNIS & KETERAMPILAN -->
-                    <div class="sub-unit-card">
-                        <div class="sub-unit-header">
-                            <span class="sub-unit-title">Fungsional Terampil &amp; Teknis</span>
-                            <span class="sub-unit-count">5 Personil</span>
-                        </div>
-                        <div class="personil-list-wrap">
-                            <div class="personil-group-block">
-                                <div class="personil-group-role">Teknisi Litkayasa Penyelia</div>
-                                <div class="personil-group-names">
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Abdul Rahman</div>
-                                </div>
-                            </div>
-                            <div class="personil-group-block">
-                                <div class="personil-group-role">Pranata Komputer Mahir</div>
-                                <div class="personil-group-names">
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Jernita Tambunan, A.Md</div>
-                                </div>
-                            </div>
-                            <div class="personil-group-block">
-                                <div class="personil-group-role">Arsiparis Ahli Pertama</div>
-                                <div class="personil-group-names">
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Gunawan Wibisono, S.T</div>
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Muhammad Arif, S.T</div>
-                                </div>
-                            </div>
-                            <div class="personil-group-block">
-                                <div class="personil-group-role">Pranata Laboratorium Kesehatan Terampil</div>
-                                <div class="personil-group-names">
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Roida Pangaribuan, A.Md, A.K</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- SAYAP KANAN: SUBBAGIAN UMUM -->
-            <div class="org-wing-column">
-                <div class="compact-card card-wing-leader leader-umum">
-                    <span class="grade-badge badge-eselon-4">Manajemen Operasional &bull; Eselon IV</span>
-                    <div class="card-title-compact">Kepala Subbagian Umum</div>
-                    <div class="card-name-compact">Muhammad Rizki Nasution, S.H</div>
-                    <div class="card-nip-compact">NIP. 19810412 201101 1 006</div>
-                </div>
-
-                <!-- SUB-UNIT BIDANG TUGAS DI BAWAH SUBBAG UMUM -->
-                <div class="sub-units-grid">
-                    
-                    <!-- 1. KEUANGAN, ANGGARAN & BMN -->
-                    <div class="sub-unit-card">
-                        <div class="sub-unit-header">
-                            <span class="sub-unit-title">Keuangan, BMN &amp; Pengadaan</span>
-                            <span class="sub-unit-count">3 Personil</span>
-                        </div>
-                        <div class="personil-list-wrap">
-                            <div class="personil-group-block">
-                                <div class="personil-group-role">Analis Pengelolaan Keuangan APBN Ahli Pertama</div>
-                                <div class="personil-group-names">
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Miftakhul Zahra Shofrina, S.E</div>
-                                </div>
-                            </div>
-                            <div class="personil-group-block">
-                                <div class="personil-group-role">Penata Laksana Barang Terampil (BMN)</div>
-                                <div class="personil-group-names">
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Friska Jenifer Manurung, A.Md</div>
-                                </div>
-                            </div>
-                            <div class="personil-group-block">
-                                <div class="personil-group-role">Pranata Keuangan APBN Terampil</div>
-                                <div class="personil-group-names">
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Efrianti Br Purba, A.Md</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 2. DATA, INFORMASI, IT & PERSURATAN -->
-                    <div class="sub-unit-card">
-                        <div class="sub-unit-header">
-                            <span class="sub-unit-title">Tata Usaha, SDM &amp; TI</span>
-                            <span class="sub-unit-count">5 Personil</span>
-                        </div>
-                        <div class="personil-list-wrap">
-                            <div class="personil-group-block">
-                                <div class="personil-group-role">Pengolah Data dan Informasi</div>
-                                <div class="personil-group-names">
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Nur Khalilah, A.Md</div>
-                                </div>
-                            </div>
-                            <div class="personil-group-block">
-                                <div class="personil-group-role">Pengadministrasi Perkantoran</div>
-                                <div class="personil-group-names">
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Syamsuddin</div>
-                                </div>
-                            </div>
-                            <div class="personil-group-block">
-                                <div class="personil-group-role">Penata Kelola Sistem &amp; TI</div>
-                                <div class="personil-group-names">
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Rizal Ofgani Purba, S.T</div>
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Ridwan Hermawan Syah, S.T</div>
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Muhammad Abi Muzaki, S.Kom</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 3. PENATA LAYANAN OPERASIONAL & SARPRAS -->
-                    <div class="sub-unit-card">
-                        <div class="sub-unit-header">
-                            <span class="sub-unit-title">Layanan Operasional &amp; Sarpras</span>
-                            <span class="sub-unit-count">12 Personil</span>
-                        </div>
-                        <div class="personil-list-wrap">
-                            <div class="personil-group-block">
-                                <div class="personil-group-role">Penata Layanan Operasional</div>
-                                <div class="personil-group-names">
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Indria Primiaty, S.Si, M.M</div>
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Frida Simorangkir, S.K.M</div>
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Melva Septika, S.K.M</div>
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Tri Yudika, S.K.M</div>
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Royto Siagian, S.E</div>
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Irpan Subhan, S.K.M</div>
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Sri Juli Indiyati, S.K.M</div>
-                                </div>
-                            </div>
-                            <div class="personil-group-block">
-                                <div class="personil-group-role">Penelaah Teknis Kebijakan</div>
-                                <div class="personil-group-names">
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Rina Agustin, S.Pd</div>
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Hasmela Revi, M.Kes</div>
-                                </div>
-                            </div>
-                            <div class="personil-group-block">
-                                <div class="personil-group-role">Teknisi Sarana dan Prasarana</div>
-                                <div class="personil-group-names">
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Dimas Anggit B, S.T</div>
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Zeffry, S.T</div>
-                                </div>
-                            </div>
-                            <div class="personil-group-block">
-                                <div class="personil-group-role">Operator Layanan Operasional</div>
-                                <div class="personil-group-names">
-                                    <div class="personil-group-name"><span class="personil-dot"></span> Dedy Haryandy</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
+            @endforeach
         </div>
 
     </div>
@@ -914,43 +798,63 @@
     <!-- KETERANGAN REGULASI DASAR -->
     <div class="org-keterangan">
         <strong>DASAR HUKUM ORGANISASI &amp; TUGAS POKOK</strong><br>
-        Sesuai <strong>Pasal 47 Permenaker Nomor 1 Tahun 2022</strong>, Balai Keselamatan dan Kesehatan Kerja (K3) Medan adalah Unit Pelaksana Teknis (UPT) Kementerian Ketenagakerjaan RI yang bertugas melaksanakan pengujian lingkungan kerja, pemeriksaan kesehatan kerja, pengkajian, bimbingan teknis, dan sertifikasi K3. Struktur Balai terdiri atas Subbagian Umum dan Kelompok Jabatan Fungsional dengan total kekuatan 43 personil aparatur negara.
+        Sesuai <strong>{{ $sData['dasar_hukum'] ?? 'Pasal 47 Permenaker Nomor 1 Tahun 2022' }}</strong>, Balai Keselamatan dan Kesehatan Kerja (K3) Medan adalah Unit Pelaksana Teknis (UPT) Kementerian Ketenagakerjaan RI dengan total kekuatan <strong>{{ $rekapData['total'] ?? 0 }} personil</strong> terdata dari <code>data/struktur.json</code>.
     </div>
 
     <!-- ==========================================================================
-         TABEL REKAPITULASI DATA PERSONIL (COMPACT TABULAR DATA)
+         TABEL REKAPITULASI DATA PERSONIL (DIHITUNG OTOMATIS DARI data/struktur.json)
          ========================================================================== -->
     <div class="data-wrapper" id="orgDataView">
 
         <div class="tables-grid">
-            
-            <!-- TABEL 1: JABATAN -->
+            <!-- TABEL 1: OTOMATIS PER KELOMPOK -->
             <div>
                 <h2 class="table-title">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                    <span>Menurut Jenjang Jabatan</span>
+                    <span>Rekap Otomatis per Kelompok</span>
                 </h2>
                 <table class="data-table">
                     <thead>
-                        <tr><th>No</th><th>Klasifikasi Jabatan</th><th>Jumlah</th></tr>
+                        <tr><th>No</th><th>Kelompok</th><th>Jumlah</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>1</td><td><strong>Eselon III</strong> &ndash; Kepala Balai</td><td>1 orang</td></tr>
-                        <tr><td>2</td><td><strong>Eselon IV</strong> &ndash; Kepala Subbagian Umum</td><td>1 orang</td></tr>
-                        <tr><td>3</td><td><strong>Fungsional Penguji K3</strong> (Madya, Muda, Pertama)</td><td>16 orang</td></tr>
-                        <tr><td>4</td><td><strong>Fungsional Lainnya</strong> (Arsiparis, Prakom, Labkes, Keuangan, BMN)</td><td>7 orang</td></tr>
-                        <tr><td>5</td><td><strong>Jabatan Pelaksana &amp; Operasional</strong></td><td>18 orang</td></tr>
+                        @php $rowNo = 1; @endphp
+                        @foreach (($rekapData['by_kelompok'] ?? []) as $kel => $cnt)
+                            <tr><td>{{ $rowNo++ }}</td><td><strong>{{ $kel }}</strong></td><td>{{ $cnt }} orang</td></tr>
+                        @endforeach
                     </tbody>
                     <tfoot>
-                        <tr><td colspan="2">Total Pegawai &amp; PPPK</td><td>43 orang</td></tr>
+                        <tr><td colspan="2">Total Personil Terdata</td><td>{{ $rekapData['total'] ?? 0 }} orang</td></tr>
                     </tfoot>
                 </table>
             </div>
 
-            <!-- TABEL 2: GOLONGAN -->
+            <!-- TABEL 2: OTOMATIS PER JABATAN -->
             <div>
                 <h2 class="table-title">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span>Rekap Otomatis per Jabatan</span>
+                </h2>
+                <table class="data-table">
+                    <thead>
+                        <tr><th>No</th><th>Jabatan</th><th>Jumlah</th></tr>
+                    </thead>
+                    <tbody>
+                        @php $jNo = 1; @endphp
+                        @foreach (($rekapData['by_jabatan'] ?? []) as $jab => $cnt)
+                            <tr><td>{{ $jNo++ }}</td><td>{{ $jab }}</td><td>{{ $cnt }} orang</td></tr>
+                        @endforeach
+                    </tbody>
+                    <tfoot>
+                        <tr><td colspan="2">Total</td><td>{{ $rekapData['total'] ?? 0 }} orang</td></tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <!-- TABEL 3: GOLONGAN -->
+            <div>
+                <h2 class="table-title">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                     <span>Menurut Golongan / Pangkat</span>
                 </h2>
                 <table class="data-table">
@@ -958,59 +862,33 @@
                         <tr><th>No</th><th>Pangkat / Golongan</th><th>Jumlah</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>1</td><td>Golongan IV (Pembina IV/a)</td><td>4 orang</td></tr>
-                        <tr><td>2</td><td>Golongan III (Penata Tk I, Penata, Penata Muda)</td><td>27 orang</td></tr>
-                        <tr><td>3</td><td>Golongan II (Pengatur II/c)</td><td>4 orang</td></tr>
-                        <tr><td>4</td><td>PPPK (Golongan IX, VII &amp; Lainnya)</td><td>8 orang</td></tr>
+                        @foreach (($demografi['golongan'] ?? []) as $gIdx => $gItem)
+                            <tr><td>{{ $gIdx + 1 }}</td><td>{{ $gItem['label'] ?? '' }}</td><td>{{ $gItem['jumlah'] ?? 0 }} orang</td></tr>
+                        @endforeach
                     </tbody>
-                    <tfoot>
-                        <tr><td colspan="2">Total Pegawai &amp; PPPK</td><td>43 orang</td></tr>
-                    </tfoot>
                 </table>
             </div>
 
-            <!-- TABEL 3: PENDIDIKAN -->
-            <div>
-                <h2 class="table-title">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                    <span>Menurut Tingkat Pendidikan</span>
-                </h2>
-                <table class="data-table">
-                    <thead>
-                        <tr><th>No</th><th>Jenjang Pendidikan</th><th>Jumlah</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>1</td><td>Pasca Sarjana (S2) &amp; Profesi Dokter</td><td>10 orang</td></tr>
-                        <tr><td>2</td><td>Sarjana (S1 / D4)</td><td>25 orang</td></tr>
-                        <tr><td>3</td><td>Diploma (D3)</td><td>5 orang</td></tr>
-                        <tr><td>4</td><td>SLTA / Sederajat</td><td>3 orang</td></tr>
-                    </tbody>
-                    <tfoot>
-                        <tr><td colspan="2">Total</td><td>43 orang</td></tr>
-                    </tfoot>
-                </table>
-            </div>
-
-            <!-- TABEL 4: JENIS KELAMIN -->
+            <!-- TABEL 4: PENDIDIKAN & GENDER -->
             <div>
                 <h2 class="table-title">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
-                    <span>Komposisi Gender</span>
+                    <span>Pendidikan &amp; Komposisi Gender</span>
                 </h2>
                 <table class="data-table">
                     <thead>
-                        <tr><th>No</th><th>Jenis Kelamin</th><th>Jumlah</th></tr>
+                        <tr><th>Kategori</th><th>Rincian</th><th>Jumlah</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>1</td><td>Laki-laki</td><td>23 orang (53.5%)</td></tr>
-                        <tr><td>2</td><td>Perempuan</td><td>20 orang (46.5%)</td></tr>
+                        @foreach (($demografi['pendidikan'] ?? []) as $pItem)
+                            <tr><td>Pendidikan</td><td>{{ $pItem['label'] ?? '' }}</td><td>{{ $pItem['jumlah'] ?? 0 }} orang</td></tr>
+                        @endforeach
+                        @foreach (($demografi['gender'] ?? []) as $genItem)
+                            <tr><td>Gender</td><td>{{ $genItem['label'] ?? '' }}</td><td>{{ $genItem['jumlah'] ?? 0 }} orang</td></tr>
+                        @endforeach
                     </tbody>
-                    <tfoot>
-                        <tr><td colspan="2">Total</td><td>43 orang (100%)</td></tr>
-                    </tfoot>
                 </table>
             </div>
-
         </div>
 
     </div>
@@ -1018,24 +896,42 @@
 </div>
 </div>
 
-<script>
-function switchOrgView(view) {
+<script nonce="{{ $cspNonce ?? '' }}">
+document.addEventListener('DOMContentLoaded', function() {
     const chartView = document.getElementById('orgChartView');
     const dataView = document.getElementById('orgDataView');
     const tabChartBtn = document.getElementById('tabChartBtn');
     const tabDataBtn = document.getElementById('tabDataBtn');
 
-    if (view === 'chart') {
-        chartView.style.display = 'block';
-        dataView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        tabChartBtn.classList.add('active');
-        tabDataBtn.classList.remove('active');
-    } else {
-        dataView.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        tabDataBtn.classList.add('active');
-        tabChartBtn.classList.remove('active');
+    function switchOrgView(view) {
+        if (!chartView || !dataView || !tabChartBtn || !tabDataBtn) return;
+        if (view === 'chart') {
+            chartView.style.display = 'block';
+            dataView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            tabChartBtn.classList.add('active');
+            tabDataBtn.classList.remove('active');
+        } else {
+            dataView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            tabDataBtn.classList.add('active');
+            tabChartBtn.classList.remove('active');
+        }
     }
-}
+
+    document.querySelectorAll('[data-org-view]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            switchOrgView(btn.getAttribute('data-org-view'));
+        });
+    });
+
+    document.querySelectorAll('.org-accordion-toggle').forEach(function(toggle) {
+        toggle.addEventListener('click', function() {
+            const card = toggle.closest('.sub-unit-card');
+            if (!card) return;
+            const isOpen = card.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+    });
+});
 </script>
 
 

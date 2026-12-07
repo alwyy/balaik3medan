@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<style>
+<style nonce="{{ $cspNonce ?? '' }}">
 .maklumat-section {
     padding: 0 20px 50px;
     background: var(--color-bg, #f8fafc);
@@ -406,6 +406,14 @@
             <p class="maklumat-jabatan">KEPALA BALAI K3 MEDAN</p>
 
             <div class="maklumat-ttd">
+                @php
+                    // TODO(konfirmasi): Tanggal penetapan resmi Maklumat Pelayanan
+                    $tanggalBerlaku = null;
+                @endphp
+                <p style="font-size:13px;color:#475569;margin-bottom:14px;">
+                    <strong>Tanggal Berlaku:</strong>
+                    {{ $tanggalBerlaku ?? 'Belum ditetapkan (menunggu konfirmasi resmi)' }}
+                </p>
                 <a href="https://tte.kemnaker.go.id/qr-code/4a2a73af8179b4e361b31c86929ced62" target="_blank" rel="noopener noreferrer" class="barcode-link" title="Verifikasi Tanda Tangan Elektronik Kemnaker">
                     <div class="barcode-img-box img-skeleton-wrap">
                         <img src="<?= asset('assets/barcode.png') ?>" alt="Barcode Tanda Tangan Elektronik" loading="lazy">

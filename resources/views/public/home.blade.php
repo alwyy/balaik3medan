@@ -11,18 +11,26 @@
     <!-- OVERLAY -->
     <div class="hero-overlay"></div>
 
-    <!-- HERO TEXT (Taste-Skill Rule 5: data-enter & fold-action) -->
+    <!-- HERO TEXT -->
     <div class="home-text" data-enter>
-        <div class="hero-badge hero-enter-1">KEMENTERIAN KETENAGAKERJAAN RI</div>
-        <h1 class="hero-enter-2">Selamat Datang di Situs Resmi</h1>
+        <h1 class="hero-enter-2">KEMENTERIAN KETENAGAKERJAAN RI</h1>
         <h2 class="hero-enter-2">Balai Keselamatan dan Kesehatan Kerja Medan</h2>
-        <p class="hero-enter-3">Kecepatan, Akurasi, Ketepatan, dan Akuntabel dalam Pelayanan K3</p>
+        @php
+            $mottoText = (string) ($contact['motto'] ?? 'Mewujudkan K3 sebagai Budaya Kerja untuk SDM Tangguh dan Generasi Berdaya Saing');
+            $mottoHtml = preg_replace('/\bdan\s+/i', 'dan<br>', e($mottoText), 1);
+        @endphp
+        <p class="hero-motto-text hero-enter-3">{!! $mottoHtml !!}</p>
+
+        @php
+            $kan = $kanStatus ?? ['code' => 'KAN LP-812-IDN', 'standard' => 'SNI ISO/IEC 17025:2017', 'valid_until_label' => '22 Mei 2027', 'is_valid' => true, 'status_label' => 'Berlaku'];
+        @endphp
+
         <div class="hero-actions hero-enter-4">
-            <a href="<?= url('layanan') ?>" class="btn btn-primary btn-shimmer">
-                Lihat Layanan K3
+            <a href="{{ url('jenis') }}" class="btn btn-primary">
+                Jenis Layanan
             </a>
-            <a href="<?= url('maklumat') ?>" class="btn btn-secondary">
-                Maklumat Pelayanan
+            <a href="#contact" class="btn btn-secondary">
+                Hubungi Kami
             </a>
         </div>
     </div>
@@ -94,18 +102,18 @@
             <div class="activity-carousel-track" id="activityTrack">
                 <?php 
                 $feedActivities = !empty($activities) ? $activities : [
-                    ['id' => 1, 'image' => 'assets/activities/post_1.jpg', 'tag' => '#Resertifikasi', 'title' => 'Pelaksanaan Resertifikasi ISO 9001:2015', 'caption' => 'Dokumentasi kegiatan pelaksanaan resertifikasi ISO 9001:2015 Balai K3 Medan, Senin–Rabu, 16–18 November 2026.', 'url' => 'https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw=='],
-                    ['id' => 2, 'image' => 'assets/activities/post_2.jpg', 'tag' => '#ForumKonsultasi', 'title' => 'Forum Konsultasi Publik Secara Daring', 'caption' => 'Dokumentasi kegiatan pelaksanaan Forum Konsultasi Publik Balai K3 Medan yang dilaksanakan secara daring, Selasa, 17 November 2026.', 'url' => 'https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw=='],
-                    ['id' => 3, 'image' => 'assets/activities/post_3.jpg', 'tag' => '#MagangHUB', 'title' => 'Selamat Datang Peserta Magang HUB Batch 3 Angkatan 2', 'caption' => 'Selamat datang kepada seluruh peserta Magang HUB Batch 3 Angkatan 2 di Balai Keselamatan dan Kesehatan Kerja Medan.', 'url' => 'https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw=='],
-                    ['id' => 4, 'image' => 'assets/activities/post_4.jpg', 'tag' => '#Perpisahan', 'title' => 'Acara Perpisahan Pegawai Balai K3 Medan', 'caption' => 'Dokumentasi kegiatan acara perpisahan pegawai Balai K3 Medan, Rabu, 12 November 2026.', 'url' => 'https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw=='],
-                    ['id' => 5, 'image' => 'assets/activities/post_5.jpg', 'tag' => '#SeleksiMagang', 'title' => 'Pelaksanaan Seleksi MagangHUB Balai K3 Medan', 'caption' => 'Dokumentasi kegiatan pelaksanaan seleksi MagangHUB di Balai K3 Medan, Senin–Selasa, 9–10 November 2026.', 'url' => 'https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw=='],
-                    ['id' => 6, 'image' => 'assets/activities/post_6.jpg', 'tag' => '#Reakreditasi', 'title' => 'Pelaksanaan Reakreditasi ISO/IEC 17025:2017', 'caption' => 'Dokumentasi kegiatan pelaksanaan reakreditasi ISO/IEC 17025:2017 Balai K3 Medan, Senin–Rabu, 9–11 November 2026.', 'url' => 'https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw=='],
-                    ['id' => 7, 'image' => 'assets/activities/post_7.jpg', 'tag' => '#SeleksiUjian', 'title' => 'Kegiatan Seleksi Ujian Tertulis Magang HUB Batch 3', 'caption' => 'Kegiatan seleksi ujian tertulis Magang HUB Batch 3 Angkatan 2 Tahun 2026 di Balai K3 Medan.', 'url' => 'https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw=='],
-                    ['id' => 8, 'image' => 'assets/activities/post_8.jpg', 'tag' => '#MaklumatPelayanan', 'title' => 'Maklumat Pelayanan Balai K3 Medan', 'caption' => 'Dengan ini kami seluruh pegawai Balai Keselamatan dan Kesehatan Kerja Medan menyatakan maklumat pelayanan.', 'url' => 'https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw=='],
-                    ['id' => 9, 'image' => 'assets/activities/post_9.jpg', 'tag' => '#HariPahlawan', 'title' => 'Memperingati Hari Pahlawan Nasional', 'caption' => 'Memperingati Hari Pahlawan Nasional. Mengenang jasa para pahlawan bangsa Indonesia.', 'url' => 'https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw=='],
-                    ['id' => 10, 'image' => 'assets/activities/post_10.jpg', 'tag' => '#KeselamatanKerja', 'title' => 'Video Edukasi Keselamatan & Kesehatan Kerja', 'caption' => 'Video edukasi mengenai pentingnya keselamatan dan kesehatan kerja di lingkungan proyek konstruksi.', 'url' => 'https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw=='],
-                    ['id' => 11, 'image' => 'assets/activities/post_11.jpg', 'tag' => '#PameranK3', 'title' => 'Pameran K3 Nasional 2026', 'caption' => 'Dokumentasi kegiatan Pameran K3 Nasional 2026, demo alat ukur dan pengujian faktor fisika lingkungan kerja.', 'url' => 'https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw=='],
-                    ['id' => 12, 'image' => 'assets/activities/post_12.jpg', 'tag' => '#BimbinganTeknis', 'title' => 'Bimbingan Teknis Pegawai Balai K3 Medan', 'caption' => 'Kegiatan bimbingan teknis dan rapat koordinasi pegawai Balai Keselamatan dan Kesehatan Kerja Medan.', 'url' => 'https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw==']
+                    ['id' => 1, 'image' => 'assets/activities/post_1.jpg', 'tag' => '#MaklumatPelayanan', 'title' => 'Maklumat Pelayanan Balai K3 Medan', 'caption' => 'Wujud komitmen nyata dalam menghadirkan pelayanan publik yang prima, transparan, dan akuntabel, Balai Keselamatan dan Kesehatan Kerja (K3) Medan resmi menetapkan Maklumat Pelayanan.', 'url' => 'https://www.instagram.com/balaik3medan/p/Dfq9tfmsW0z/'],
+                    ['id' => 2, 'image' => 'assets/activities/post_2.jpg', 'tag' => '#SosialisasiK3', 'title' => 'Sosialisasi Penerapan K3 (SMK3 & Manajemen Risiko)', 'caption' => 'Rekanaker dan Pimpinan Perusahaan, ingin menerapkan Sistem Manajemen K3 (SMK3) atau memperkuat Manajemen Risiko di tempat kerja agar lebih aman dan efisien?', 'url' => 'https://www.instagram.com/balaik3medan/p/DUC7bEhk_QG/'],
+                    ['id' => 3, 'image' => 'assets/activities/post_3.jpg', 'tag' => '#ProgramGratis', 'title' => 'Program Gratis Pengujian K3 Tahun 2026', 'caption' => 'HORAS SUMATERA UTARA! Program Gratis Pengujian K3 Tahun 2026 Balai K3 Medan untuk perusahaan di wilayah Sumatera Utara.', 'url' => 'https://www.instagram.com/balaik3medan/p/DTu5FyUk6TC/'],
+                    ['id' => 4, 'image' => 'assets/activities/post_4.jpg', 'tag' => '#KeselamatanKerja', 'title' => 'Kembali Selamat Bersama Keluarga', 'caption' => 'Di balik setiap pekerja yang berangkat mencari nafkah, ada seorang istri dan anak yang menunggu kepulangannya di rumah. Pastikan diri tetap selamat untuk kembali kepada keluarga.', 'url' => 'https://www.instagram.com/balaik3medan/reel/DghLNZYMMI1/'],
+                    ['id' => 5, 'image' => 'assets/activities/post_5.jpg', 'tag' => '#PelatihanK3', 'title' => 'Pelatihan K3 Dasar Mahasiswa STIKES Sentral', 'caption' => 'Balai K3 Medan telah melaksanakan kegiatan Pelatihan K3 Dasar bagi peserta dari Mahasiswa STIKES Sentral Padang Sidimpuan pada tanggal 30 November – 02 Desember 2026.', 'url' => 'https://www.instagram.com/balaik3medan/p/Dgek7FfE8nI/'],
+                    ['id' => 6, 'image' => 'assets/activities/post_6.jpg', 'tag' => '#SelamatSukses', 'title' => 'Pelantikan Direktur Pembinaan Pengawas Ketenagakerjaan & Penguji K3', 'caption' => 'Segenap pimpinan dan keluarga besar Balai K3 Medan mengucapkan Selamat dan Sukses atas dilantiknya Bapak Asep Noor Hasan, S.Si., M.M.', 'url' => 'https://www.instagram.com/balaik3medan/p/DgMZVNeFmuU/'],
+                    ['id' => 7, 'image' => 'assets/activities/post_7.jpg', 'tag' => '#PatuhAPD', 'title' => 'Jangan Skip APD di Tempat Kerja', 'caption' => 'Kalau Sobat Nakers nggak skip APD di tempat kerja, ini baru namanya kemenangan! Pakai APD bukan sekadar formalitas, melainkan bentuk perlindungan diri.', 'url' => 'https://www.instagram.com/balaik3medan/p/DgMDSAqMNHb/'],
+                    ['id' => 8, 'image' => 'assets/activities/post_8.jpg', 'tag' => '#PengujianK3', 'title' => 'Sepekan Kegiatan Pengujian Lingkungan Kerja & K3', 'caption' => 'Sepanjang Pekan ke-3 November 2026, tim penguji lapangan Balai K3 Medan kembali melaksanakan Sepekan Kegiatan Pengujian Lingkungan Kerja & K3.', 'url' => 'https://www.instagram.com/balaik3medan/p/Df9WfGqk9UB/'],
+                    ['id' => 9, 'image' => 'assets/activities/post_9.jpg', 'tag' => '#Resertifikasi', 'title' => 'Kegiatan Resertifikasi ISO 9001:2015 Balai K3 Medan', 'caption' => 'Balai K3 Medan melaksanakan kegiatan Resertifikasi ISO 9001:2015 sebagai bentuk komitmen dalam mempertahankan dan meningkatkan penerapan Sistem Manajemen Mutu.', 'url' => 'https://www.instagram.com/balaik3medan/p/Df6kQVYlige/'],
+                    ['id' => 10, 'image' => 'assets/activities/post_10.jpg', 'tag' => '#ForumKonsultasi', 'title' => 'Forum Konsultasi Publik Tahun 2026', 'caption' => 'Pada hari Selasa, 17 November 2026, Balai K3 Medan telah menyelenggarakan Kegiatan Forum Konsultasi Publik (FKP) Tahun 2026 secara daring.', 'url' => 'https://www.instagram.com/balaik3medan/p/Df3-qxnliML/'],
+                    ['id' => 11, 'image' => 'assets/activities/post_11.jpg', 'tag' => '#MagangHUB', 'title' => 'Selamat Datang Peserta Magang HUB Batch 3 Angkatan 2', 'caption' => 'Selamat bergabung dan selamat memulai perjalanan baru bagi seluruh peserta magang HUB Batch 3 Angkatan 2 Tahun 2026 di Balai K3 Medan.', 'url' => 'https://www.instagram.com/balaik3medan/p/DfzH2R9k0FY/'],
+                    ['id' => 12, 'image' => 'assets/activities/post_12.jpg', 'tag' => '#Purnabakti', 'title' => 'Acara Perpisahan & Purnabakti Pegawai Balai K3 Medan', 'caption' => 'Pada hari Kamis, 12 November 2026, keluarga besar Balai K3 Medan menggelar Acara Perpisahan Pegawai dalam rangka melepas masa purnabakti dua sosok rekan terbaik.', 'url' => 'https://www.instagram.com/balaik3medan/p/Dftt9cqE-UP/']
                 ];
                 foreach ($feedActivities as $idx => $act): 
                     $actUrl = \App\Models\InstagramModel::sanitizeUrl($act['url'] ?? null);
@@ -142,10 +150,10 @@
                             </span>
                         </div>
                         <p class="activity-card-snippet"><?= htmlspecialchars($act['caption']) ?></p>
-                        
-                        <!-- TOMBOL ACTION (SEPERTI REFERENSI) -->
+
+                        <!-- TOMBOL ACTION LANGSUNG KE POSTINGAN IG -->
                         <a href="<?= htmlspecialchars($actUrl) ?>" target="_blank" rel="noopener noreferrer" class="btn-activity-follow" aria-label="Buka postingan <?= htmlspecialchars($act['title']) ?> di Instagram">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
                                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
@@ -207,111 +215,6 @@
                 Wilayah kerja Balai K3 Medan meliputi:
                 Provinsi Aceh, Sumatera Utara, Sumatera Barat, Riau, Kepulauan Riau, Jambi, Bangka Belitung, Bengkulu, dan Sumatera Selatan.
             </p>
-        </div>
-    </div>
-</section>
-
-<!-- VISI DAN MISI (MODERN BENTO & INTERACTIVE PILAR) -->
-<section class="visi-misi-section" id="visi-misi">
-    <div class="visi-misi-ambient-glow"></div>
-    <div class="container">
-        
-        <!-- SECTION HEADER -->
-        <div class="visi-misi-header" data-enter>
-            <h2 class="section-title vm-title">Visi &amp; Misi</h2>
-            <p class="vm-subtitle">
-                Landasan arah strategis Balai K3 Medan dalam mewujudkan keselamatan, kesehatan, dan produktivitas tenaga kerja di seluruh wilayah Pulau Sumatera.
-            </p>
-        </div>
-
-        <div class="visi-misi-content-wrap">
-
-            <!-- 1. GRAND VISI BANNER CARD -->
-            <div class="vm-card-visi">
-                <div class="vm-visi-overlay-pattern"></div>
-                <div class="vm-quote-icon">
-                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 21c3 0 7-1 7-8V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2 0 4-1 6-3 8z"/>
-                        <path d="M15 21c3 0 7-1 7-8V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2 0 4-1 6-3 8z"/>
-                    </svg>
-                </div>
-                <blockquote class="vm-visi-text">
-                    &ldquo;Terpenuhinya syarat Keselamatan dan Kesehatan Kerja (K3) di tempat kerja guna mewujudkan tenaga kerja yang produktif dan sejahtera.&rdquo;
-                </blockquote>
-            </div>
-
-            <!-- 2. TIGA PILAR MISI -->
-            <div class="vm-misi-grid">
-                
-                <!-- MISI 1 -->
-                <div class="vm-misi-card card-cyan">
-                    <div class="vm-misi-card-header">
-                        <div class="vm-misi-icon-wrap">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M10 2v7.5a2 2 0 0 1-.2 1L4.7 20.6a1 1 0 0 0 .9 1.4h12.8a1 1 0 0 0 .9-1.4L14.2 10.5a2 2 0 0 1-.2-1V2"/>
-                                <path d="M8.5 2h7"/>
-                                <path d="M7 16h10"/>
-                            </svg>
-                        </div>
-                        <span class="vm-misi-number">01</span>
-                    </div>
-                    <span class="vm-misi-tag">Pengujian &amp; Akreditasi</span>
-                    <h3 class="vm-misi-title">Layanan Uji K3 &amp; Laboratorium</h3>
-                    <p class="vm-misi-desc">
-                        Memberikan layanan pengujian K3 bagi masyarakat industri melalui laboratorium terakreditasi KAN dan SDM kompeten, serta layanan bantuan teknis pemenuhan syarat K3.
-                    </p>
-                    <div class="vm-misi-footer">
-                        <span class="vm-feature-chip">Lab Terakreditasi</span>
-                        <span class="vm-feature-chip">Bantuan Teknis</span>
-                    </div>
-                </div>
-
-                <!-- MISI 2 -->
-                <div class="vm-misi-card card-amber">
-                    <div class="vm-misi-card-header">
-                        <div class="vm-misi-icon-wrap">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                            </svg>
-                        </div>
-                        <span class="vm-misi-number">02</span>
-                    </div>
-                    <span class="vm-misi-tag">Kapasitas &amp; Pelatihan</span>
-                    <h3 class="vm-misi-title">Pelatihan Tenaga Kerja Terampil</h3>
-                    <p class="vm-misi-desc">
-                        Mempersiapkan tenaga kerja yang terampil di bidang K3 melalui pelatihan sesuai kebutuhan perusahaan dan pemetaan potensi bahaya di lingkungan tempat kerja.
-                    </p>
-                    <div class="vm-misi-footer">
-                        <span class="vm-feature-chip">Uji Kompetensi</span>
-                        <span class="vm-feature-chip">Sertifikasi Resmi</span>
-                    </div>
-                </div>
-
-                <!-- MISI 3 -->
-                <div class="vm-misi-card card-emerald">
-                    <div class="vm-misi-card-header">
-                        <div class="vm-misi-icon-wrap">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"/>
-                                <line x1="2" y1="12" x2="22" y2="12"/>
-                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/>
-                            </svg>
-                        </div>
-                        <span class="vm-misi-number">03</span>
-                    </div>
-                    <span class="vm-misi-tag">Edukasi &amp; Kemitraan</span>
-                    <h3 class="vm-misi-title">Penyebaran Budaya &amp; Informasi K3</h3>
-                    <p class="vm-misi-desc">
-                        Memberikan kontribusi aktif dalam penyebaran informasi, literasi, dan edukasi K3 kepada masyarakat luas, perguruan tinggi, serta jejaring pengawas ketenagakerjaan.
-                    </p>
-                    <div class="vm-misi-footer">
-                        <span class="vm-feature-chip">Jejaring 9 Provinsi</span>
-                        <span class="vm-feature-chip">Edukasi Publik</span>
-                    </div>
-                </div>
-
-            </div>
         </div>
     </div>
 </section>
@@ -418,168 +321,50 @@
     </div>
 </section>
 
-
-<!-- CONTACT -->
-<section class="contact-ref" id="contact">
-
-    <div class="contact-overlay"></div>
-
-    <div class="container contact-content">
-
-        <!-- KIRI -->
-        <div class="contact-left">
-            <img src="<?= asset('assets/logokemnaker.png') ?>" class="contact-logo" alt="Logo Kemnaker">
-
-            <div class="contact-logo-title">
-                <span class="contact-line-1">Balai Keselamatan dan</span>
-                <span class="contact-line-2">Kesehatan Kerja Medan</span>
-            </div>
-
-            <div class="contact-pengaduan-card">
-                <div class="contact-pengaduan-header">
-                    <span class="contact-pengaduan-header-icon">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                        </svg>
-                    </span>
-                    <h3 class="contact-pengaduan-title">Layanan Pengaduan &amp; Kendala</h3>
-                </div>
-                <p class="contact-pengaduan-desc">
-                    Jika ada laporan, masukan, atau kendala terkait pelayanan kami, Anda dapat mengisi formulir pengaduan secara online melalui Google Form berikut:
-                </p>
-                <a href="https://tinyurl.com/FormPengaduanBalaiK3Medan" target="_blank" rel="noopener noreferrer" class="contact-pengaduan-btn">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                        <polyline points="14 2 14 8 20 8"/>
-                        <line x1="16" y1="13" x2="8" y2="13"/>
-                        <line x1="16" y1="17" x2="8" y2="17"/>
-                        <polyline points="10 9 9 9 8 9"/>
-                    </svg>
-                    <span>Isi Google Form Pengaduan</span>
-                    <svg class="contact-btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M7 17l9.2-9.2M17 17V8H8"/>
-                    </svg>
-                </a>
-            </div>
-        </div> 
-
-        <!-- KANAN -->
-        <div class="contact-right">
-
-            <h2>Hubungi Kami</h2>
-
-            <ul class="contact-list">
-                <li>
-                    <span class="contact-icon">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                        </svg>
-                    </span>
-                    <p>(061) 6850613</p>
-                </li>
-                <li>
-                    <span class="contact-icon">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect width="20" height="16" x="2" y="4" rx="2"/>
-                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                        </svg>
-                    </span>
-                    <p>balaik3medan@gmail.com</p>
-                </li>
-                <li>
-                    <span class="contact-icon">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-                            <circle cx="12" cy="10" r="3"/>
-                        </svg>
-                    </span>
-                    <p>Jl. KL. Yos Sudarso No.64, Titi Papan, Kec. Medan Deli, Kota Medan, Sumatera Utara 20242</p>
-                </li>
-            </ul>
-
-            <div class="contact-map img-skeleton-wrap">
-                <iframe
-                    src="https://maps.google.com/maps?q=balai%20k3%20medan&t=&z=15&output=embed"
-                    loading="lazy"
-                    title="Peta Lokasi Balai K3 Medan">
-                </iframe>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- POP-UP AWAL INSTAGRAM (@balaik3medan) - 3-CARD CAROUSEL -->
+<!-- POP-UP AWAL INSTAGRAM (@balaik3medan) - FEED IG LANGSUNG -->
 <div id="igWelcomePopup" class="ig-popup-backdrop" role="dialog" aria-modal="true" aria-label="Informasi Instagram Balai K3 Medan">
     <div class="ig-popup-stage">
-        <button type="button" id="igPopupPrev" class="ig-popup-nav ig-popup-prev" aria-label="Slide sebelumnya">&#10094;</button>
-
-        <div class="ig-popup-track" id="igPopupTrack">
-            <?php
-            $popupSlides = array_slice($activities ?? $feedActivities ?? [], 0, 15);
-            foreach ($popupSlides as $idx => $post):
-                $safeImg = \App\Models\InstagramModel::sanitizeImage($post['image'] ?? null, 'assets/pengujian lingkungan kerja.jpg');
-                $imgSrc = str_starts_with($safeImg, 'http') ? $safeImg : asset($safeImg);
-                $postUrl = \App\Models\InstagramModel::sanitizeUrl($post['url'] ?? null);
-                $postTitle = $post['title'] ?? 'Kegiatan Balai K3 Medan';
-            ?>
-            <div class="ig-popup-card" data-index="<?= $idx ?>">
-                <!-- Header -->
-                <div class="ig-popup-header">
-                    <a href="https://www.instagram.com/balaik3medan" target="_blank" rel="noopener noreferrer" class="ig-popup-author">
-                        <span class="ig-popup-avatar">
-                            <img src="<?= asset('assets/logokemnaker.png') ?>" alt="Balai K3 Medan">
-                        </span>
-                        <span class="ig-popup-username">balaik3medan</span>
-                        <svg class="ig-popup-verified" width="16" height="16" viewBox="0 0 24 24" fill="#0095f6" aria-label="Terverifikasi">
-                            <path d="M12 2l2.4 2.1 3.1-.4.9 3 2.7 1.6-.9 3 1.3 2.9-2.4 2-.3 3.1-3.1.4-2.1 2.4-2.6-1.8-3 .7-1.7-2.6-3.1-.4-.3-3.1-2.4-2 1.3-2.9-.9-3 2.7-1.6.9-3 3.1.4L12 2zm-1.2 13.6l5.4-5.4-1.4-1.4-4 4-1.8-1.8-1.4 1.4 3.2 3.2z"/>
-                        </svg>
-                    </a>
-                    <button type="button" class="ig-popup-close" aria-label="Tutup pop-up">&times;</button>
-                </div>
-
-                <!-- Media -->
-                <a href="<?= htmlspecialchars($postUrl) ?>" target="_blank" rel="noopener noreferrer" class="ig-popup-media">
-                    <img src="<?= htmlspecialchars($imgSrc) ?>" alt="<?= htmlspecialchars($postTitle) ?>">
+        <div class="ig-popup-card">
+            <div class="ig-popup-header">
+                <a href="https://www.instagram.com/balaik3medan" target="_blank" rel="noopener noreferrer" class="ig-popup-author">
+                    <span class="ig-popup-avatar">
+                        <img src="<?= asset('assets/logokemnaker.png') ?>" alt="Balai K3 Medan">
+                    </span>
+                    <span class="ig-popup-username">balaik3medan</span>
+                    <svg class="ig-popup-verified" width="14" height="14" viewBox="0 0 24 24" fill="#3897f0" aria-label="Terverifikasi">
+                        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
                 </a>
-
-                <!-- Caption Highlight -->
-                <div class="ig-popup-caption">
-                    <h4 class="ig-popup-caption-title"><?= htmlspecialchars($postTitle) ?></h4>
-                    <p class="ig-popup-caption-text"><?= htmlspecialchars($post['caption'] ?? '') ?></p>
-                </div>
-
-                <!-- Footer -->
-                <div class="ig-popup-footer">
-                    <a href="https://www.instagram.com/balaik3medan" target="_blank" rel="noopener noreferrer" class="ig-popup-footer-item">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                        </svg>
-                        @balaik3medan
-                    </a>
-                    <a href="https://balaik3medan.kemnaker.go.id" target="_blank" rel="noopener noreferrer" class="ig-popup-footer-item">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="2" y1="12" x2="22" y2="12"></line>
-                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                        </svg>
-                        balaik3medan.kemnaker.go.id
-                    </a>
-                </div>
+                <button type="button" class="ig-popup-close" aria-label="Tutup pop-up">&times;</button>
             </div>
-            <?php endforeach; ?>
-        </div>
 
-        <button type="button" id="igPopupNext" class="ig-popup-nav ig-popup-next" aria-label="Slide berikutnya">&#10095;</button>
-        <div class="ig-popup-dots" id="igPopupDots"></div>
+            <div class="ig-popup-body">
+                <div class="ig-popup-track" id="igPopupTrack">
+                    <?php
+                    $popupSlides = array_slice($activities ?? $feedActivities ?? [], 0, 12);
+                    foreach ($popupSlides as $idx => $post):
+                        $safeImg = \App\Models\InstagramModel::sanitizeImage($post['image'] ?? null, 'assets/activities/post_1.jpg');
+                        $imgSrc = str_starts_with($safeImg, 'http') ? $safeImg : asset($safeImg);
+                        $postUrl = \App\Models\InstagramModel::sanitizeUrl($post['url'] ?? null);
+                        $postTitle = $post['title'] ?? 'Kegiatan Balai K3 Medan';
+                    ?>
+                    <div class="ig-popup-slide<?= $idx === 0 ? ' is-active' : '' ?>" data-index="<?= $idx ?>">
+                        <a href="<?= htmlspecialchars($postUrl) ?>" target="_blank" rel="noopener noreferrer" class="ig-popup-media" aria-label="Buka postingan <?= htmlspecialchars($postTitle) ?> di Instagram">
+                            <img src="<?= htmlspecialchars($imgSrc) ?>" alt="<?= htmlspecialchars($postTitle) ?>">
+                        </a>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+
+                <button type="button" id="igPopupPrev" class="ig-popup-nav ig-popup-prev" aria-label="Slide sebelumnya">&#10094;</button>
+                <button type="button" id="igPopupNext" class="ig-popup-nav ig-popup-next" aria-label="Slide berikutnya">&#10095;</button>
+                <div class="ig-popup-dots" id="igPopupDots"></div>
+            </div>
+        </div>
     </div>
 </div>
 
-<style>
+<style nonce="{{ $cspNonce ?? '' }}">
 .ig-popup-backdrop {
     position: fixed;
     inset: 0;
@@ -587,10 +372,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
-    background: rgba(10, 15, 28, 0.62);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(10, 15, 28, 0.68);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.25s ease, visibility 0.25s ease;
@@ -601,258 +385,206 @@
 }
 .ig-popup-stage {
     position: relative;
+    z-index: 2;
     width: 100%;
-    max-width: 820px;
-    height: min(540px, 88vh);
-    padding-bottom: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    max-width: min(480px, calc((100vh - 115px) * 0.8));
+    max-height: calc(100vh - 3rem);
+    margin: 1.5rem;
+    opacity: 0;
+    transform: scale(0.92) translateY(20px);
+    transition: opacity 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
-.ig-popup-track {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1;
+.ig-popup-backdrop.is-open .ig-popup-stage {
+    opacity: 1;
+    transform: scale(1) translateY(0);
 }
 .ig-popup-card {
-    position: absolute;
-    width: 100%;
-    max-width: 354px;
     background: #ffffff;
-    border-radius: 20px;
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    border: 1px solid rgba(11, 77, 162, 0.14);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateX(0) scale(0.72);
-    z-index: 1;
-}
-.ig-popup-card.is-active {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateX(0) scale(1);
-    z-index: 3;
-}
-.ig-popup-card.is-prev {
-    opacity: 0.65;
-    pointer-events: auto;
-    transform: translateX(-68%) scale(0.82);
-    filter: blur(0.5px);
-    z-index: 2;
-    cursor: pointer;
-}
-.ig-popup-card.is-next {
-    opacity: 0.65;
-    pointer-events: auto;
-    transform: translateX(68%) scale(0.82);
-    filter: blur(0.5px);
-    z-index: 2;
-    cursor: pointer;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 3rem);
 }
 .ig-popup-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
-    border-bottom: 1px solid #f1f5f9;
+    padding: 14px 16px;
+    border-bottom: 1px solid #efefef;
+    background: #ffffff;
+    flex-shrink: 0;
 }
 .ig-popup-author {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     text-decoration: none;
-    color: #0f172a;
-    font-weight: 600;
-    font-size: 14px;
+    color: #262626;
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1;
 }
-.ig-popup-avatar {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: #0b4da2;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 5px;
+.ig-popup-author:hover {
+    color: #8e8e8e;
+}
+.ig-popup-verified {
+    display: block;
     flex-shrink: 0;
 }
+.ig-popup-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(45deg, #15406a, #0b4da2);
+    padding: 2px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 .ig-popup-avatar img {
-    width: 100%;
-    height: 100%;
+    width: 75%;
+    height: 75%;
     object-fit: contain;
+    display: block;
 }
 .ig-popup-close {
-    background: transparent;
+    background: none;
     border: none;
-    font-size: 26px;
+    font-size: 24px;
     line-height: 1;
-    color: #475569;
+    color: #262626;
     cursor: pointer;
-    padding: 2px 6px;
-    border-radius: 8px;
+    padding: 4px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
 }
 .ig-popup-close:hover {
-    background: #f1f5f9;
-    color: #0f172a;
+    background: #f0f0f0;
+}
+.ig-popup-body {
+    position: relative;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+    background: #fafafa;
+    overflow: hidden;
+}
+.ig-popup-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.ig-popup-slide {
+    min-width: 100%;
+    width: 100%;
+    height: 100%;
+    flex-shrink: 0;
 }
 .ig-popup-media {
-    position: relative;
     display: block;
     width: 100%;
-    aspect-ratio: 1 / 1;
-    max-height: 48vh;
-    background: #f8fafc;
-    overflow: hidden;
+    height: 100%;
+    background: #fafafa;
 }
 .ig-popup-media img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    background: #f8fafc;
     display: block;
 }
 .ig-popup-nav {
     position: absolute;
-    top: calc(50% - 16px);
+    top: 50%;
     transform: translateY(-50%);
-    width: 48px;
-    height: 48px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
     border: none;
-    background: #ffffff;
-    color: #0f172a;
-    font-size: 18px;
-    cursor: pointer;
+    color: #262626;
+    font-size: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-    z-index: 20;
-    transition: transform 0.2s ease, background 0.2s ease;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s ease;
+    opacity: 0.8;
 }
 .ig-popup-nav:hover {
-    background: #0b4da2;
-    color: #ffffff;
-    transform: translateY(-50%) scale(1.08);
+    opacity: 1;
+    transform: translateY(-50%) scale(1.1);
 }
-.ig-popup-prev { left: calc(50% - 205px); }
-.ig-popup-next { right: calc(50% - 205px); }
-@media (max-width: 768px) {
-    .ig-popup-card {
-        max-width: calc(100vw - 32px);
-    }
-    .ig-popup-card.is-prev,
-    .ig-popup-card.is-next {
-        opacity: 0;
-        pointer-events: none;
-    }
-    .ig-popup-prev { left: 8px; }
-    .ig-popup-next { right: 8px; }
-}
+.ig-popup-prev { left: 10px; }
+.ig-popup-next { right: 10px; }
 .ig-popup-dots {
     position: absolute;
-    bottom: 0;
+    bottom: 12px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 8px;
+    gap: 5px;
     z-index: 10;
 }
 .ig-popup-dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
     cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 .ig-popup-dot.active {
     background: #ffffff;
-    transform: scale(1.2);
+    transform: scale(1.3);
 }
-.ig-popup-footer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    padding: 10px 14px;
-    background: #ffffff;
-    border-top: 1px solid #f1f5f9;
-    font-size: 12px;
-}
-.ig-popup-caption {
-    padding: 10px 16px 6px;
-    background: #ffffff;
-}
-.ig-popup-caption-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: #0f172a;
-    margin: 0 0 4px;
-    line-height: 1.35;
-    display: -webkit-box;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-.ig-popup-caption-text {
-    font-size: 12px;
-    font-weight: 400;
-    color: #475569;
-    margin: 0;
-    line-height: 1.45;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-.ig-popup-footer-item {
-    color: #334155;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-weight: 500;
-}
-.ig-popup-footer-item:hover {
-    color: #0b4da2;
+@media (max-width: 520px) {
+    .ig-popup-stage {
+        max-width: calc(100vw - 2rem);
+        max-height: calc(100vh - 2rem);
+        margin: 1rem;
+    }
+    .ig-popup-card {
+        max-height: calc(100vh - 2rem);
+    }
 }
 </style>
 
-<script>
+<script nonce="{{ $cspNonce ?? '' }}">
 document.addEventListener('DOMContentLoaded', function () {
     const popup = document.getElementById('igWelcomePopup');
-    const cards = Array.from(document.querySelectorAll('#igPopupTrack .ig-popup-card'));
+    const track = document.getElementById('igPopupTrack');
+    const slides = Array.from(document.querySelectorAll('#igPopupTrack .ig-popup-slide'));
     const dotsContainer = document.getElementById('igPopupDots');
     const prevBtn = document.getElementById('igPopupPrev');
     const nextBtn = document.getElementById('igPopupNext');
-    if (!popup || !cards.length) return;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!popup || !track || !slides.length) return;
 
     let current = 0;
 
     function updateCards() {
-        const total = cards.length;
-        const prevIdx = (current - 1 + total) % total;
-        const nextIdx = (current + 1) % total;
-
-        cards.forEach((card, idx) => {
-            card.classList.remove('is-active', 'is-prev', 'is-next');
-            if (idx === current) {
-                card.classList.add('is-active');
-            } else if (total > 1 && idx === prevIdx) {
-                card.classList.add('is-prev');
-            } else if (total > 2 && idx === nextIdx) {
-                card.classList.add('is-next');
-            }
+        track.style.transform = 'translateX(-' + (current * 100) + '%)';
+        slides.forEach((slide, idx) => {
+            slide.classList.toggle('is-active', idx === current);
         });
 
-        dotsContainer.innerHTML = '';
-        cards.forEach((_, idx) => {
+        dotsContainer.textContent = '';
+        slides.forEach((_, idx) => {
             const dot = document.createElement('span');
             dot.className = 'ig-popup-dot' + (idx === current ? ' active' : '');
             dot.addEventListener('click', () => goTo(idx));
@@ -861,7 +593,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function goTo(index) {
-        current = (index + cards.length) % cards.length;
+        current = (index + slides.length) % slides.length;
         updateCards();
     }
 
@@ -869,15 +601,6 @@ document.addEventListener('DOMContentLoaded', function () {
         popup.classList.remove('is-open');
         clearInterval(autoSlide);
     }
-
-    cards.forEach((card, idx) => {
-        card.addEventListener('click', (e) => {
-            if (card.classList.contains('is-prev') || card.classList.contains('is-next')) {
-                e.preventDefault();
-                goTo(idx);
-            }
-        });
-    });
 
     popup.querySelectorAll('.ig-popup-close').forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -903,11 +626,14 @@ document.addEventListener('DOMContentLoaded', function () {
     updateCards();
     requestAnimationFrame(() => popup.classList.add('is-open'));
 
-    let autoSlide = setInterval(() => goTo(current + 1), 4500);
+    let autoSlide = prefersReducedMotion ? null : setInterval(() => goTo(current + 1), 4500);
     const stage = popup.querySelector('.ig-popup-stage');
     stage.addEventListener('mouseenter', () => clearInterval(autoSlide));
     stage.addEventListener('mouseleave', () => {
-        autoSlide = setInterval(() => goTo(current + 1), 4500);
+        if (!prefersReducedMotion) {
+            clearInterval(autoSlide);
+            autoSlide = setInterval(() => goTo(current + 1), 4500);
+        }
     });
 });
 </script>

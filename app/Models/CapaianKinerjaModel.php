@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Support\JsonDataStore;
+
 /**
  * CapaianKinerjaModel
  * Model & Data Access Layer untuk Sasaran Strategis & Capaian Kinerja Balai K3 Medan.
@@ -10,6 +12,8 @@ namespace App\Models;
  */
 class CapaianKinerjaModel
 {
+    private const DATA_FILE = 'capaian_kinerja.json';
+
     private static $namaBulan = [
         '01' => 'Januari',
         '02' => 'Februari',
@@ -25,23 +29,12 @@ class CapaianKinerjaModel
         '12' => 'Desember'
     ];
 
-    private static function getDataFile()
-    {
-        return base_path('data/capaian_kinerja.json');
-    }
-
     /**
-     * Membaca file data riil
+     * Membaca file data riil dari storage/app/data/ (dengan seed data/)
      */
     public static function getData()
     {
-        $file = self::getDataFile();
-        if (!file_exists($file)) {
-            return [];
-        }
-        $raw = file_get_contents($file);
-        $data = json_decode($raw, true);
-        return is_array($data) ? $data : [];
+        return JsonDataStore::read(self::DATA_FILE, []);
     }
 
     /**
@@ -263,12 +256,6 @@ class CapaianKinerjaModel
 
     public static function saveData(array $data)
     {
-        $file = self::getDataFile();
-        $dir = dirname($file);
-        if (!is_dir($dir)) {
-            @mkdir($dir, 0755, true);
-        }
-        $json = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        return file_put_contents($file, $json) !== false;
+        return JsonDataStore::write(self::DATA_FILE, $data);
     }
 }

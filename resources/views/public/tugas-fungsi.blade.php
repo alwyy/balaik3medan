@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<style>
+<style nonce="{{ $cspNonce ?? '' }}">
 .tugas-wrapper {
     max-width: 1200px;
     margin: auto;
@@ -408,9 +408,12 @@
             </div>
         </div>
 
-        <!-- URAIAN RESMI TUGAS & FUNGSI -->
+        <!-- URAIAN RESMI TUGAS & FUNGSI (DARI data/tugas_fungsi.json) -->
         <div class="text-content">
-            
+            @php
+                $tf = $tugasFungsi ?? \App\Models\TugasFungsiModel::getData();
+            @endphp
+
             <!-- BLOK TUGAS -->
             <div class="section-block">
                 <div class="block-header">
@@ -420,72 +423,42 @@
                     <h2>Tugas Pokok</h2>
                 </div>
                 <p class="block-desc">
-                    Sesuai Pasal 45 Permenaker No. 1/2022, Balai K3 Medan mempunyai tugas melaksanakan:
+                    <strong>Dasar Hukum:</strong> {{ $tf['dasar_hukum'] ?? 'Permenaker RI No. 1 Tahun 2022' }} ({{ $tf['pasal_rujukan'] ?? 'Pasal 45 – 49' }}).
                 </p>
-                <ul class="custom-list">
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Pengujian keselamatan dan kesehatan kerja</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Peningkatan kapasitas dan uji kompetensi personil K3</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Pemeriksaan kesehatan kerja</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Pelayanan konsultasi K3</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Peningkatan jejaring K3</span>
-                    </li>
-                </ul>
+                <p class="block-desc" style="color:#0f172a;font-weight:600;">
+                    {{ $tf['tugas'] ?? '' }}
+                </p>
             </div>
 
-            <!-- BLOK FUNGSI -->
+            <!-- BLOK FUNGSI (8 FUNGSI RESMI) -->
             <div class="section-block">
                 <div class="block-header">
                     <div class="block-icon">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                     </div>
-                    <h2>Fungsi Operasional</h2>
+                    <h2>8 Fungsi Operasional</h2>
                 </div>
                 <p class="block-desc">
-                    Dalam melaksanakan tugas, Balai K3 Medan menyelenggarakan fungsi:
+                    Dalam melaksanakan tugasnya, Balai K3 Medan menyelenggarakan 8 fungsi berikut:
                 </p>
                 <ul class="custom-list">
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Penyusunan rencana, program, dan anggaran</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Analisis dan pengujian K3</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Peningkatan kapasitas personil K3</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Pemeriksaan kesehatan kerja</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Konsultasi dan rekomendasi K3</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Pengelolaan tata usaha, kepegawaian, dan BMN</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Evaluasi dan pelaporan berkala</span>
-                    </li>
+                    @foreach (($tf['fungsi'] ?? []) as $fn)
+                        <li style="flex-direction:column;gap:4px;">
+                            <div style="display:flex;align-items:flex-start;gap:9px;">
+                                <span style="font-weight:800;color:var(--color-primary,#09377D);min-width:24px;">{{ $fn['nomor'] ?? '' }}</span>
+                                <span>{{ $fn['deskripsi'] ?? '' }}</span>
+                            </div>
+                            @if (!empty($fn['kategori_links']))
+                                <div style="display:flex;flex-wrap:wrap;gap:6px;padding-left:33px;margin-top:2px;">
+                                    @foreach ($fn['kategori_links'] as $catLink)
+                                        <a href="{{ url('jenis?kategori=' . urlencode($catLink['slug'])) }}" style="font-size:12px;font-weight:600;color:#09377D;background:rgba(9,55,125,0.06);border:1px solid rgba(9,55,125,0.18);padding:2px 10px;border-radius:9999px;text-decoration:none;">
+                                            {{ $catLink['label'] }}
+                                        </a>
+                                    @endforeach
+                                </div>
+                            @endif
+                        </li>
+                    @endforeach
                 </ul>
             </div>
 

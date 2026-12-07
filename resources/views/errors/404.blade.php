@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<style>
+<style nonce="{{ $cspNonce ?? '' }}">
 .not-found-wrapper {
     text-align: center;
     padding: 90px 20px 120px;
@@ -73,8 +73,8 @@
     <p class="not-found-desc">
         Maaf, halaman yang Anda tuju tidak dapat ditemukan atau telah dipindahkan ke tautan baru yang lebih rapi (clean URL).
     </p>
-    <a href="<?= url('/') ?>" class="btn-home btn-shimmer">
-        ← Kembali ke Beranda
+    <a href="<?= url('/') ?>" class="btn-home">
+        Kembali ke Beranda
     </a>
 </div>
 

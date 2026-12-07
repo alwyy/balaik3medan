@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<style>
+<style nonce="{{ $cspNonce ?? '' }}">
 /* ==========================================================================
    STANDAR PELAYANAN & REGULASI ORGANISASI (PERMENAKER NO. 1 TAHUN 2022)
    ========================================================================== */
@@ -626,7 +626,7 @@
             </div>
             <div class="k3-featured-action">
                 <button type="button" class="k3-featured-btn" id="btnFilterK3Direct">
-                    Lihat Pasal Bidang K3 &rarr;
+                    Lihat Pasal Bidang K3
                 </button>
             </div>
         </div>
@@ -952,27 +952,32 @@
                     </svg>
                 </div>
                 <div class="download-card-text">
-                    <h4>Dokumen Resmi Permenaker No. 1 Tahun 2022</h4>
+                    <h4>Dokumen Resmi Permenaker No. 1 Tahun 2022 &amp; Layanan Terkait</h4>
                     <p>
-                        Salinan resmi Naskah Peraturan Menteri Ketenagakerjaan RI lengkap dengan lampiran struktur bagan organisasi dan peta wilayah kerja dapat diakses melalui portal JDIH Kemnaker.
+                        Salinan resmi Naskah Peraturan Menteri Ketenagakerjaan RI lengkap dengan lampiran struktur bagan organisasi dan peta wilayah kerja dapat diakses melalui portal JDIH Kemnaker. Lihat juga daftar layanan kami.
                     </p>
                 </div>
             </div>
-            <a href="https://jdih.kemnaker.go.id" target="_blank" rel="noopener noreferrer" class="download-btn">
-                <span>Akses Portal JDIH Kemnaker</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                    <polyline points="15 3 21 3 21 9"/>
-                    <line x1="10" y1="14" x2="21" y2="3"/>
-                </svg>
-            </a>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                <a href="{{ url('jenis') }}" class="download-btn" style="background:#f1f5f9;color:#09377D;border:1px solid #cbd5e1;">
+                    <span>Lihat Jenis Layanan</span>
+                </a>
+                <a href="https://jdih.kemnaker.go.id" target="_blank" rel="noopener noreferrer" class="download-btn">
+                    <span>Akses Portal JDIH Kemnaker</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
+                </a>
+            </div>
         </div>
 
     </div>
 </div>
 
 <!-- SCRIPT FILTER & LIVE SEARCH WITH MOTION (FRAMER MOTION) -->
-<script>
+<script nonce="{{ $cspNonce ?? '' }}">
 document.addEventListener('DOMContentLoaded', function() {
     const searchInput = document.getElementById('standarSearchInput');
     const tabs = document.querySelectorAll('.filter-tab');

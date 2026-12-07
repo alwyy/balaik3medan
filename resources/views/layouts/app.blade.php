@@ -1,10 +1,24 @@
+@php
+    $pageTitle = $title ?? 'Balai Keselamatan dan Kesehatan Kerja Medan – Kemnaker RI';
+    $pageDescription = $metaDescription ?? 'Website Resmi Balai Keselamatan dan Kesehatan Kerja (K3) Medan - Unit Pelaksana Teknis Kementerian Ketenagakerjaan Republik Indonesia.';
+    $canonicalUrl = url()->current();
+    $nonceAttr = !empty($cspNonce) ? 'nonce="' . e($cspNonce) . '"' : '';
+@endphp
 <!DOCTYPE html>
 <html lang="id" data-type="service">
 <head>
     <meta charset="UTF-8">
-    <title>{{ $title ?? 'Balai Keselamatan dan Kesehatan Kerja Medan' }}</title>
+    <title>{{ $pageTitle }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <meta name="description" content="Website Resmi Balai Keselamatan dan Kesehatan Kerja (K3) Medan - Kementerian Ketenagakerjaan RI">
+    <meta name="description" content="{{ $pageDescription }}">
+    <link rel="canonical" href="{{ $canonicalUrl }}">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $pageDescription }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Balai K3 Medan – Kemnaker RI">
+    <meta property="og:image" content="{{ asset('assets/logokemnaker_blue.png') }}">
     <meta name="page-type" content="service">
     <meta name="site-kind" content="place">
 
@@ -49,7 +63,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <style>
+    <style nonce="{{ $cspNonce ?? '' }}">
         :root {
             color-scheme: light;
         }
@@ -128,7 +142,7 @@
             </div>
 
             <!-- KONTAK -->
-            <a href="{{ url('/#contact') }}" class="nav-link">Kontak</a>
+            <a href="#contact" class="nav-link {{ ($activePage ?? '') === 'kontak' ? 'active' : '' }}">Kontak</a>
 
             <!-- PENGADUAN -->
             <a href="https://tinyurl.com/FormPengaduanBalaiK3Medan" target="_blank" rel="noopener noreferrer" class="nav-link">Pengaduan</a>
@@ -141,111 +155,89 @@
 <!-- MAIN CONTENT WRAPPER -->
 <main id="main-content" role="main">@yield('content')</main>
 
-<!-- FOOTER RESMI BALAI K3 MEDAN -->
+<!-- FOOTER RESMI BALAI K3 MEDAN (SAMA DI SEMUA MENU) -->
 <footer class="site-footer {{ empty($isHome) ? 'subpage-footer' : 'home-footer' }}" role="contentinfo">
-    @if(empty($isHome))
-    <!-- KONTEN FOOTER LENGKAP UNTUK SEMUA SUB MENU -->
-    <div class="footer-main">
-        <div class="container footer-container">
+    <section class="contact-ref" id="contact">
+        <div class="contact-overlay"></div>
 
-            <!-- KOLOM 1: IDENTITAS INSTANSI -->
-            <div class="footer-col footer-col-brand">
-                <div class="footer-brand-header">
-                    <img src="{{ asset('assets/logokemnaker.png') }}" alt="Kemnaker RI" class="footer-logo">
-                    <div class="footer-brand-title">
-                        <span class="footer-title-1">Balai Keselamatan dan</span>
-                        <span class="footer-title-2">Kesehatan Kerja Medan</span>
-                    </div>
+        <div class="container contact-content">
+            <!-- KIRI -->
+            <div class="contact-left">
+                <img src="{{ asset('assets/logokemnaker.png') }}" class="contact-logo" alt="Logo Kemnaker">
+
+                <div class="contact-logo-title">
+                    <span class="contact-line-1">Balai Keselamatan dan</span>
+                    <span class="contact-line-2">Kesehatan Kerja Medan</span>
                 </div>
-                <p class="footer-desc">
-                    Unit Pelaksana Teknis (UPT) Pusat di bawah Direktorat Jenderal Pembinaan Pengawasan Ketenagakerjaan dan Keselamatan dan Kesehatan Kerja, Kementerian Ketenagakerjaan Republik Indonesia.
-                </p>
-                <div class="footer-motto-badge">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                    </svg>
-                    <span>Keselamatan &amp; Kesehatan Kerja Adalah Prioritas Kami</span>
-                </div>
-            </div>
 
-            <!-- KOLOM 2: TAUTAN CEPAT & LAYANAN -->
-            <div class="footer-col footer-col-links">
-                <h4 class="footer-heading">Navigasi Utama</h4>
-                <ul class="footer-links">
-                    <li><a href="{{ url('/') }}">Beranda</a></li>
-                    <li><a href="{{ url('/#about') }}">Profil Balai K3</a></li>
-                    <li><a href="{{ url('tugas-fungsi') }}">Tugas &amp; Fungsi</a></li>
-                    <li><a href="{{ url('struktur') }}">Struktur Organisasi</a></li>
-                    <li><a href="{{ url('maklumat') }}">Maklumat Pelayanan</a></li>
-                    <li><a href="{{ url('standar') }}">Standar Pelayanan</a></li>
-                    <li><a href="{{ url('jadwal') }}">Jam Pelayanan</a></li>
-                    <li><a href="{{ url('jenis') }}">Jenis Layanan K3</a></li>
-                    <li><a href="{{ url('galeri') }}">Galeri Kegiatan</a></li>
-                    <li><a href="{{ url('capaian-kinerja') }}">Capaian Kinerja</a></li>
-                </ul>
-            </div>
-
-            <!-- KOLOM 3: KONTAK & JAM LAYANAN -->
-            <div class="footer-col footer-col-contact">
-                <h4 class="footer-heading">Kontak &amp; Layanan</h4>
-                <ul class="footer-contact-list">
-                    <li>
-                        <span class="footer-contact-icon">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-                                <circle cx="12" cy="10" r="3"/>
+                <div class="contact-pengaduan-card">
+                    <div class="contact-pengaduan-header">
+                        <span class="contact-pengaduan-header-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                             </svg>
                         </span>
-                        <p>Jl. KL. Yos Sudarso No.64, Titi Papan, Kec. Medan Deli, Kota Medan, Sumatera Utara 20242</p>
-                    </li>
+                        <h3 class="contact-pengaduan-title">Layanan Pengaduan &amp; Kendala</h3>
+                    </div>
+                    <p class="contact-pengaduan-desc">
+                        Jika ada laporan, masukan, atau kendala terkait pelayanan kami, Anda dapat mengisi formulir pengaduan secara online melalui Google Form berikut:
+                    </p>
+                    <a href="{{ config('layanan.contact.pengaduan_url', 'https://tinyurl.com/FormPengaduanBalaiK3Medan') }}" target="_blank" rel="noopener noreferrer" class="contact-pengaduan-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        <span>Isi Google Form Pengaduan</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- KANAN -->
+            <div class="contact-right">
+                <h2>Hubungi Kami</h2>
+
+                <ul class="contact-list">
                     <li>
-                        <span class="footer-contact-icon">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <span class="contact-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                             </svg>
                         </span>
-                        <p>(061) 6850613</p>
+                        <p>{{ $contact['phone'] ?? config('layanan.contact.phone', '(061) 6850613') }}</p>
                     </li>
                     <li>
-                        <span class="footer-contact-icon">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <span class="contact-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <rect width="20" height="16" x="2" y="4" rx="2"/>
                                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                             </svg>
                         </span>
-                        <p>balaik3medan@gmail.com</p>
+                        <p><a href="mailto:{{ $contact['email'] ?? config('layanan.contact.email', 'tu.balaik3medan@kemnaker.go.id') }}" style="color:inherit;text-decoration:none;">{{ $contact['email'] ?? config('layanan.contact.email', 'tu.balaik3medan@kemnaker.go.id') }}</a></p>
                     </li>
                     <li>
-                        <span class="footer-contact-icon">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"/>
-                                <polyline points="12 6 12 12 16 14"/>
+                        <span class="contact-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                                <circle cx="12" cy="10" r="3"/>
                             </svg>
                         </span>
-                        <div>
-                            <strong>Jam Pelayanan:</strong>
-                            <p style="margin:2px 0 0 0;">Senin – Kamis: 07.30 – 16.00 WIB<br>Jumat: 07.30 – 16.30 WIB</p>
-                        </div>
+                        <p>{{ $contact['address'] ?? config('layanan.contact.address', 'Jl. Medan-Belawan Km. 11,5 No. 64 Medan 20244') }}</p>
                     </li>
                 </ul>
 
-                <a href="https://tinyurl.com/FormPengaduanBalaiK3Medan" target="_blank" rel="noopener noreferrer" class="footer-pengaduan-btn">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                        <polyline points="14 2 14 8 20 8"/>
-                        <line x1="16" y1="13" x2="8" y2="13"/>
-                        <line x1="16" y1="17" x2="8" y2="17"/>
-                    </svg>
-                    <span>Layanan Pengaduan Online</span>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M7 17l9.2-9.2M17 17V8H8"/>
-                    </svg>
-                </a>
+                <div class="contact-map img-skeleton-wrap">
+                    <iframe
+                        src="https://maps.google.com/maps?q=Jl.%20Medan-Belawan%20Km.%2011%2C5%20No.%2064%20Medan%2020244&t=&z=15&output=embed"
+                        loading="lazy"
+                        title="Peta Lokasi Balai K3 Medan">
+                    </iframe>
+                </div>
             </div>
-
         </div>
-    </div>
-    @endif
+    </section>
 
     <!-- COPYRIGHT BAR (MUNCUL DI SEMUA SUB MENU & HOME) -->
     <div class="footer-bottom">
@@ -256,7 +248,7 @@
 </footer>
 
 <!-- FLOATING ACTION (WHATSAPP) -->
-<a href="https://wa.me/6285262229195" target="_blank" rel="noopener noreferrer" id="wa-float" aria-label="Hubungi via WhatsApp">
+<a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', config('layanan.contact.whatsapp', '6285262229195')) }}" target="_blank" rel="noopener noreferrer" id="wa-float" aria-label="Hubungi via WhatsApp">
     <img src="{{ asset('assets/wa.png') }}" alt="WhatsApp">
 </a>
 

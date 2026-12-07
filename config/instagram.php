@@ -19,9 +19,9 @@
 
 return [
     // Toggle integrasi API: set true jika token API Instagram sudah siap
-    'api_enabled' => (bool) env('INSTAGRAM_API_ENABLED', false),
+    'api_enabled' => filter_var(env('INSTAGRAM_API_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
 
-    // Kredensial Meta Instagram Basic Display / Graph API
+    // Kredensial Meta Instagram Graph API / Instagram API with Instagram Login
     'access_token' => (string) env('INSTAGRAM_ACCESS_TOKEN', ''),
     'user_id'      => (string) env('INSTAGRAM_USER_ID', ''),
 
@@ -32,11 +32,11 @@ return [
 
     // Durasi Cache (dalam detik) untuk mencegah pembatasan kuota API (Rate Limit)
     // 3600 detik = 1 jam | 86400 detik = 24 jam
-    'cache_ttl'    => 3600,
+    'cache_ttl'    => max(300, (int) env('INSTAGRAM_CACHE_TTL', 3600)),
 
-    // Lokasi File Cache & Fallback
-    'cache_file'   => function_exists('base_path') ? base_path('data/instagram_cache.json') : (defined('APP_ROOT') ? APP_ROOT . '/data/instagram_cache.json' : __DIR__ . '/../data/instagram_cache.json'),
-    'fallback_file'=> function_exists('base_path') ? base_path('data/activities.json') : (defined('APP_ROOT') ? APP_ROOT . '/data/activities.json' : __DIR__ . '/../data/activities.json'),
+    // Lokasi File Cache & Fallback (writable di storage/app/data/)
+    'cache_file'   => function_exists('storage_path') ? storage_path('app/data/instagram_cache.json') : __DIR__ . '/../storage/app/data/instagram_cache.json',
+    'fallback_file'=> function_exists('storage_path') ? storage_path('app/data/activities.json') : __DIR__ . '/../storage/app/data/activities.json',
 
     // Jumlah postingan terbaru yang diambil dan ditampilkan
     'post_limit'   => 12,
