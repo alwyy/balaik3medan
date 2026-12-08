@@ -348,9 +348,9 @@
         </div>
 
         <div class="edit-actions-top">
-            <a href="{{ route('admin.home.edit') }}" class="btn-primary-cms">
+            <a href="{{ route('admin.capaian-kinerja.index') }}" class="btn-primary-cms">
                 <i class="fa-regular fa-pen-to-square"></i>
-                <span>Edit Beranda Utama</span>
+                <span>Edit Capaian Kerja</span>
             </a>
         </div>
     </div>
