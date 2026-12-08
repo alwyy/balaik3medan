@@ -102,7 +102,7 @@
     <div class="ajukan-card">
         <div class="ajukan-badge">
             <i class="fa-solid fa-clock" aria-hidden="true"></i>
-            <span>Segera hadir &bull; Fitur Dalam Pengembangan</span>
+            <span>Fitur Dalam Pengembangan</span>
         </div>
 
         <h1 class="ajukan-title">Portal Pengajuan Online Dalam Pengembangan</h1>

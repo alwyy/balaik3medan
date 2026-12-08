@@ -48,31 +48,31 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
     overflow: hidden;
 }
 
-/* Dekorasi Garis Halus K3 (Kiri Atas & Kanan Bawah) */
+/* Dekorasi Watermark Logo Kemnaker (Kiri Atas & Kanan Bawah) */
 .capaian-decor {
     position: absolute;
     pointer-events: none;
     z-index: 1;
     user-select: none;
-    opacity: 0.08;
+    opacity: 0.06;
 }
 
 .capaian-decor.decor-top-left {
     top: -50px;
-    left: -80px;
-    width: 440px;
-    max-width: 36vw;
+    left: -60px;
+    width: 340px;
+    max-width: 34vw;
     height: auto;
-    transform: rotate(-14deg);
+    transform: rotate(-12deg);
 }
 
 .capaian-decor.decor-bottom-right {
-    bottom: -70px;
-    right: -90px;
-    width: 500px;
-    max-width: 40vw;
+    bottom: -60px;
+    right: -60px;
+    width: 380px;
+    max-width: 38vw;
     height: auto;
-    transform: rotate(166deg) scaleX(-1);
+    transform: rotate(12deg);
 }
 
 .capaian-decor-img {
@@ -860,16 +860,515 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
         font-size: 13px;
     }
 }
+
+/* ==========================================================================
+   FORMAT TABEL LAPORAN FORMAL (PRATINJAU & CETAK A4)
+   ========================================================================== */
+.formal-report-wrapper {
+    display: none;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 36px 40px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    margin-bottom: 30px;
+}
+
+.formal-report-wrapper.is-visible {
+    display: block;
+}
+
+.formal-report-sheet {
+    width: 100%;
+    color: #0f172a;
+    font-family: 'Times New Roman', Times, Georgia, serif;
+    font-size: 10.5pt;
+    line-height: 1.4;
+}
+
+.print-page-shell {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+}
+
+.print-page-margin-head,
+.print-page-margin-foot {
+    display: none;
+}
+
+.print-margin-cell {
+    padding: 0;
+    border: none;
+}
+
+.print-shell-content {
+    padding: 0;
+    border: none;
+    vertical-align: top;
+}
+
+.formal-kop {
+    display: grid;
+    grid-template-columns: 76px 1fr 76px;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 10px;
+    border-bottom: 4px double #09377D;
+    margin-bottom: 14px;
+    font-family: 'Times New Roman', Times, Georgia, serif;
+}
+
+.formal-kop-logo {
+    width: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.formal-kop-logo-img {
+    width: 70px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.formal-kop-spacer {
+    width: 76px;
+}
+
+.formal-kop-text {
+    text-align: center;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+.formal-kop-ministry {
+    font-size: 11.5pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.formal-kop-dg {
+    font-size: 14pt;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    margin-top: 1px;
+}
+
+.formal-kop-unit {
+    font-size: 11.5pt;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.formal-kop-addr {
+    margin-top: 5px;
+    font-family: 'Times New Roman', Times, Georgia, serif;
+    font-size: 9.5pt;
+    color: #1e293b;
+    line-height: 1.35;
+}
+
+.formal-kop-web {
+    color: #0f172a;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.formal-report-header {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.formal-report-title {
+    font-family: 'Times New Roman', Times, Georgia, serif;
+    font-size: 13pt;
+    font-weight: 700;
+    color: #09377D;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 0 0 2px;
+}
+
+.formal-org-name {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin: 0 0 6px;
+}
+
+.formal-filter-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 10pt;
+    color: #1e293b;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3px solid #09377D;
+    padding: 6px 10px;
+    margin-bottom: 12px;
+}
+
+.formal-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.formal-report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Times New Roman', Times, Georgia, serif;
+    font-size: 10pt;
+    color: #1e293b;
+    border: 1px solid #09377D;
+    background: #ffffff;
+}
+
+.formal-report-table th {
+    background-color: #09377D;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: center;
+    padding: 7px 10px;
+    border: 1px solid #062352;
+    vertical-align: middle;
+}
+
+.formal-report-table td {
+    padding: 5.5px 9px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+    line-height: 1.35;
+}
+
+.formal-report-table td.formal-no {
+    text-align: center;
+    font-weight: 600;
+    color: #334155;
+    width: 36px;
+}
+
+.formal-report-table tr.formal-section-row td {
+    background-color: #e6ecf5;
+    color: #09377D;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 6.5px 10px;
+    text-align: left;
+    border: 1px solid #cbd5e1;
+}
+
+.formal-report-table tr.formal-item-row td {
+    background-color: #ffffff;
+}
+
+.formal-item-sub {
+    display: block;
+    font-size: 8.8pt;
+    color: #475569;
+    margin-top: 2px;
+}
+
+.formal-report-table td.formal-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.formal-report-table tr.formal-spacer-row td {
+    height: 7px;
+    padding: 0;
+    background-color: #ffffff;
+    border-left: 1px solid #cbd5e1;
+    border-right: 1px solid #cbd5e1;
+    border-top: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+.formal-report-table tr.formal-total-row td {
+    background-color: #09377D;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 6.5px 10px;
+    border: 1px solid #062352;
+}
+
+.formal-report-table td.formal-total-label {
+    text-align: center;
+}
+
+.formal-report-footer {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    font-family: 'Times New Roman', Times, Georgia, serif;
+    font-size: 10pt;
+    color: #1e293b;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.formal-report-source {
+    font-size: 9.2pt;
+    font-style: italic;
+    color: #475569;
+    max-width: 52%;
+    line-height: 1.4;
+}
+
+.formal-signature-box {
+    text-align: center;
+    width: 240px;
+    line-height: 1.4;
+}
+
+.formal-signature-line {
+    margin-top: 54px;
+    border-top: 1px solid #0f172a;
+    margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   TOOLBAR ACTION ICONS & DROPDOWN EKSPOR MINIMALIS
+   ========================================================================== */
+.period-pill .pill-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    stroke: currentColor;
+}
+
+.export-dropdown-wrap {
+    position: relative;
+    display: inline-flex;
+}
+
+.export-dropdown-chevron {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+}
+
+.export-dropdown-wrap.is-open .export-dropdown-chevron {
+    transform: rotate(180deg);
+}
+
+.export-dropdown-wrap.is-open #btnExportDropdown {
+    border-color: var(--color-primary, #09377D);
+    color: var(--color-primary, #09377D);
+    background: #ffffff;
+}
+
+.export-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 186px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    box-shadow: 0 10px 24px rgba(9, 55, 125, 0.12);
+    padding: 5px;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 40;
+}
+
+.export-dropdown-wrap.is-open .export-dropdown-menu {
+    display: flex;
+}
+
+.export-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.export-dropdown-item:hover,
+.export-dropdown-item:focus-visible {
+    background: #eef3fa;
+    color: var(--color-primary, #09377D);
+    outline: none;
+}
+
+.export-dropdown-item .pill-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: var(--color-primary, #09377D);
+}
+
+.export-dropdown-ext {
+    margin-left: auto;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+    .formal-report-wrapper {
+        padding: 20px 16px;
+    }
+    .formal-kop {
+        grid-template-columns: 48px 1fr;
+        gap: 10px;
+    }
+    .formal-kop-logo {
+        width: 48px;
+    }
+    .formal-kop-logo-img {
+        width: 46px;
+    }
+    .formal-kop-spacer {
+        display: none;
+    }
+    .formal-kop-ministry {
+        font-size: 11px;
+    }
+    .formal-kop-dg {
+        font-size: 13.5px;
+    }
+    .formal-kop-unit {
+        font-size: 11px;
+    }
+    .formal-kop-addr {
+        font-size: 9.5px;
+    }
+    .formal-report-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .formal-report-source {
+        max-width: 100%;
+    }
+    .formal-signature-box {
+        align-self: flex-end;
+    }
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #navbar,
+    .navbar,
+    .mobile-drawer,
+    .drawer-backdrop,
+    .ig-welcome-overlay,
+    .site-footer,
+    footer,
+    #wa-float,
+    #scrollTop,
+    .capaian-decor,
+    .capaian-header,
+    .report-period-panel,
+    #reportContentWrap {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    .capaian-page-wrap,
+    .capaian-container {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+    }
+
+    #formalReportWrapper {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 15mm !important;
+        margin: 0 !important;
+        overflow: visible !important;
+    }
+
+    .print-page-margin-head {
+        display: table-header-group !important;
+    }
+
+    .print-page-margin-foot {
+        display: table-footer-group !important;
+    }
+
+    .print-margin-cell {
+        height: 14mm !important;
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+    }
+
+    .formal-report-sheet {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .formal-report-table {
+        font-size: 9.5pt;
+    }
+
+    .formal-section-tbody,
+    tr.formal-section-row,
+    tr.formal-total-row,
+    tr.formal-item-row {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
 </style>
 
 <div class="capaian-page-wrap">
 
-    <!-- Dekorasi Garis Abstrak K3 (Kiri Atas & Kanan Bawah) -->
+    <!-- Dekorasi Watermark Logo Kemnaker (Kiri Atas & Kanan Bawah) -->
     <div class="capaian-decor decor-top-left" aria-hidden="true">
-        <img src="{{ asset('assets/decor_loop_navy.png') }}" alt="" class="capaian-decor-img">
+        <img src="{{ asset('assets/logokemnaker_blue.png') }}" alt="" class="capaian-decor-img">
     </div>
     <div class="capaian-decor decor-bottom-right" aria-hidden="true">
-        <img src="{{ asset('assets/decor_loop_navy.png') }}" alt="" class="capaian-decor-img">
+        <img src="{{ asset('assets/logokemnaker_blue.png') }}" alt="" class="capaian-decor-img">
     </div>
 
     <div class="capaian-container">
@@ -915,11 +1414,61 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
                     </button>
                 </div>
 
-                <div class="report-cms-status" style="gap:10px;flex-wrap:wrap;">
-                    <span class="status-dot-pulse"></span>
-                    <span>Format Laporan Terintegrasi</span>
-                    <button type="button" id="btnExportCapaianCsv" class="period-pill" title="Unduh data laporan aktif sebagai CSV">Ekspor CSV</button>
-                    <button type="button" id="btnPrintCapaian" class="period-pill" title="Cetak halaman capaian kinerja">Cetak</button>
+                <div class="report-cms-status" style="gap:8px;flex-wrap:wrap;">
+                    <button type="button" id="btnToggleFormalView" class="period-pill" aria-pressed="false" title="Pratinjau format tabel formal">
+                        <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                            <line x1="9" y1="10" x2="9" y2="20"/>
+                        </svg>
+                        <span class="btn-pill-label">Tabel Formal</span>
+                    </button>
+
+                    <div class="export-dropdown-wrap" id="exportDropdownWrap">
+                        <button type="button" id="btnExportDropdown" class="period-pill" aria-haspopup="true" aria-expanded="false" aria-controls="exportDropdownMenu" title="Pilih format unduhan laporan">
+                            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            <span>Ekspor</span>
+                            <svg class="export-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </button>
+                        <div class="export-dropdown-menu" id="exportDropdownMenu" role="menu" aria-labelledby="btnExportDropdown">
+                            <button type="button" id="btnExportCapaianExcel" class="export-dropdown-item" role="menuitem" title="Unduh laporan dalam format tabel formal Excel (.xls)">
+                                <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="8" y1="13" x2="16" y2="13"/>
+                                    <line x1="8" y1="17" x2="16" y2="17"/>
+                                    <line x1="12" y1="11" x2="12" y2="19"/>
+                                </svg>
+                                <span>Excel</span>
+                                <span class="export-dropdown-ext">.xls</span>
+                            </button>
+                            <button type="button" id="btnExportCapaianCsv" class="export-dropdown-item" role="menuitem" title="Unduh data laporan aktif sebagai CSV (.csv)">
+                                <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                </svg>
+                                <span>CSV</span>
+                                <span class="export-dropdown-ext">.csv</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" id="btnPrintCapaian" class="period-pill" title="Cetak laporan format tabel formal">
+                        <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 6 2 18 2 18 9"/>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                            <rect x="6" y="14" width="12" height="8"/>
+                        </svg>
+                        <span>Cetak Laporan</span>
+                    </button>
                 </div>
             </div>
 
@@ -981,6 +1530,53 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
             </div>
 
         </section>
+
+        <!-- KONTENER TABEL LAPORAN FORMAL (UNTUK PRATINJAU & CETAK A4) -->
+        <div class="formal-report-wrapper" id="formalReportWrapper" aria-label="Format Tabel Laporan Formal">
+            <div class="formal-report-sheet" id="formalReportSheet">
+                <table class="print-page-shell">
+                    <thead class="print-page-margin-head" aria-hidden="true">
+                        <tr><td class="print-margin-cell"></td></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="print-shell-content">
+                                <div class="formal-kop" id="formalKopHeader">
+                                    <div class="formal-kop-logo">
+                                        <img src="{{ asset('assets/logokemnaker_blue.png') }}"
+                                             id="formalKopLogoImg"
+                                             alt="Logo Kementerian Ketenagakerjaan RI"
+                                             class="formal-kop-logo-img"
+                                             width="70"
+                                             height="70"
+                                             loading="eager"
+                                             decoding="sync">
+                                    </div>
+                                    <div class="formal-kop-text">
+                                        <div class="formal-kop-ministry">KEMENTERIAN KETENAGAKERJAAN RI</div>
+                                        <div class="formal-kop-dg">DIREKTORAT JENDERAL</div>
+                                        <div class="formal-kop-unit">
+                                            PEMBINAAN PENGAWASAN KETENAGAKERJAAN DAN<br>
+                                            KESELAMATAN DAN KESEHATAN KERJA
+                                        </div>
+                                        <div class="formal-kop-addr">
+                                            Jalan Jenderal Gatot Subroto Kav. 51, Daerah Khusus Ibukota Jakarta 12950, Telp. 5255733, Ext. 604, 257<br>
+                                            Telp. 021 5275240, 5260955, Fax. 5279365, 5213571<br>
+                                            Website: <span class="formal-kop-web">kemnaker.go.id</span>
+                                        </div>
+                                    </div>
+                                    <div class="formal-kop-spacer" aria-hidden="true"></div>
+                                </div>
+                                <div id="formalReportBody"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot class="print-page-margin-foot" aria-hidden="true">
+                        <tr><td class="print-margin-cell"></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
 
         <!-- KONTENER KONTEN LAPORAN (ATAU EMPTY STATE JIKA BELUM ADA DATA) -->
         <div id="reportContentWrap">
@@ -1209,6 +1805,7 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
 <script nonce="{{ $cspNonce ?? '' }}">
 window.CAPAIAN_BUNDLE = @json($bundle);
 const DEFAULT_WEB_LOGO = @json(asset('assets/image_not_found.jpg'));
+const KEMNAKER_LOGO_URL = @json(asset('assets/logokemnaker_blue.png'));
 
 function escapeHtml(str) {
     return String(str ?? '')
@@ -1598,6 +2195,8 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
 
+        renderFormalReportSheet(dataset, bundle.meta || {});
+
         // Update URL secara transparan
         const url = new URL(window.location);
         url.searchParams.set('tipe', tipe);
@@ -1682,46 +2281,476 @@ document.addEventListener('DOMContentLoaded', function() {
 
     bindCompanyLogoFallbacks(document);
 
-    // CSV Export (aman dari CSV formula injection) & Print
-    function csvCell(val) {
+    // Guard formula injection untuk CSV dan Excel
+    function safeSpreadsheetCell(val) {
         let s = String(val ?? '');
         if (/^[=+\-@\t\r]/.test(s)) {
             s = "'" + s;
         }
-        return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+    }
+
+    function csvCell(val) {
+        return '"' + safeSpreadsheetCell(val).replace(/"/g, '""') + '"';
+    }
+
+    function buildFormalReportModel(ds, metaInfo) {
+        const metaObj = metaInfo || {};
+        const periodLabel = ds ? (ds.periode_label || '-') : '-';
+        const printDate = new Date().toLocaleDateString('id-ID', {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric'
+        });
+
+        const model = {
+            orgTop: 'KEMENTERIAN KETENAGAKERJAAN RI',
+            orgDg: 'DIREKTORAT JENDERAL',
+            orgUnit1: 'PEMBINAAN PENGAWASAN KETENAGAKERJAAN DAN',
+            orgUnit2: 'KESELAMATAN DAN KESEHATAN KERJA',
+            kopAddr1: 'Jalan Jenderal Gatot Subroto Kav. 51, Daerah Khusus Ibukota Jakarta 12950, Telp. 5255733, Ext. 604, 257',
+            kopAddr2: 'Telp. 021 5275240, 5260955, Fax. 5279365, 5213571',
+            kopWeb: 'kemnaker.go.id',
+            orgName: 'BALAI KESELAMATAN DAN KESEHATAN KERJA MEDAN',
+            reportTitle: 'LAPORAN CAPAIAN KINERJA DAN PELAYANAN',
+            periodLabel: periodLabel,
+            periodText: 'Periode: ' + periodLabel,
+            regulasiText: metaObj.regulasi || 'Permenaker No. 1/2022',
+            statusText: metaObj.status || 'Data Terverifikasi',
+            metaText: 'Regulasi: ' + (metaObj.regulasi || 'Permenaker No. 1/2022') + ' | Status: ' + (metaObj.status || 'Data Terverifikasi'),
+            printDateShort: printDate,
+            printedAt: 'Dicetak pada: ' + printDate,
+            columns: ['No', 'Keterangan / Indikator', 'Target / Rincian', 'Realisasi / Jumlah', 'Capaian / Status'],
+            sections: []
+        };
+
+        if (!ds) {
+            return model;
+        }
+
+        const kpiList = Array.isArray(ds.kpi_utama) ? ds.kpi_utama : [];
+        model.sections.push({
+            title: 'RINGKASAN INDIKATOR KINERJA UTAMA',
+            rows: kpiList.map(k => ({
+                col1: k.label || '-',
+                sub1: '',
+                col2: k.keterangan || '-',
+                col3: k.format || Number(k.nilai || 0).toLocaleString('id-ID'),
+                col4: 'Terverifikasi'
+            })),
+            summaryLabel: 'Total Indikator Kinerja Utama',
+            summaryCol2: '-',
+            summaryCol3: kpiList.length + ' Indikator',
+            summaryCol4: kpiList.length > 0 ? '100%' : '0%'
+        });
+
+        const sasList = Array.isArray(ds.sasaran_strategis) ? ds.sasaran_strategis : [];
+        const sasSum = sasList.reduce((acc, s) => acc + Number(s.persen || 0), 0);
+        const sasAvg = sasList.length > 0 ? (sasSum / sasList.length) : 0;
+        const sasDone = sasList.filter(s => Number(s.persen || 0) >= 100).length;
+        model.sections.push({
+            title: 'SASARAN STRATEGIS DAN CAPAIAN KINERJA',
+            rows: sasList.map(s => ({
+                col1: (s.no ? s.no + '. ' : '') + (s.indikator || s.sasaran || '-'),
+                sub1: s.sasaran ? ('Sasaran: ' + s.sasaran) : '',
+                col2: Number(s.target || 0).toLocaleString('id-ID') + (s.satuan ? ' ' + s.satuan : ''),
+                col3: Number(s.realisasi || 0).toLocaleString('id-ID') + (s.satuan ? ' ' + s.satuan : ''),
+                col4: Number(s.persen || 0).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + '%'
+            })),
+            summaryLabel: 'Rata-Rata Capaian Sasaran Strategis',
+            summaryCol2: sasList.length + ' Indikator',
+            summaryCol3: sasDone + ' Tercapai Penuh',
+            summaryCol4: sasAvg.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%'
+        });
+
+        const seb = ds.sebaran_peserta_webinar || {};
+        const sebList = Array.isArray(seb.kategori) ? seb.kategori : [];
+        const totalPeserta = (seb.total != null)
+            ? Number(seb.total)
+            : sebList.reduce((acc, c) => acc + Number(c.jumlah || 0), 0);
+        const totalPct = sebList.reduce((acc, c) => acc + Number(c.persen || 0), 0);
+        model.sections.push({
+            title: 'SEBARAN PESERTA EDUKASI K3',
+            rows: sebList.map(c => ({
+                col1: c.label || '-',
+                sub1: '',
+                col2: seb.judul || 'Peserta Edukasi K3',
+                col3: Number(c.jumlah || 0).toLocaleString('id-ID') + ' Orang',
+                col4: Number(c.persen || 0).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '%'
+            })),
+            summaryLabel: 'Total Peserta Edukasi K3',
+            summaryCol2: sebList.length + ' Kategori',
+            summaryCol3: totalPeserta.toLocaleString('id-ID') + ' Orang',
+            summaryCol4: sebList.length > 0 ? totalPct.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '%' : '0%'
+        });
+
+        const compList = Array.isArray(ds.perusahaan_mitra) ? ds.perusahaan_mitra : [];
+        model.sections.push({
+            title: 'DAFTAR PERUSAHAAN MITRA LAYANAN K3',
+            rows: compList.map(c => ({
+                col1: c.nama || '-',
+                sub1: c.bidang || '',
+                col2: (c.layanan || 'Pengujian K3') + (c.lokasi ? ' - ' + c.lokasi : ''),
+                col3: c.periode || ds.periode_label || '-',
+                col4: c.status || 'Selesai Terverifikasi'
+            })),
+            summaryLabel: 'Total Perusahaan Mitra Terlayani',
+            summaryCol2: '-',
+            summaryCol3: compList.length + ' Perusahaan',
+            summaryCol4: compList.length > 0 ? 'Terverifikasi' : '-'
+        });
+
+        return model;
+    }
+
+    function renderFormalReportSheet(ds, metaInfo) {
+        const body = document.getElementById('formalReportBody');
+        if (!body) return;
+
+        const model = buildFormalReportModel(ds, metaInfo);
+
+        if (!ds) {
+            body.innerHTML = `
+                <div class="formal-report-header">
+                    <div class="formal-report-title">${escapeHtml(model.reportTitle)}</div>
+                    <div class="formal-org-name">${escapeHtml(model.orgName)}</div>
+                    <div class="formal-filter-info">
+                        <span><strong>Periode Laporan:</strong> Data belum tersedia</span>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        let tbodiesHtml = '';
+
+        model.sections.forEach((sec, idx) => {
+            let secRows = '';
+            if (idx > 0) {
+                secRows += `<tr class="formal-spacer-row"><td colspan="5"></td></tr>`;
+            }
+            secRows += `
+                <tr class="formal-section-row">
+                    <td colspan="5">${escapeHtml(sec.title)}</td>
+                </tr>
+            `;
+            if (sec.rows.length === 0) {
+                secRows += `
+                    <tr class="formal-item-row">
+                        <td class="formal-no">-</td>
+                        <td colspan="4">Belum ada data pada bagian ini.</td>
+                    </tr>
+                `;
+            } else {
+                sec.rows.forEach((r, rowIdx) => {
+                    secRows += `
+                        <tr class="formal-item-row">
+                            <td class="formal-no">${rowIdx + 1}</td>
+                            <td>
+                                ${escapeHtml(r.col1)}
+                                ${r.sub1 ? `<span class="formal-item-sub">${escapeHtml(r.sub1)}</span>` : ''}
+                            </td>
+                            <td>${escapeHtml(r.col2)}</td>
+                            <td class="formal-num">${escapeHtml(r.col3)}</td>
+                            <td class="formal-num">${escapeHtml(r.col4)}</td>
+                        </tr>
+                    `;
+                });
+            }
+            secRows += `
+                <tr class="formal-total-row">
+                    <td colspan="2" class="formal-total-label">${escapeHtml(sec.summaryLabel)}</td>
+                    <td class="formal-num">${escapeHtml(sec.summaryCol2)}</td>
+                    <td class="formal-num">${escapeHtml(sec.summaryCol3)}</td>
+                    <td class="formal-num">${escapeHtml(sec.summaryCol4)}</td>
+                </tr>
+            `;
+            tbodiesHtml += `<tbody class="formal-section-tbody">${secRows}</tbody>`;
+        });
+
+        body.innerHTML = `
+            <div class="formal-report-header">
+                <div class="formal-report-title">${escapeHtml(model.reportTitle)}</div>
+                <div class="formal-org-name">${escapeHtml(model.orgName)}</div>
+            </div>
+            <div class="formal-filter-info">
+                <span><strong>Periode Laporan:</strong> ${escapeHtml(model.periodLabel)}</span>
+                <span><strong>Regulasi:</strong> ${escapeHtml(model.regulasiText)} &nbsp;|&nbsp; <strong>Status:</strong> ${escapeHtml(model.statusText)}</span>
+            </div>
+            <div class="formal-table-scroll">
+                <table class="formal-report-table">
+                    <colgroup>
+                        <col style="width: 5%;">
+                        <col style="width: 41%;">
+                        <col style="width: 23%;">
+                        <col style="width: 17%;">
+                        <col style="width: 14%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>${escapeHtml(model.columns[0])}</th>
+                            <th>${escapeHtml(model.columns[1])}</th>
+                            <th>${escapeHtml(model.columns[2])}</th>
+                            <th>${escapeHtml(model.columns[3])}</th>
+                            <th>${escapeHtml(model.columns[4])}</th>
+                        </tr>
+                    </thead>
+                    ${tbodiesHtml}
+                </table>
+            </div>
+            <div class="formal-report-footer">
+                <div class="formal-report-source">
+                    Dokumen resmi dari Portal Balai Keselamatan dan Kesehatan Kerja Medan &mdash; Kementerian Ketenagakerjaan RI
+                </div>
+                <div class="formal-signature-box">
+                    <div>Medan, ${escapeHtml(model.printDateShort)}</div>
+                    <div>Mengetahui,</div>
+                    <div class="formal-signature-line"></div>
+                    <div><strong>Balai Keselamatan dan Kesehatan Kerja Medan</strong></div>
+                </div>
+            </div>
+        `;
+    }
+
+    function buildExcelWorkbookHtml(model) {
+        const cellVal = v => escapeHtml(safeSpreadsheetCell(v));
+        let bodyRows = `
+            <tr><td colspan="5" style="text-align:center;font-size:10pt;font-weight:normal;color:#0f172a;border:none;">${cellVal(model.orgTop)}</td></tr>
+            <tr><td colspan="5" style="text-align:center;font-size:12.5pt;font-weight:bold;color:#0f172a;border:none;">${cellVal(model.orgDg)}</td></tr>
+            <tr><td colspan="5" style="text-align:center;font-size:10.5pt;font-weight:bold;color:#0f172a;border:none;">${cellVal(model.orgUnit1)}</td></tr>
+            <tr><td colspan="5" style="text-align:center;font-size:10.5pt;font-weight:bold;color:#0f172a;border:none;">${cellVal(model.orgUnit2)}</td></tr>
+            <tr><td colspan="5" style="text-align:center;font-size:8.5pt;color:#334155;border:none;">${cellVal(model.kopAddr1)}</td></tr>
+            <tr><td colspan="5" style="text-align:center;font-size:8.5pt;color:#334155;border:none;">${cellVal(model.kopAddr2)}</td></tr>
+            <tr><td colspan="5" style="text-align:center;font-size:8.5pt;color:#0f172a;text-decoration:none;border:none;border-bottom:3pt solid #09377D;padding-bottom:6px;">${cellVal('Website: ' + model.kopWeb)}</td></tr>
+            <tr><td colspan="5" style="height:8px;border:none;"></td></tr>
+            <tr><td colspan="5" style="text-align:center;font-size:11.5pt;font-weight:bold;color:#09377D;border:none;">${cellVal(model.reportTitle)}</td></tr>
+            <tr><td colspan="5" style="text-align:center;font-size:10.5pt;font-weight:bold;color:#0f172a;border:none;">${cellVal(model.orgName)}</td></tr>
+            <tr><td colspan="5" style="text-align:center;font-size:10pt;font-weight:bold;color:#1e293b;border:none;">${cellVal(model.periodText)}</td></tr>
+            <tr><td colspan="5" style="text-align:center;font-size:9pt;color:#64748b;border:none;">${cellVal(model.metaText)}</td></tr>
+            <tr><td colspan="5" style="height:10px;border:none;"></td></tr>
+            <tr>
+                <th style="background-color:#09377D;color:#ffffff;font-weight:bold;text-align:center;border:1px solid #062352;padding:8px 8px;">${cellVal(model.columns[0])}</th>
+                <th style="background-color:#09377D;color:#ffffff;font-weight:bold;text-align:center;border:1px solid #062352;padding:8px 10px;">${cellVal(model.columns[1])}</th>
+                <th style="background-color:#09377D;color:#ffffff;font-weight:bold;text-align:center;border:1px solid #062352;padding:8px 10px;">${cellVal(model.columns[2])}</th>
+                <th style="background-color:#09377D;color:#ffffff;font-weight:bold;text-align:center;border:1px solid #062352;padding:8px 10px;">${cellVal(model.columns[3])}</th>
+                <th style="background-color:#09377D;color:#ffffff;font-weight:bold;text-align:center;border:1px solid #062352;padding:8px 10px;">${cellVal(model.columns[4])}</th>
+            </tr>
+        `;
+
+        model.sections.forEach((sec, idx) => {
+            if (idx > 0) {
+                bodyRows += `<tr><td colspan="5" style="height:10px;background-color:#ffffff;border-left:1px solid #cbd5e1;border-right:1px solid #cbd5e1;"></td></tr>`;
+            }
+            bodyRows += `
+                <tr>
+                    <td colspan="5" style="background-color:#e6ecf5;color:#09377D;font-weight:bold;border:1px solid #cbd5e1;padding:7px 10px;">${cellVal(sec.title)}</td>
+                </tr>
+            `;
+            sec.rows.forEach((r, rowIdx) => {
+                const labelText = r.sub1 ? (r.col1 + ' (' + r.sub1 + ')') : r.col1;
+                bodyRows += `
+                    <tr>
+                        <td style="background-color:#ffffff;color:#334155;border:1px solid #cbd5e1;padding:6px 8px;text-align:center;">${rowIdx + 1}</td>
+                        <td style="background-color:#ffffff;color:#1e293b;border:1px solid #cbd5e1;padding:6px 10px;mso-number-format:'\\@';">${cellVal(labelText)}</td>
+                        <td style="background-color:#ffffff;color:#1e293b;border:1px solid #cbd5e1;padding:6px 10px;mso-number-format:'\\@';">${cellVal(r.col2)}</td>
+                        <td style="background-color:#ffffff;color:#1e293b;border:1px solid #cbd5e1;padding:6px 10px;text-align:right;mso-number-format:'\\@';">${cellVal(r.col3)}</td>
+                        <td style="background-color:#ffffff;color:#1e293b;border:1px solid #cbd5e1;padding:6px 10px;text-align:right;mso-number-format:'\\@';">${cellVal(r.col4)}</td>
+                    </tr>
+                `;
+            });
+            bodyRows += `
+                <tr>
+                    <td colspan="2" style="background-color:#09377D;color:#ffffff;font-weight:bold;border:1px solid #062352;padding:7px 10px;text-align:center;mso-number-format:'\\@';">${cellVal(sec.summaryLabel)}</td>
+                    <td style="background-color:#09377D;color:#ffffff;font-weight:bold;border:1px solid #062352;padding:7px 10px;text-align:right;mso-number-format:'\\@';">${cellVal(sec.summaryCol2)}</td>
+                    <td style="background-color:#09377D;color:#ffffff;font-weight:bold;border:1px solid #062352;padding:7px 10px;text-align:right;mso-number-format:'\\@';">${cellVal(sec.summaryCol3)}</td>
+                    <td style="background-color:#09377D;color:#ffffff;font-weight:bold;border:1px solid #062352;padding:7px 10px;text-align:right;mso-number-format:'\\@';">${cellVal(sec.summaryCol4)}</td>
+                </tr>
+            `;
+        });
+
+        bodyRows += `
+            <tr><td colspan="5" style="height:10px;border:none;"></td></tr>
+            <tr>
+                <td colspan="3" style="font-size:9pt;color:#475569;border:none;">Sumber: Portal Resmi Balai K3 Medan</td>
+                <td colspan="2" style="font-size:9pt;color:#475569;text-align:right;border:none;">${cellVal(model.printedAt)}</td>
+            </tr>
+        `;
+
+        const xTag = (name, body) => '<' + 'x:' + name + '>' + body + '</' + 'x:' + name + '>';
+        const excelXmlMeta = '<!--[if gte mso 9]><xml>'
+            + xTag('ExcelWorkbook', xTag('ExcelWorksheets', xTag('ExcelWorksheet',
+                xTag('Name', 'Laporan Capaian Kinerja')
+                + xTag('WorksheetOptions', '<' + 'x:DisplayGridlines/>')
+            )))
+            + '</xml><![endif]-->';
+
+        return `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8">
+${excelXmlMeta}
+</head>
+<body style="font-family:'Times New Roman',Times,serif;font-size:10.5pt;">
+<table style="border-collapse:collapse;width:100%;">
+<colgroup>
+<col style="width:45px;">
+<col style="width:340px;">
+<col style="width:210px;">
+<col style="width:140px;">
+<col style="width:120px;">
+</colgroup>
+<tbody>
+${bodyRows}
+</tbody>
+</table>
+</body>
+</html>`;
+    }
+
+    const formalReportWrapper = document.getElementById('formalReportWrapper');
+    const btnToggleFormalView = document.getElementById('btnToggleFormalView');
+    let isFormalView = false;
+
+    if (btnToggleFormalView && formalReportWrapper && reportContentWrap) {
+        btnToggleFormalView.addEventListener('click', function() {
+            isFormalView = !isFormalView;
+            formalReportWrapper.classList.toggle('is-visible', isFormalView);
+            reportContentWrap.style.display = isFormalView ? 'none' : '';
+            btnToggleFormalView.classList.toggle('active', isFormalView);
+            btnToggleFormalView.setAttribute('aria-pressed', isFormalView ? 'true' : 'false');
+            const labelEl = btnToggleFormalView.querySelector('.btn-pill-label');
+            if (labelEl) {
+                labelEl.textContent = isFormalView ? 'Tampilan Dashboard' : 'Tabel Formal';
+            }
+            if (!isFormalView && doughnutChartInstance) {
+                doughnutChartInstance.resize();
+            }
+        });
+    }
+
+    const exportDropdownWrap = document.getElementById('exportDropdownWrap');
+    const btnExportDropdown = document.getElementById('btnExportDropdown');
+
+    function setExportDropdownOpen(open) {
+        if (!exportDropdownWrap || !btnExportDropdown) return;
+        exportDropdownWrap.classList.toggle('is-open', open);
+        btnExportDropdown.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    if (btnExportDropdown && exportDropdownWrap) {
+        btnExportDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const isOpen = exportDropdownWrap.classList.contains('is-open');
+            setExportDropdownOpen(!isOpen);
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!exportDropdownWrap.contains(e.target)) {
+                setExportDropdownOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                setExportDropdownOpen(false);
+            }
+        });
+    }
+
+    function triggerBlobDownload(content, mimeType, filename) {
+        const blob = new Blob(['\uFEFF' + content], { type: mimeType });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+    }
+
+    const btnExportExcel = document.getElementById('btnExportCapaianExcel');
+    if (btnExportExcel) {
+        btnExportExcel.addEventListener('click', function() {
+            setExportDropdownOpen(false);
+            const ds = getActiveDataset(currentTipe, currentTahun, currentBulan);
+            if (!ds) return;
+            const model = buildFormalReportModel(ds, bundle.meta || {});
+            const filename = 'laporan-capaian-kinerja-' + currentTipe + '-' + currentTahun + (currentTipe === 'bulanan' ? '-' + currentBulan : '') + '.xls';
+            triggerBlobDownload(buildExcelWorkbookHtml(model), 'application/vnd.ms-excel;charset=utf-8;', filename);
+        });
     }
 
     const btnExportCsv = document.getElementById('btnExportCapaianCsv');
     if (btnExportCsv) {
         btnExportCsv.addEventListener('click', function() {
+            setExportDropdownOpen(false);
             const ds = getActiveDataset(currentTipe, currentTahun, currentBulan);
             if (!ds) return;
-            const rows = [['Bagian', 'Indikator / Item', 'Target', 'Realisasi', 'Persen', 'Keterangan']];
-            (ds.kpi_utama || []).forEach(k => rows.push(['KPI Utama', k.label || '', '', k.format || k.nilai || '', '', k.keterangan || '']));
-            (ds.sasaran_strategis || []).forEach(s => rows.push(['Sasaran Strategis', s.indikator || s.sasaran || '', (s.target ?? '') + ' ' + (s.satuan || ''), (s.realisasi ?? '') + ' ' + (s.satuan || ''), (s.persen ?? '') + '%', s.keterangan || '']));
-            const seb = ds.sebaran_peserta_webinar || {};
-            (seb.kategori || []).forEach(c => rows.push(['Sebaran Peserta', c.label || '', '', c.jumlah ?? 0, (c.persen ?? 0) + '%', '']));
+            const model = buildFormalReportModel(ds, bundle.meta || {});
+            const rows = [
+                [model.orgTop],
+                [model.orgDg],
+                [model.orgUnit1 + ' ' + model.orgUnit2],
+                [model.kopAddr1],
+                [model.kopAddr2],
+                ['Website: ' + model.kopWeb],
+                [],
+                [model.reportTitle],
+                [model.orgName],
+                [model.periodText],
+                [model.metaText],
+                [],
+                model.columns
+            ];
+
+            model.sections.forEach(sec => {
+                rows.push([sec.title, '', '', '', '']);
+                sec.rows.forEach((r, rowIdx) => {
+                    const labelText = r.sub1 ? (r.col1 + ' (' + r.sub1 + ')') : r.col1;
+                    rows.push([String(rowIdx + 1), labelText, r.col2, r.col3, r.col4]);
+                });
+                rows.push(['', sec.summaryLabel, sec.summaryCol2, sec.summaryCol3, sec.summaryCol4]);
+                rows.push([]);
+            });
+
+            rows.push(['Sumber: Portal Resmi Balai K3 Medan', '', '', '', model.printedAt]);
+
             const csv = rows.map(r => r.map(csvCell).join(',')).join('\r\n');
-            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = 'capaian-kinerja-' + currentTipe + '-' + currentTahun + (currentTipe === 'bulanan' ? '-' + currentBulan : '') + '.csv';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(link.href);
+            const filename = 'laporan-capaian-kinerja-' + currentTipe + '-' + currentTahun + (currentTipe === 'bulanan' ? '-' + currentBulan : '') + '.csv';
+            triggerBlobDownload(csv, 'text/csv;charset=utf-8;', filename);
         });
     }
+
+    const preloadKopLogo = new Image();
+    preloadKopLogo.src = KEMNAKER_LOGO_URL;
 
     const btnPrint = document.getElementById('btnPrintCapaian');
     if (btnPrint) {
         btnPrint.addEventListener('click', function() {
-            window.print();
+            const ds = getActiveDataset(currentTipe, currentTahun, currentBulan);
+            renderFormalReportSheet(ds, bundle.meta || {});
+            const kopImg = document.getElementById('formalKopLogoImg');
+            if (kopImg && typeof kopImg.decode === 'function') {
+                Promise.race([
+                    kopImg.decode().catch(function() {}),
+                    new Promise(function(resolve) { setTimeout(resolve, 150); })
+                ]).then(function() {
+                    window.print();
+                });
+            } else {
+                window.print();
+            }
         });
     }
 
-    // Initial Chart render
+    window.addEventListener('beforeprint', function() {
+        const ds = getActiveDataset(currentTipe, currentTahun, currentBulan);
+        renderFormalReportSheet(ds, bundle.meta || {});
+    });
+
+    // Initial Chart & Formal Report Sheet render
     const initialDataset = getActiveDataset(currentTipe, currentTahun, currentBulan);
+    renderFormalReportSheet(initialDataset, bundle.meta || {});
     if (initialDataset && initialDataset.sebaran_peserta_webinar) {
         initOrUpdateChart(initialDataset.sebaran_peserta_webinar, initialDataset.sebaran_peserta_webinar.total || 0);
     }

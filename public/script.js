@@ -518,14 +518,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Helper Pembuat Popup Card Bersih & Informatif
         const createPopupContent = (data) => {
-            const tagsHtml = (data.layananTags || []).slice(0, 3).map(tag => `<span class="popup-tag">${tag}</span>`).join('');
             return `
                 <div class="wilayah-popup-card ${data.isPusat ? 'is-pusat' : ''}">
                     <span class="popup-badge">${data.badge}</span>
                     <h4>${data.name}</h4>
                     <div class="popup-city">${data.city}</div>
                     <p>${data.desc}</p>
-                    ${tagsHtml ? `<div class="popup-tags">${tagsHtml}</div>` : ''}
                 </div>
             `;
         };
@@ -860,207 +858,73 @@ document.addEventListener("DOMContentLoaded", function () {
     legacyHashRedirect();
 
     /* ==========================================================================
-       10. GSAP + SCROLLTRIGGER: WORD-BY-WORD TITLE REVEAL (ALL HEADINGS)
+       10. GSAP + SCROLLTRIGGER: CLEAN SECTION & CARD REVEAL (JAKARTA STYLE)
        ========================================================================== */
-    const initGsapWordReveal = () => {
+    const initGsapSectionReveal = () => {
         if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
             return;
         }
 
         gsap.registerPlugin(ScrollTrigger);
 
-        const headingSelectors = [
-            ".hero h1",
-            ".hero h2",
-            ".hero-enter-2",
-            "main h1",
-            "main h2",
-            "main h3",
-            ".section-title",
-            ".section-subtitle",
-            ".activity-title",
-            ".about-text h2",
-            ".wilayah-title",
-            ".wilayah-panel h2",
-            ".contact-content h2",
-            ".gallery-title",
-            ".capaian-title",
-            ".maklumat-title",
-            ".standar-title",
-            ".box-title",
-            ".table-title"
-        ];
-
-        const headings = document.querySelectorAll(headingSelectors.join(", "));
-        const processedHeadings = new Set();
-        const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        headings.forEach(heading => {
-            if (processedHeadings.has(heading) || heading.dataset.gsapSplit) return;
-            processedHeadings.add(heading);
-            heading.dataset.gsapSplit = "true";
-
-            if (prefersReducedMotion) return;
-
-            const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, null, false);
-            const textNodes = [];
-            let n;
-            while (n = walker.nextNode()) {
-                if (n.nodeValue && n.nodeValue.trim().length > 0) {
-                    textNodes.push(n);
-                }
-            }
-
-            const wordSpans = [];
-
-            textNodes.forEach(textNode => {
-                const tokens = textNode.nodeValue.split(/(\s+)/);
-                const fragment = document.createDocumentFragment();
-
-                tokens.forEach(token => {
-                    if (/^\s+$/.test(token)) {
-                        fragment.appendChild(document.createTextNode(token));
-                    } else if (token.length > 0) {
-                        const span = document.createElement("span");
-                        span.className = "gsap-word";
-                        span.textContent = token;
-                        span.style.display = "inline-block";
-                        span.style.opacity = "0";
-                        span.style.transform = "translateY(16px)";
-                        span.style.willChange = "opacity, transform";
-                        fragment.appendChild(span);
-                        wordSpans.push(span);
-                    }
-                });
-
-                if (textNode.parentNode) {
-                    textNode.parentNode.replaceChild(fragment, textNode);
-                }
-            });
-
-            if (wordSpans.length === 0) return;
-
-            gsap.to(wordSpans, {
-                opacity: 1,
-                y: 0,
-                duration: 0.55,
-                stagger: 0.045,
-                ease: "power2.out",
-                scrollTrigger: {
-                    trigger: heading,
-                    start: "top 88%",
-                    toggleActions: "play none none none",
-                    once: true
-                }
-            });
-        });
-    };
-
-    initGsapWordReveal();
-
-    /* ==========================================================================
-       11. GSAP + SCROLLTRIGGER: OUTLINED BOXES, CARDS & FRAMED IMAGES REVEAL
-       ========================================================================== */
-    const initGsapBoxReveal = () => {
-        if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
-            return;
-        }
-
         const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (prefersReducedMotion) return;
 
-        const processedElements = new Set();
-
-        // 1. Staggered Grid Containers (Cards appear sequentially with elegant cascade)
-        const gridSelectors = [
-            ".services-grid",
-            ".activity-grid",
-            ".gallery-posts-grid",
-            ".kpi-grid",
-            ".sasaran-grid",
-            ".mitra-grid",
-            ".standar-grid",
-            ".jadwal-grid",
-            ".jenis-grid",
-            ".contact-grid"
-        ];
-
-        gridSelectors.forEach(gridSel => {
-            document.querySelectorAll(gridSel).forEach(grid => {
-                if (processedElements.has(grid)) return;
-                processedElements.add(grid);
-
-                const cards = grid.querySelectorAll(".service-card, .activity-card, .gallery-ig-card, .kpi-card, .sasaran-box, .mitra-card, .contact-card, .jadwal-card, .jenis-card, .standar-card, .tugas-card");
-                if (cards.length === 0) return;
-
-                cards.forEach(card => processedElements.add(card));
-
-                gsap.fromTo(cards,
-                    {
-                        opacity: 0,
-                        y: 32,
-                        scale: 0.97
-                    },
-                    {
-                        opacity: 1,
-                        y: 0,
-                        scale: 1,
-                        duration: 0.7,
-                        stagger: 0.1,
-                        ease: "power2.out",
-                        clearProps: "transform",
-                        scrollTrigger: {
-                            trigger: grid,
-                            start: "top 88%",
-                            toggleActions: "play none none none",
-                            once: true
-                        }
-                    }
-                );
+        // Hero parallax halus saat scroll
+        const heroSlider = document.getElementById("slider");
+        if (heroSlider) {
+            gsap.to(heroSlider, {
+                yPercent: 20,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: ".home",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true
+                }
             });
+        }
+
+        // Section reveal tenang & natural (tanpa pemecahan kata per kata yang terlihat AI)
+        document.querySelectorAll("section.services, section.activity-section, section.about-modern, section.wilayah-section").forEach(section => {
+            const children = Array.from(section.children).filter(el => !el.classList.contains("activity-bg-glow"));
+            if (children.length === 0) return;
+
+            gsap.fromTo(children,
+                { y: 36, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.85,
+                    stagger: 0.14,
+                    ease: "power3.out",
+                    clearProps: "transform",
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 82%",
+                        once: true
+                    }
+                }
+            );
         });
 
-        // 2. Standalone Outlined Boxes, Panels, and Framed Images
-        const standaloneSelectors = [
-            ".service-card",
-            ".activity-card",
-            ".gallery-ig-card",
-            ".about-image-wrap",
-            ".about-image-card",
-            ".wilayah-panel",
-            ".wilayah-info-card",
-            ".wilayah-map-wrap",
-            ".ig-profile-banner",
-            ".gallery-footer-cta",
-            ".maklumat-frame",
-            ".maklumat-card",
-            ".gold-frame-wrap",
-            ".chart-card",
-            ".summary-box",
-            ".table-box"
-        ];
+        // Subpage grid cards cascade halus
+        document.querySelectorAll(".services-grid, .gallery-posts-grid, .kpi-grid, .sasaran-grid, .mitra-grid, .standar-grid, .jadwal-grid, .jenis-grid").forEach(grid => {
+            const cards = grid.querySelectorAll(".service-card, .gallery-ig-card, .kpi-card, .sasaran-box, .mitra-card, .jadwal-card, .jenis-card, .standar-card, .tugas-card");
+            if (cards.length === 0) return;
 
-        document.querySelectorAll(standaloneSelectors.join(", ")).forEach(box => {
-            if (processedElements.has(box)) return;
-            processedElements.add(box);
-
-            gsap.fromTo(box,
-                {
-                    opacity: 0,
-                    y: 28,
-                    scale: 0.98
-                },
+            gsap.fromTo(cards,
+                { opacity: 0, y: 24 },
                 {
                     opacity: 1,
                     y: 0,
-                    scale: 1,
-                    duration: 0.75,
+                    duration: 0.65,
+                    stagger: 0.08,
                     ease: "power2.out",
                     clearProps: "transform",
                     scrollTrigger: {
-                        trigger: box,
-                        start: "top 88%",
-                        toggleActions: "play none none none",
+                        trigger: grid,
+                        start: "top 86%",
                         once: true
                     }
                 }
@@ -1068,55 +932,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     };
 
-    initGsapBoxReveal();
-
-    /* ==========================================================================
-       12. MOTION (FRAMER MOTION): SPRING HOVER & TACTILE CARD INTERACTIONS
-       ========================================================================== */
-    const initMotionCardInteractions = () => {
-        if (typeof Motion === "undefined") return;
-
-        const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (prefersReducedMotion) return;
-
-        const interactiveCardSelectors = [
-            ".service-card",
-            ".activity-card",
-            ".gallery-ig-card",
-            ".kpi-card",
-            ".sasaran-box",
-            ".mitra-card",
-            ".contact-card",
-            ".jadwal-card",
-            ".jenis-card",
-            ".highlight-card"
-        ];
-
-        const cards = document.querySelectorAll(interactiveCardSelectors.join(", "));
-
-        cards.forEach(card => {
-            card.addEventListener("mouseenter", () => {
-                try {
-                    Motion.animate(
-                        card,
-                        { y: -5, scale: 1.015 },
-                        { type: "spring", stiffness: 380, damping: 24, duration: 0.25 }
-                    );
-                } catch (e) {}
-            });
-
-            card.addEventListener("mouseleave", () => {
-                try {
-                    Motion.animate(
-                        card,
-                        { y: 0, scale: 1 },
-                        { duration: 0.22, ease: "ease-out" }
-                    );
-                } catch (e) {}
-            });
-        });
-    };
-
-    initMotionCardInteractions();
+    initGsapSectionReveal();
 
 });

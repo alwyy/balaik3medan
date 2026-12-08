@@ -325,7 +325,7 @@
     height: auto;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.045;
+    opacity: 0.06;
 }
 
 .subpage-decor-img {
@@ -336,14 +336,20 @@
 
 /* Dekorasi kiri atas */
 .decor-top-left {
-    top: 80px;
-    left: -230px;
+    top: -40px;
+    left: -60px;
+    width: 340px;
+    max-width: 34vw;
+    transform: rotate(-12deg);
 }
 
 /* Dekorasi kanan bawah */
 .decor-bottom-right {
-    right: -230px;
-    bottom: 0;
+    right: -60px;
+    bottom: -50px;
+    width: 380px;
+    max-width: 38vw;
+    transform: rotate(12deg);
 }
 
 /* Pastikan konten berada di atas dekorasi */
@@ -354,31 +360,31 @@
 
 @media (max-width: 768px) {
     .subpage-decor {
-        width: 280px;
-        opacity: 0.035;
+        width: 220px;
+        opacity: 0.045;
     }
 
     .decor-top-left {
-        left: -160px;
-        top: 100px;
+        left: -60px;
+        top: -20px;
     }
 
     .decor-bottom-right {
-        right: -160px;
-        bottom: 0;
+        right: -60px;
+        bottom: -20px;
     }
 }
 </style>
 
 <div class="subpage-decor-wrapper">
 
-    <!-- DEKORASI LINE ABSTRACT (KIRI ATAS & KANAN BAWAH) -->
+    <!-- DEKORASI WATERMARK LOGO KEMNAKER (KIRI ATAS & KANAN BAWAH) -->
     <div class="subpage-decor decor-top-left" aria-hidden="true">
-        <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="subpage-decor-img">
+        <img src="<?= asset('assets/logokemnaker_blue.png') ?>" alt="" class="subpage-decor-img">
     </div>
 
     <div class="subpage-decor decor-bottom-right" aria-hidden="true">
-        <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="subpage-decor-img">
+        <img src="<?= asset('assets/logokemnaker_blue.png') ?>" alt="" class="subpage-decor-img">
     </div>
 
     <div class="tugas-wrapper">

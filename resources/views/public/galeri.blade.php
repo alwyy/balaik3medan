@@ -28,32 +28,32 @@ $profile = $igProfile ?? [
     overflow: hidden;
 }
 
-/* Dekorasi Garis Abstrak (Monochrome Navy Opacity) */
+/* Dekorasi Watermark Logo Kemnaker (Kiri Atas & Kanan Bawah) */
 .gallery-decor {
     position: absolute;
     pointer-events: none;
     z-index: 1;
     user-select: none;
-    opacity: 0.14;
+    opacity: 0.06;
     transition: opacity 0.3s ease;
 }
 
 .gallery-decor.decor-top-left {
     top: -40px;
-    left: -70px;
-    width: 440px;
-    max-width: 36vw;
+    left: -60px;
+    width: 340px;
+    max-width: 34vw;
     height: auto;
-    transform: rotate(-14deg);
+    transform: rotate(-12deg);
 }
 
 .gallery-decor.decor-bottom-right {
     bottom: -60px;
-    right: -80px;
-    width: 500px;
-    max-width: 40vw;
+    right: -60px;
+    width: 380px;
+    max-width: 38vw;
     height: auto;
-    transform: rotate(166deg) scaleX(-1);
+    transform: rotate(12deg);
 }
 
 .gallery-decor-img {
@@ -590,13 +590,13 @@ $profile = $igProfile ?? [
 
 <div class="gallery-page-wrap">
 
-    <!-- DEKORASI LINE ABSTRACT (KIRI ATAS & KANAN BAWAH) -->
+    <!-- DEKORASI WATERMARK LOGO KEMNAKER (KIRI ATAS & KANAN BAWAH) -->
     <div class="gallery-decor decor-top-left" aria-hidden="true">
-        <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="gallery-decor-img">
+        <img src="<?= asset('assets/logokemnaker_blue.png') ?>" alt="" class="gallery-decor-img">
     </div>
 
     <div class="gallery-decor decor-bottom-right" aria-hidden="true">
-        <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="gallery-decor-img">
+        <img src="<?= asset('assets/logokemnaker_blue.png') ?>" alt="" class="gallery-decor-img">
     </div>
 
     <div class="gallery-container">
@@ -605,7 +605,7 @@ $profile = $igProfile ?? [
         <div class="gallery-header">
             <h1 class="gallery-title">Galeri Kegiatan Balai K3 Medan</h1>
             <p class="gallery-subtitle">
-                Seluruh dokumentasi kegiatan pelayanan teknis, pengujian lingkungan kerja, bimtek keselamatan kerja, dan sosialisasi budaya K3 terhubung langsung dengan akun resmi <strong>@balaik3medan</strong>.
+                Dokumentasi kegiatan pelayanan dan pengujian K3 Balai K3 Medan.
             </p>
 
             <!-- PROFIL INSTAGRAM BAR -->
@@ -690,13 +690,6 @@ $profile = $igProfile ?? [
                     <!-- KONTEN KARTU PUTIH -->
                     <div class="gallery-ig-body">
                         <h2 class="gallery-ig-card-title"><?= htmlspecialchars($act['title']) ?></h2>
-                        <div class="gallery-ig-account">
-                            <span class="gallery-ig-handle">@balaik3medan</span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="#09377D" title="Terverifikasi">
-                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.5 14.5-4-4 1.41-1.41L10.5 13.67l6.59-6.59L18.5 8.5l-8 8z"/>
-                            </svg>
-                        </div>
-                        <p class="gallery-ig-snippet"><?= htmlspecialchars($act['caption']) ?></p>
 
                         <a href="<?= htmlspecialchars($actUrl) ?>" target="_blank" rel="noopener noreferrer" class="gallery-ig-btn" aria-label="Buka postingan <?= htmlspecialchars($act['title']) ?> di Instagram">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

@@ -44,31 +44,31 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
     overflow: hidden;
 }
 
-/* Dekorasi Garis Halus K3 */
+/* Dekorasi Watermark Logo Kemnaker (Kiri Atas & Kanan Bawah) */
 .services-decor {
     position: absolute;
     pointer-events: none;
     z-index: 1;
     user-select: none;
-    opacity: 0.08;
+    opacity: 0.06;
 }
 
 .services-decor.decor-top-left {
     top: -50px;
-    left: -80px;
-    width: 440px;
-    max-width: 36vw;
+    left: -60px;
+    width: 340px;
+    max-width: 34vw;
     height: auto;
-    transform: rotate(-14deg);
+    transform: rotate(-12deg);
 }
 
 .services-decor.decor-bottom-right {
-    bottom: -70px;
-    right: -90px;
-    width: 500px;
-    max-width: 40vw;
+    bottom: -60px;
+    right: -60px;
+    width: 380px;
+    max-width: 38vw;
     height: auto;
-    transform: rotate(166deg) scaleX(-1);
+    transform: rotate(12deg);
 }
 
 .services-decor-img {
@@ -1538,12 +1538,12 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
 
 <div class="services-page-wrap">
 
-    <!-- Dekorasi Garis Halus K3 -->
+    <!-- Dekorasi Watermark Logo Kemnaker -->
     <div class="services-decor decor-top-left" aria-hidden="true">
-        <img src="{{ asset('assets/decor_loop_navy.png') }}" alt="" class="services-decor-img">
+        <img src="{{ asset('assets/logokemnaker_blue.png') }}" alt="" class="services-decor-img">
     </div>
     <div class="services-decor decor-bottom-right" aria-hidden="true">
-        <img src="{{ asset('assets/decor_loop_navy.png') }}" alt="" class="services-decor-img">
+        <img src="{{ asset('assets/logokemnaker_blue.png') }}" alt="" class="services-decor-img">
     </div>
 
     <div class="services-container">
@@ -1746,8 +1746,6 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
                                             @endif
                                             @if ($isActionActive)
                                                 <span class="badge-status-active">Aktif Online</span>
-                                            @else
-                                                <span class="badge-status-dev">Segera hadir</span>
                                             @endif
                                         </div>
                                     </div>

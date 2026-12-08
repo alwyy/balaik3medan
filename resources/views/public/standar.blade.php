@@ -13,32 +13,32 @@
     min-height: calc(100vh - 180px);
 }
 
-/* Dekorasi Garis Abstrak (Monochrome Navy Opacity) */
+/* Dekorasi Watermark Logo Kemnaker (Kiri Atas & Kanan Bawah) */
 .standar-decor {
     position: absolute;
     pointer-events: none;
     z-index: 1;
     user-select: none;
-    opacity: 0.14;
+    opacity: 0.06;
     transition: opacity 0.3s ease;
 }
 
 .standar-decor.decor-top-left {
     top: -40px;
-    left: -70px;
-    width: 440px;
-    max-width: 36vw;
+    left: -60px;
+    width: 340px;
+    max-width: 34vw;
     height: auto;
-    transform: rotate(-14deg);
+    transform: rotate(-12deg);
 }
 
 .standar-decor.decor-bottom-right {
     bottom: -60px;
-    right: -80px;
-    width: 500px;
-    max-width: 40vw;
+    right: -60px;
+    width: 380px;
+    max-width: 38vw;
     height: auto;
-    transform: rotate(166deg) scaleX(-1);
+    transform: rotate(12deg);
 }
 
 .standar-decor-img {
@@ -542,13 +542,13 @@
 
 <div class="standar-page-wrapper">
 
-    <!-- DEKORASI LINE ABSTRACT (KIRI ATAS & KANAN BAWAH) -->
+    <!-- DEKORASI WATERMARK LOGO KEMNAKER (KIRI ATAS & KANAN BAWAH) -->
     <div class="standar-decor decor-top-left" aria-hidden="true">
-        <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="standar-decor-img">
+        <img src="<?= asset('assets/logokemnaker_blue.png') ?>" alt="" class="standar-decor-img">
     </div>
 
     <div class="standar-decor decor-bottom-right" aria-hidden="true">
-        <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="standar-decor-img">
+        <img src="<?= asset('assets/logokemnaker_blue.png') ?>" alt="" class="standar-decor-img">
     </div>
 
     <div class="standar-container">
@@ -557,7 +557,7 @@
         <header class="standar-header">
             <h1 class="standar-title">Standar Pelayanan &amp; Tata Kerja Organisasi</h1>
             <p class="standar-subtitle">
-                Ringkasan sistematis Peraturan Menteri Ketenagakerjaan RI No. 1 Tahun 2022 tentang Organisasi dan Tata Kerja Unit Pelaksana Teknis (UPT) di lingkungan Kementerian Ketenagakerjaan Republik Indonesia.
+                Permenaker RI No. 1 Tahun 2022 tentang Organisasi dan Tata Kerja UPT Bidang Keselamatan dan Kesehatan Kerja.
             </p>
         </header>
 

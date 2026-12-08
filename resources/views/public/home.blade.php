@@ -42,57 +42,54 @@
 
         <div class="service-card">
             <div class="icon-circle">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                     <path d="m9 12 2 2 4-4"/>
                 </svg>
             </div>
             <h3>Kegiatan Layanan K3</h3>
-            <p>
-                Paket pelatihan K3 bagi tenaga medis, paramedis,
-                dan industri dengan sertifikasi resmi.
-            </p>
             <a href="<?= url('layanan') ?>" class="service-card-link">
-                Lihat Layanan
+                <span>Lihat Layanan</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
             </a>
         </div>
 
         <div class="service-card">
             <div class="icon-circle">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="18" y1="20" x2="18" y2="10"/>
                     <line x1="12" y1="20" x2="12" y2="4"/>
                     <line x1="6" y1="20" x2="6" y2="14"/>
                 </svg>
             </div>
             <h3>Capaian Kinerja K3</h3>
-            <p>
-                Pengujian lingkungan kerja, udara, faktor fisik,
-                kualitas air, hingga pemeriksaan kesehatan.
-            </p>
             <a href="<?= url('capaian-kinerja') ?>" class="service-card-link">
-                Lihat Capaian
+                <span>Lihat Capaian</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
             </a>
         </div>
 
     </div>
 </section>
 
-<!-- SECTION AKTIVITAS INSTAGRAM CAROUSEL (DI BAWAH MENU LAYANAN) -->
+<!-- SECTION AKTIVITAS INSTAGRAM CAROUSEL -->
 <section class="activity-section" id="aktivitas">
-    <div class="activity-bg-glow"></div>
     <div class="container activity-header-wrap">
-        <h2 class="activity-title">Aktivitas Terkini Balai K3 Medan</h2>
-        <p class="activity-subtitle">
-            Ikuti dokumentasi kegiatan pelayanan, bimbingan teknis, dan pengujian K3 secara langsung dari media sosial resmi kami.
-        </p>
+        <span class="section-label">Media Sosial</span>
+        <h2 class="activity-title">Aktivitas Terkini</h2>
     </div>
 
     <div class="activity-carousel-wrapper" id="activityCarouselWrapper" aria-roledescription="carousel" aria-label="Aktivitas Instagram Balai K3 Medan">
         
-        <!-- BUTTON PREV (KIRI) DENGAN HOVER COLOR EFFECT -->
+        <!-- BUTTON PREV -->
         <button type="button" class="activity-carousel-btn btn-prev" id="activityPrevBtn" aria-label="Lihat Aktivitas Sebelumnya" title="Sebelumnya">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="15 18 9 12 15 6"></polyline>
             </svg>
         </button>
@@ -102,18 +99,18 @@
             <div class="activity-carousel-track" id="activityTrack">
                 <?php 
                 $feedActivities = !empty($activities) ? $activities : [
-                    ['id' => 1, 'image' => 'assets/activities/post_1.jpg', 'tag' => '#MaklumatPelayanan', 'title' => 'Maklumat Pelayanan Balai K3 Medan', 'caption' => 'Wujud komitmen nyata dalam menghadirkan pelayanan publik yang prima, transparan, dan akuntabel, Balai Keselamatan dan Kesehatan Kerja (K3) Medan resmi menetapkan Maklumat Pelayanan.', 'url' => 'https://www.instagram.com/balaik3medan/p/Dfq9tfmsW0z/'],
-                    ['id' => 2, 'image' => 'assets/activities/post_2.jpg', 'tag' => '#SosialisasiK3', 'title' => 'Sosialisasi Penerapan K3 (SMK3 & Manajemen Risiko)', 'caption' => 'Rekanaker dan Pimpinan Perusahaan, ingin menerapkan Sistem Manajemen K3 (SMK3) atau memperkuat Manajemen Risiko di tempat kerja agar lebih aman dan efisien?', 'url' => 'https://www.instagram.com/balaik3medan/p/DUC7bEhk_QG/'],
-                    ['id' => 3, 'image' => 'assets/activities/post_3.jpg', 'tag' => '#ProgramGratis', 'title' => 'Program Gratis Pengujian K3 Tahun 2026', 'caption' => 'HORAS SUMATERA UTARA! Program Gratis Pengujian K3 Tahun 2026 Balai K3 Medan untuk perusahaan di wilayah Sumatera Utara.', 'url' => 'https://www.instagram.com/balaik3medan/p/DTu5FyUk6TC/'],
-                    ['id' => 4, 'image' => 'assets/activities/post_4.jpg', 'tag' => '#KeselamatanKerja', 'title' => 'Kembali Selamat Bersama Keluarga', 'caption' => 'Di balik setiap pekerja yang berangkat mencari nafkah, ada seorang istri dan anak yang menunggu kepulangannya di rumah. Pastikan diri tetap selamat untuk kembali kepada keluarga.', 'url' => 'https://www.instagram.com/balaik3medan/reel/DghLNZYMMI1/'],
-                    ['id' => 5, 'image' => 'assets/activities/post_5.jpg', 'tag' => '#PelatihanK3', 'title' => 'Pelatihan K3 Dasar Mahasiswa STIKES Sentral', 'caption' => 'Balai K3 Medan telah melaksanakan kegiatan Pelatihan K3 Dasar bagi peserta dari Mahasiswa STIKES Sentral Padang Sidimpuan pada tanggal 30 November – 02 Desember 2026.', 'url' => 'https://www.instagram.com/balaik3medan/p/Dgek7FfE8nI/'],
-                    ['id' => 6, 'image' => 'assets/activities/post_6.jpg', 'tag' => '#SelamatSukses', 'title' => 'Pelantikan Direktur Pembinaan Pengawas Ketenagakerjaan & Penguji K3', 'caption' => 'Segenap pimpinan dan keluarga besar Balai K3 Medan mengucapkan Selamat dan Sukses atas dilantiknya Bapak Asep Noor Hasan, S.Si., M.M.', 'url' => 'https://www.instagram.com/balaik3medan/p/DgMZVNeFmuU/'],
-                    ['id' => 7, 'image' => 'assets/activities/post_7.jpg', 'tag' => '#PatuhAPD', 'title' => 'Jangan Skip APD di Tempat Kerja', 'caption' => 'Kalau Sobat Nakers nggak skip APD di tempat kerja, ini baru namanya kemenangan! Pakai APD bukan sekadar formalitas, melainkan bentuk perlindungan diri.', 'url' => 'https://www.instagram.com/balaik3medan/p/DgMDSAqMNHb/'],
-                    ['id' => 8, 'image' => 'assets/activities/post_8.jpg', 'tag' => '#PengujianK3', 'title' => 'Sepekan Kegiatan Pengujian Lingkungan Kerja & K3', 'caption' => 'Sepanjang Pekan ke-3 November 2026, tim penguji lapangan Balai K3 Medan kembali melaksanakan Sepekan Kegiatan Pengujian Lingkungan Kerja & K3.', 'url' => 'https://www.instagram.com/balaik3medan/p/Df9WfGqk9UB/'],
-                    ['id' => 9, 'image' => 'assets/activities/post_9.jpg', 'tag' => '#Resertifikasi', 'title' => 'Kegiatan Resertifikasi ISO 9001:2015 Balai K3 Medan', 'caption' => 'Balai K3 Medan melaksanakan kegiatan Resertifikasi ISO 9001:2015 sebagai bentuk komitmen dalam mempertahankan dan meningkatkan penerapan Sistem Manajemen Mutu.', 'url' => 'https://www.instagram.com/balaik3medan/p/Df6kQVYlige/'],
-                    ['id' => 10, 'image' => 'assets/activities/post_10.jpg', 'tag' => '#ForumKonsultasi', 'title' => 'Forum Konsultasi Publik Tahun 2026', 'caption' => 'Pada hari Selasa, 17 November 2026, Balai K3 Medan telah menyelenggarakan Kegiatan Forum Konsultasi Publik (FKP) Tahun 2026 secara daring.', 'url' => 'https://www.instagram.com/balaik3medan/p/Df3-qxnliML/'],
-                    ['id' => 11, 'image' => 'assets/activities/post_11.jpg', 'tag' => '#MagangHUB', 'title' => 'Selamat Datang Peserta Magang HUB Batch 3 Angkatan 2', 'caption' => 'Selamat bergabung dan selamat memulai perjalanan baru bagi seluruh peserta magang HUB Batch 3 Angkatan 2 Tahun 2026 di Balai K3 Medan.', 'url' => 'https://www.instagram.com/balaik3medan/p/DfzH2R9k0FY/'],
-                    ['id' => 12, 'image' => 'assets/activities/post_12.jpg', 'tag' => '#Purnabakti', 'title' => 'Acara Perpisahan & Purnabakti Pegawai Balai K3 Medan', 'caption' => 'Pada hari Kamis, 12 November 2026, keluarga besar Balai K3 Medan menggelar Acara Perpisahan Pegawai dalam rangka melepas masa purnabakti dua sosok rekan terbaik.', 'url' => 'https://www.instagram.com/balaik3medan/p/Dftt9cqE-UP/']
+                    ['id' => 1, 'image' => 'assets/activities/post_1.jpg', 'tag' => '#MaklumatPelayanan', 'title' => 'Maklumat Pelayanan Balai K3 Medan', 'url' => 'https://www.instagram.com/balaik3medan/p/Dfq9tfmsW0z/'],
+                    ['id' => 2, 'image' => 'assets/activities/post_2.jpg', 'tag' => '#SosialisasiK3', 'title' => 'Sosialisasi Penerapan K3 (SMK3 & Manajemen Risiko)', 'url' => 'https://www.instagram.com/balaik3medan/p/DUC7bEhk_QG/'],
+                    ['id' => 3, 'image' => 'assets/activities/post_3.jpg', 'tag' => '#ProgramGratis', 'title' => 'Program Gratis Pengujian K3 Tahun 2026', 'url' => 'https://www.instagram.com/balaik3medan/p/DTu5FyUk6TC/'],
+                    ['id' => 4, 'image' => 'assets/activities/post_4.jpg', 'tag' => '#KeselamatanKerja', 'title' => 'Kembali Selamat Bersama Keluarga', 'url' => 'https://www.instagram.com/balaik3medan/reel/DghLNZYMMI1/'],
+                    ['id' => 5, 'image' => 'assets/activities/post_5.jpg', 'tag' => '#PelatihanK3', 'title' => 'Pelatihan K3 Dasar Mahasiswa STIKES Sentral', 'url' => 'https://www.instagram.com/balaik3medan/p/Dgek7FfE8nI/'],
+                    ['id' => 6, 'image' => 'assets/activities/post_6.jpg', 'tag' => '#SelamatSukses', 'title' => 'Pelantikan Direktur Pembinaan Pengawas Ketenagakerjaan & Penguji K3', 'url' => 'https://www.instagram.com/balaik3medan/p/DgMZVNeFmuU/'],
+                    ['id' => 7, 'image' => 'assets/activities/post_7.jpg', 'tag' => '#PatuhAPD', 'title' => 'Jangan Skip APD di Tempat Kerja', 'url' => 'https://www.instagram.com/balaik3medan/p/DgMDSAqMNHb/'],
+                    ['id' => 8, 'image' => 'assets/activities/post_8.jpg', 'tag' => '#PengujianK3', 'title' => 'Sepekan Kegiatan Pengujian Lingkungan Kerja & K3', 'url' => 'https://www.instagram.com/balaik3medan/p/Df9WfGqk9UB/'],
+                    ['id' => 9, 'image' => 'assets/activities/post_9.jpg', 'tag' => '#Resertifikasi', 'title' => 'Kegiatan Resertifikasi ISO 9001:2015 Balai K3 Medan', 'url' => 'https://www.instagram.com/balaik3medan/p/Df6kQVYlige/'],
+                    ['id' => 10, 'image' => 'assets/activities/post_10.jpg', 'tag' => '#ForumKonsultasi', 'title' => 'Forum Konsultasi Publik Tahun 2026', 'url' => 'https://www.instagram.com/balaik3medan/p/Df3-qxnliML/'],
+                    ['id' => 11, 'image' => 'assets/activities/post_11.jpg', 'tag' => '#MagangHUB', 'title' => 'Selamat Datang Peserta Magang HUB Batch 3 Angkatan 2', 'url' => 'https://www.instagram.com/balaik3medan/p/DfzH2R9k0FY/'],
+                    ['id' => 12, 'image' => 'assets/activities/post_12.jpg', 'tag' => '#Purnabakti', 'title' => 'Acara Perpisahan & Purnabakti Pegawai Balai K3 Medan', 'url' => 'https://www.instagram.com/balaik3medan/p/Dftt9cqE-UP/']
                 ];
                 foreach ($feedActivities as $idx => $act): 
                     $actUrl = \App\Models\InstagramModel::sanitizeUrl($act['url'] ?? null);
@@ -123,42 +120,17 @@
                 <div class="activity-card" data-activity-id="<?= $idx ?>">
                     <div class="activity-card-media img-skeleton-wrap">
                         <img src="<?= htmlspecialchars($actImgSrc) ?>" alt="<?= htmlspecialchars($act['title']) ?>" loading="lazy" decoding="async">
-                        <span class="activity-card-tag"><?= htmlspecialchars($act['tag'] ?? '#KegiatanK3') ?></span>
                     </div>
 
-                    <!-- AVATAR LINGKARAN INSTAGRAM DENGAN LOGO KEMNAKER RESMI -->
-                    <div class="activity-avatar" title="@balaik3medan (Akun Resmi Balai K3 Medan)">
-                        <div class="activity-avatar-ring">
-                            <img src="<?= asset('assets/kemnaker.png') ?>?v=<?= file_exists(public_path('assets/kemnaker.png')) ? filemtime(public_path('assets/kemnaker.png')) : time() ?>" alt="Logo Balai K3 Medan">
-                        </div>
-                        <span class="activity-avatar-ig-badge" title="Instagram Resmi">
-                            <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                            </svg>
-                        </span>
-                    </div>
-
-                    <!-- KONTEN KARTU -->
                     <div class="activity-card-body">
+                        <span class="activity-card-tag"><?= htmlspecialchars($act['tag'] ?? '#KegiatanK3') ?></span>
                         <h3 class="activity-card-title"><?= htmlspecialchars($act['title']) ?></h3>
-                        <div class="activity-card-account">
-                            <span class="account-handle">@balaik3medan</span>
-                            <span class="verified-badge" title="Akun Resmi Terverifikasi">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="#5FBAE2">
-                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.5 14.5-4-4 1.41-1.41L10.5 13.67l6.59-6.59L18.5 8.5l-8 8z"/>
-                                </svg>
-                            </span>
-                        </div>
-                        <p class="activity-card-snippet"><?= htmlspecialchars($act['caption']) ?></p>
-
-                        <!-- TOMBOL ACTION LANGSUNG KE POSTINGAN IG -->
                         <a href="<?= htmlspecialchars($actUrl) ?>" target="_blank" rel="noopener noreferrer" class="btn-activity-follow" aria-label="Buka postingan <?= htmlspecialchars($act['title']) ?> di Instagram">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-                            </svg>
                             <span>Lihat Postingan</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
                         </a>
                     </div>
                 </div>
@@ -166,26 +138,27 @@
             </div>
         </div>
 
-        <!-- BUTTON NEXT (KANAN) DENGAN HOVER COLOR EFFECT -->
+        <!-- BUTTON NEXT -->
         <button type="button" class="activity-carousel-btn btn-next" id="activityNextBtn" aria-label="Lihat Aktivitas Berikutnya" title="Berikutnya">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
         </button>
 
     </div>
 
-    <!-- CAROUSEL INDICATORS / DOTS & INSTAGRAM PROFILE LINK -->
+    <!-- CAROUSEL INDICATORS / DOTS & INSTAGRAM CTA -->
     <div class="activity-footer-controls">
         <div class="activity-dots" id="activityDots"></div>
         <div class="activity-ig-cta">
-            <a href="https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="btn-ig-visit">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-                </svg>
-                <span>Ikuti Kami di Instagram @balaik3medan</span>
+            <a href="https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="btn-flow">
+                <span>Ikuti @balaik3medan</span>
+                <span class="icon-flow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </span>
             </a>
         </div>
     </div>
@@ -195,25 +168,19 @@
 <!-- ABOUT / PROFIL -->
 <section class="about-modern" id="about">
     <div class="container about-container">
-        <!-- FOTO WITH SKELETON SHIMMER -->
+        <!-- FOTO -->
         <div class="about-image img-skeleton-wrap">
             <img src="<?= asset('assets/galeri77.png') ?>" alt="Tentang Balai K3 Medan" loading="lazy">
         </div>
         <!-- KETERANGAN -->
         <div class="about-desc">
-            <div class="section-badge">Profil Lembaga</div>
+            <span class="section-label">Profil Lembaga</span>
             <h2>Balai Keselamatan dan Kesehatan Kerja Medan</h2>
             <p>
-                Balai Keselamatan dan Kesehatan Kerja (K3) Medan merupakan Unit Pelaksana Teknis (UPT) di lingkungan Kementerian Ketenagakerjaan Republik Indonesia yang berada di bawah dan bertanggung jawab kepada Direktorat Jenderal Pembinaan Pengawasan Ketenagakerjaan dan Keselamatan dan Kesehatan Kerja (Ditjen Binwasnaker dan K3).
+                Balai Keselamatan dan Kesehatan Kerja (K3) Medan merupakan Unit Pelaksana Teknis (UPT) di bawah Direktorat Jenderal Pembinaan Pengawasan Ketenagakerjaan dan Keselamatan dan Kesehatan Kerja (Ditjen Binwasnaker dan K3), Kementerian Ketenagakerjaan Republik Indonesia, berdasarkan Permenaker RI Nomor 1 Tahun 2022.
             </p>
-
             <p>
-                Pembentukan, tugas, fungsi, dan susunan organisasi Balai K3 Medan berpedoman pada Peraturan Menteri Ketenagakerjaan Republik Indonesia Nomor 1 Tahun 2022 tentang Organisasi dan Tata Kerja Unit Pelaksana Teknis di Bidang Keselamatan dan Kesehatan Kerja.
-            </p>
-
-            <p>
-                Wilayah kerja Balai K3 Medan meliputi:
-                Provinsi Aceh, Sumatera Utara, Sumatera Barat, Riau, Kepulauan Riau, Jambi, Bangka Belitung, Bengkulu, dan Sumatera Selatan.
+                Wilayah kerja Balai K3 Medan meliputi 9 provinsi: Aceh, Sumatera Utara, Sumatera Barat, Riau, Kepulauan Riau, Jambi, Bangka Belitung, Bengkulu, dan Sumatera Selatan.
             </p>
         </div>
     </div>
@@ -222,7 +189,10 @@
 <!-- WILAYAH KERJA -->
 <section class="wilayah-section" id="wilayah-kerja">
     <div class="container">
-        <h2 class="section-title">Wilayah Kerja Balai K3 Medan</h2>
+        <div class="wilayah-section-head">
+            <span class="section-label">Wilayah Kerja</span>
+            <h2 class="section-title">Cakupan 9 Provinsi Wilayah Kerja</h2>
+        </div>
 
         <div class="wilayah-container">
 
@@ -244,10 +214,7 @@
 
             <!-- DAFTAR 9 PROVINSI INTERAKTIF -->
             <div class="wilayah-content">
-                <div class="wilayah-content-header">
-                    <h2>Cakupan 9 Provinsi Wilayah Kerja</h2>
-                    <p class="wilayah-lead">Berdasarkan Permenaker RI Nomor 1 Tahun 2022, Balai K3 Medan mengampu pelayanan dan pengujian K3 di 9 provinsi Pulau Sumatera:</p>
-                </div>
+                <p class="wilayah-lead">Permenaker RI Nomor 1 Tahun 2022:</p>
 
                 <!-- DAFTAR RESMI 9 PROVINSI -->
                 <div class="wilayah-list" id="wilayahList" role="list">

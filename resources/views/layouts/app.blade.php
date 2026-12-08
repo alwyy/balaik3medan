@@ -37,10 +37,10 @@
     <!-- Font Awesome Icons 6.5.1 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Google Fonts: Montserrat & Plus Jakarta Sans / Inter -->
+    <!-- Google Fonts: Plus Jakarta Sans (Unified System Typography) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- GSAP 3.12.5 & ScrollTrigger (GreenSock) -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -180,7 +180,7 @@
                         <h3 class="contact-pengaduan-title">Layanan Pengaduan &amp; Kendala</h3>
                     </div>
                     <p class="contact-pengaduan-desc">
-                        Jika ada laporan, masukan, atau kendala terkait pelayanan kami, Anda dapat mengisi formulir pengaduan secara online melalui Google Form berikut:
+                        Sampaikan pengaduan atau masukan terkait pelayanan melalui formulir online berikut:
                     </p>
                     <a href="{{ config('layanan.contact.pengaduan_url', 'https://tinyurl.com/FormPengaduanBalaiK3Medan') }}" target="_blank" rel="noopener noreferrer" class="contact-pengaduan-btn">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -253,7 +253,11 @@
 </a>
 
 <!-- SCROLL KE ATAS -->
-<button id="scrollTop" aria-label="Kembali ke atas">↑</button>
+<button id="scrollTop" aria-label="Kembali ke atas">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"/>
+    </svg>
+</button>
 
 <!-- SCRIPT UTAMA -->
 <script src="{{ asset('script.js') }}?v={{ file_exists(public_path('script.js')) ? filemtime(public_path('script.js')) : time() }}"></script>

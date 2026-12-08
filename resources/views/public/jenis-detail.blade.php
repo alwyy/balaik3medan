@@ -281,8 +281,6 @@
                 @endif
                 @if ($externalEnabled)
                     <span class="detail-badge-active">Permohonan Online Aktif</span>
-                @else
-                    <span class="detail-badge-dev">Segera hadir (Portal Eksternal)</span>
                 @endif
             </div>
             <h1 class="detail-title">{{ $service['nama'] }}</h1>

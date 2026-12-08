@@ -537,25 +537,25 @@
     pointer-events: none;
     user-select: none;
     z-index: 1;
-    opacity: 0.08;
+    opacity: 0.06;
 }
 
 .subpage-decor.decor-top-left {
     top: -50px;
-    left: -80px;
-    width: 440px;
-    max-width: 36vw;
+    left: -60px;
+    width: 340px;
+    max-width: 34vw;
     height: auto;
-    transform: rotate(-14deg);
+    transform: rotate(-12deg);
 }
 
 .subpage-decor.decor-bottom-right {
-    bottom: -70px;
-    right: -90px;
-    width: 500px;
-    max-width: 40vw;
+    bottom: -60px;
+    right: -60px;
+    width: 380px;
+    max-width: 38vw;
     height: auto;
-    transform: rotate(166deg) scaleX(-1);
+    transform: rotate(12deg);
 }
 
 .subpage-decor-img {
@@ -688,13 +688,13 @@
 
 <div class="subpage-decor-wrapper">
 
-    <!-- DEKORASI LINE ABSTRACT (KIRI ATAS & KANAN BAWAH) -->
+    <!-- DEKORASI WATERMARK LOGO KEMNAKER (KIRI ATAS & KANAN BAWAH) -->
     <div class="subpage-decor decor-top-left" aria-hidden="true">
-        <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="subpage-decor-img">
+        <img src="<?= asset('assets/logokemnaker_blue.png') ?>" alt="" class="subpage-decor-img">
     </div>
 
     <div class="subpage-decor decor-bottom-right" aria-hidden="true">
-        <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="subpage-decor-img">
+        <img src="<?= asset('assets/logokemnaker_blue.png') ?>" alt="" class="subpage-decor-img">
     </div>
 
     <div class="org-container">

@@ -13,32 +13,32 @@
     min-height: calc(100vh - 180px);
 }
 
-/* DEKORASI LINE ABSTRACT (KIRI ATAS & KANAN BAWAH - ASIMETRIS / MONOCHROME) */
+/* DEKORASI WATERMARK LOGO KEMNAKER (KIRI ATAS & KANAN BAWAH) */
 .abstract-line-decor {
     position: absolute;
     pointer-events: none;
     z-index: 1;
     user-select: none;
-    opacity: 0.16;
+    opacity: 0.06;
     transition: opacity 0.3s ease;
 }
 
 .abstract-line-decor.decor-top-left {
     top: -50px;
-    left: -70px;
-    width: 440px;
-    max-width: 38vw;
+    left: -60px;
+    width: 340px;
+    max-width: 34vw;
     height: auto;
     transform: rotate(-12deg);
 }
 
 .abstract-line-decor.decor-bottom-right {
     bottom: -60px;
-    right: -80px;
-    width: 500px;
-    max-width: 42vw;
+    right: -60px;
+    width: 380px;
+    max-width: 38vw;
     height: auto;
-    transform: rotate(168deg) scaleX(-1);
+    transform: rotate(12deg);
 }
 
 .abstract-line-img {
@@ -230,14 +230,14 @@
 
 <div class="jadwal-page-wrapper">
 
-    <!-- DEKORASI LINE ABSTRACT KIRI ATAS -->
+    <!-- DEKORASI LOGO KEMNAKER KIRI ATAS -->
     <div class="abstract-line-decor decor-top-left" aria-hidden="true">
-        <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="abstract-line-img">
+        <img src="<?= asset('assets/logokemnaker_blue.png') ?>" alt="" class="abstract-line-img">
     </div>
 
-    <!-- DEKORASI LINE ABSTRACT KANAN BAWAH -->
+    <!-- DEKORASI LOGO KEMNAKER KANAN BAWAH -->
     <div class="abstract-line-decor decor-bottom-right" aria-hidden="true">
-        <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="abstract-line-img">
+        <img src="<?= asset('assets/logokemnaker_blue.png') ?>" alt="" class="abstract-line-img">
     </div>
 
     <!-- KARTU JADWAL -->

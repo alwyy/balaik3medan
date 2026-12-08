@@ -262,7 +262,7 @@ class WebsiteSecurityAndRoutesTest extends TestCase
         $catalog = $this->get('/jenis');
         $catalog->assertStatus(200);
         $catalog->assertSee('Pengujian Kebisingan Tempat Kerja');
-        $catalog->assertSee('Segera hadir');
+        $catalog->assertDontSee('Segera hadir');
         $catalog->assertSee('Terakreditasi KAN');
         $catalog->assertSee('Order');
         $catalog->assertDontSee('Keranjang');
