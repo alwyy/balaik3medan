@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\TugasFungsiContentModel;
 
 class TugasFungsiController extends Controller
 {
@@ -11,7 +11,8 @@ class TugasFungsiController extends Controller
         return view('public.tugas-fungsi', [
             'title' => 'Tugas dan Fungsi – Balai Keselamatan dan Kesehatan Kerja Medan',
             'activePage' => 'tugas-fungsi',
-            'isHome' => false
+            'isHome' => false,
+            'tfContent' => TugasFungsiContentModel::getData(),
         ]);
     }
 }

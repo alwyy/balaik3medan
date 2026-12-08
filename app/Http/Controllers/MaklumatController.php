@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\MaklumatContentModel;
 
 class MaklumatController extends Controller
 {
@@ -11,7 +11,8 @@ class MaklumatController extends Controller
         return view('public.maklumat', [
             'title' => 'Maklumat Pelayanan – Balai Keselamatan dan Kesehatan Kerja Medan',
             'activePage' => 'maklumat',
-            'isHome' => false
+            'isHome' => false,
+            'maklumat' => MaklumatContentModel::getData(),
         ]);
     }
 }

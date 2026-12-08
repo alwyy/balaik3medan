@@ -1175,6 +1175,15 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
 <script>
 window.CAPAIAN_BUNDLE = <?= json_encode($bundle, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 
+function escHtmlCapaian(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 /**
  * Fallback Bertingkat Logo Perusahaan dari Internet
  */
@@ -1192,7 +1201,7 @@ function handleCompanyLogoError(img) {
     } else {
         const frame = img.parentElement;
         if (frame) {
-            frame.innerHTML = '<div class="company-avatar-fallback">' + initials + '</div>';
+            frame.innerHTML = '<div class="company-avatar-fallback">' + escHtmlCapaian(initials) + '</div>';
         }
     }
 }
@@ -1361,10 +1370,10 @@ document.addEventListener('DOMContentLoaded', function() {
             `;
             (dataset.kpi_utama || []).forEach(item => {
                 html += `
-                    <div class="kpi-card" data-kpi-id="${item.id || ''}">
-                        <div class="kpi-label">${item.label || ''}</div>
-                        <div class="kpi-value">${item.format || (item.nilai || 0).toLocaleString('id-ID')}</div>
-                        <div class="kpi-desc">${item.keterangan || ''}</div>
+                    <div class="kpi-card" data-kpi-id="${escHtmlCapaian(item.id || '')}">
+                        <div class="kpi-label">${escHtmlCapaian(item.label || '')}</div>
+                        <div class="kpi-value">${escHtmlCapaian(item.format || (item.nilai || 0).toLocaleString('id-ID'))}</div>
+                        <div class="kpi-desc">${escHtmlCapaian(item.keterangan || '')}</div>
                     </div>
                 `;
             });
@@ -1375,7 +1384,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <section class="content-box">
                     <div class="box-title-wrap">
                         <h2 class="box-title">Sasaran Strategis &amp; Target vs Realisasi</h2>
-                        <span class="box-tag">Perjanjian Kinerja Resmi ${tahun}</span>
+                        <span class="box-tag">Perjanjian Kinerja Resmi ${escHtmlCapaian(tahun)}</span>
                     </div>
                     <div class="targets-list">
             `;
@@ -1391,21 +1400,21 @@ document.addEventListener('DOMContentLoaded', function() {
                     <article class="target-item">
                         <div class="target-header">
                             <div>
-                                <div class="target-title">${sas.sasaran || ''}</div>
-                                <div class="target-indicator"><strong>Indikator:</strong> ${sas.indikator || ''}</div>
+                                <div class="target-title">${escHtmlCapaian(sas.sasaran || '')}</div>
+                                <div class="target-indicator"><strong>Indikator:</strong> ${escHtmlCapaian(sas.indikator || '')}</div>
                             </div>
-                            <span class="target-badge ${badgeClass}">${badgeText}</span>
+                            <span class="target-badge ${badgeClass}">${escHtmlCapaian(badgeText)}</span>
                         </div>
                         <div class="progress-wrap">
                             <div class="progress-meta">
-                                <span class="progress-target-text">Target: <strong>${targetVal.toLocaleString('id-ID')} ${sas.satuan || ''}</strong></span>
-                                <span class="progress-realisasi-text">Realisasi: <strong>${realVal.toLocaleString('id-ID')} ${sas.satuan || ''}</strong></span>
+                                <span class="progress-target-text">Target: <strong>${escHtmlCapaian(targetVal.toLocaleString('id-ID'))} ${escHtmlCapaian(sas.satuan || '')}</strong></span>
+                                <span class="progress-realisasi-text">Realisasi: <strong>${escHtmlCapaian(realVal.toLocaleString('id-ID'))} ${escHtmlCapaian(sas.satuan || '')}</strong></span>
                             </div>
                             <div class="progress-bar-bg">
                                 <div class="progress-bar-fill" style="width: ${barWidth}%;"></div>
                             </div>
                         </div>
-                        <div class="target-keterangan">${sas.keterangan || ''}</div>
+                        <div class="target-keterangan">${escHtmlCapaian(sas.keterangan || '')}</div>
                     </article>
                 `;
             });
@@ -1416,14 +1425,14 @@ document.addEventListener('DOMContentLoaded', function() {
             html += `
                 <section class="content-box">
                     <div class="box-title-wrap">
-                        <h2 class="box-title">${seb.judul || 'Rincian Peserta Edukasi K3'}</h2>
-                        <span class="box-tag">Total: ${(seb.total || 0).toLocaleString('id-ID')} Peserta</span>
+                        <h2 class="box-title">${escHtmlCapaian(seb.judul || 'Rincian Peserta Edukasi K3')}</h2>
+                        <span class="box-tag">Total: ${escHtmlCapaian((seb.total || 0).toLocaleString('id-ID'))} Peserta</span>
                     </div>
                     <div class="analytics-panel">
                         <div class="chart-doughnut-wrap">
                             <canvas id="chartSebaranPeserta"></canvas>
                             <div class="chart-center-metric">
-                                <div class="center-num" id="chartCenterNum">${(seb.total || 0).toLocaleString('id-ID')}</div>
+                                <div class="center-num" id="chartCenterNum">${escHtmlCapaian((seb.total || 0).toLocaleString('id-ID'))}</div>
                                 <div class="center-lbl">Peserta</div>
                             </div>
                         </div>
@@ -1431,16 +1440,16 @@ document.addEventListener('DOMContentLoaded', function() {
             `;
             (seb.kategori || []).forEach(kat => {
                 const barW = Math.min(100, Math.max(0, kat.persen || 0));
-                const col = kat.warna || '#09377D';
+                const col = /^#[0-9a-fA-F]{3,8}$/.test(String(kat.warna || '')) ? kat.warna : '#09377D';
                 html += `
                     <div class="category-row">
                         <div class="cat-row-top">
                             <div class="cat-label-wrap">
                                 <span class="cat-dot" style="background: ${col};"></span>
-                                <span>${kat.label || ''}</span>
+                                <span>${escHtmlCapaian(kat.label || '')}</span>
                             </div>
                             <div class="cat-stat-nums">
-                                <strong>${(kat.jumlah || 0).toLocaleString('id-ID')}</strong> Orang (${(kat.persen || 0).toFixed(1)}%)
+                                <strong>${escHtmlCapaian((kat.jumlah || 0).toLocaleString('id-ID'))}</strong> Orang (${escHtmlCapaian((kat.persen || 0).toFixed(1))}%)
                             </div>
                         </div>
                         <div class="cat-progress-bg">
@@ -1468,35 +1477,35 @@ document.addEventListener('DOMContentLoaded', function() {
                 html += `
                     <article class="company-card">
                         <div class="company-header">
-                            <div class="company-logo-frame" title="${comp.nama || ''}">
+                            <div class="company-logo-frame" title="${escHtmlCapaian(comp.nama || '')}">
                                 ${logo ? `
-                                    <img src="${logo}" 
-                                         alt="Logo ${comp.singkatan || comp.nama || ''}" 
+                                    <img src="${escHtmlCapaian(logo)}" 
+                                         alt="Logo ${escHtmlCapaian(comp.singkatan || comp.nama || '')}" 
                                          class="company-logo-img"
-                                         data-domain="${domain}"
-                                         data-initials="${initials}"
+                                         data-domain="${escHtmlCapaian(domain)}"
+                                         data-initials="${escHtmlCapaian(initials)}"
                                          onerror="handleCompanyLogoError(this)">
                                 ` : `
-                                    <div class="company-avatar-fallback">${initials}</div>
+                                    <div class="company-avatar-fallback">${escHtmlCapaian(initials)}</div>
                                 `}
                             </div>
                             <div class="company-title-info">
-                                <h3 class="company-name">${comp.nama || ''}</h3>
-                                <div class="company-bidang">${comp.bidang || ''}</div>
+                                <h3 class="company-name">${escHtmlCapaian(comp.nama || '')}</h3>
+                                <div class="company-bidang">${escHtmlCapaian(comp.bidang || '')}</div>
                             </div>
                         </div>
                         <div class="company-badges">
-                            <span class="comp-badge-service">${comp.layanan || 'Pengujian K3'}</span>
-                            <span class="comp-badge-status">${comp.status || 'Selesai Terverifikasi'}</span>
+                            <span class="comp-badge-service">${escHtmlCapaian(comp.layanan || 'Pengujian K3')}</span>
+                            <span class="comp-badge-status">${escHtmlCapaian(comp.status || 'Selesai Terverifikasi')}</span>
                         </div>
                         <div class="company-details-table">
                             <div class="comp-detail-row">
                                 <span class="label">Lokasi:</span>
-                                <span class="val">${comp.lokasi || 'Sumatera Utara'}</span>
+                                <span class="val">${escHtmlCapaian(comp.lokasi || 'Sumatera Utara')}</span>
                             </div>
                             <div class="comp-detail-row">
                                 <span class="label">Periode:</span>
-                                <span class="val">${comp.periode || dataset.periode_label || ''}</span>
+                                <span class="val">${escHtmlCapaian(comp.periode || dataset.periode_label || '')}</span>
                             </div>
                         </div>
                     </article>
@@ -1517,6 +1526,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 reportContentWrap.innerHTML = `
                     <div class="empty-report-card" id="emptyReportState">
                         <h3>Data Laporan Belum Dipublikasikan</h3>
+                        <p>
+                            Belum ada data capaian kinerja yang diunggah dari CMS untuk periode yang dipilih.
+                            Data akan otomatis tampil di halaman ini begitu admin mempublikasikan laporan melalui CMS.
+                        </p>
                     </div>
                 `;
             }

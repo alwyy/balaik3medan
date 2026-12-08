@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\StandarContentModel;
 
 class StandarController extends Controller
 {
@@ -11,7 +11,8 @@ class StandarController extends Controller
         return view('public.standar', [
             'title' => 'Standar Pelayanan Publik – Balai Keselamatan dan Kesehatan Kerja Medan',
             'activePage' => 'standar',
-            'isHome' => false
+            'isHome' => false,
+            'standar' => StandarContentModel::getData(),
         ]);
     }
 }

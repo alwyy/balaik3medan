@@ -9,6 +9,18 @@ namespace App\Models;
  */
 class InstagramModel
 {
+    private static ?string $customDataFile = null;
+
+    public static function setDataFile(?string $path): void
+    {
+        self::$customDataFile = $path;
+    }
+
+    public static function getDataFile(): string
+    {
+        return self::$customDataFile ?? base_path('data/activities.json');
+    }
+
     /**
      * Mengambil konfigurasi Instagram
      */
@@ -146,14 +158,19 @@ class InstagramModel
      */
     public static function getFallbackPosts($limit = 12)
     {
-        $file = base_path('data/activities.json');
+        $file = self::getDataFile();
         if (file_exists($file)) {
             $data = json_decode(file_get_contents($file), true);
             if (is_array($data)) {
-                return array_slice($data, 0, $limit);
+                return $limit === null ? $data : array_slice($data, 0, $limit);
             }
         }
         return [];
+    }
+
+    public static function getAllPosts(): array
+    {
+        return self::getFallbackPosts(null);
     }
 
     /**
@@ -161,12 +178,21 @@ class InstagramModel
      */
     public static function savePosts(array $posts)
     {
-        $file = base_path('data/activities.json');
+        $file = self::getDataFile();
         $dir = dirname($file);
         if (!is_dir($dir)) {
             @mkdir($dir, 0755, true);
         }
-        return file_put_contents($file, json_encode($posts, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) !== false;
+        $saved = file_put_contents($file, json_encode(array_values($posts), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) !== false;
+
+        if ($saved && self::$customDataFile === null) {
+            $cacheFile = self::getConfig()['cache_file'] ?? base_path('data/instagram_cache.json');
+            if (file_exists($cacheFile)) {
+                @unlink($cacheFile);
+            }
+        }
+
+        return $saved;
     }
 
     /**

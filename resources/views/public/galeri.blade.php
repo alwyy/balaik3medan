@@ -500,7 +500,7 @@ $profile = $igProfile ?? [
             <div class="ig-profile-banner">
                 <div class="ig-banner-avatar">
                     <div class="ig-banner-avatar-inner">
-                        <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= filemtime(APP_ROOT . '/assets/kemnaker_mark.png') ?>" alt="Logo Balai K3 Medan">
+                        <img src="{{ asset('assets/kemnaker_mark.png') }}?v={{ file_exists(public_path('assets/kemnaker_mark.png')) ? filemtime(public_path('assets/kemnaker_mark.png')) : time() }}" alt="Logo Balai K3 Medan">
                     </div>
                 </div>
                 <div class="ig-banner-info">
@@ -532,7 +532,7 @@ $profile = $igProfile ?? [
                     <!-- AVATAR LINGKARAN TENGAH -->
                     <div class="gallery-ig-avatar" title="@balaik3medan (Akun Resmi Balai K3 Medan)">
                         <div class="gallery-ig-avatar-inner">
-                            <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= filemtime(APP_ROOT . '/assets/kemnaker_mark.png') ?>" alt="Logo Balai K3 Medan">
+                            <img src="{{ asset('assets/kemnaker_mark.png') }}?v={{ file_exists(public_path('assets/kemnaker_mark.png')) ? filemtime(public_path('assets/kemnaker_mark.png')) : time() }}" alt="Logo Balai K3 Medan">
                         </div>
                         <span class="gallery-ig-avatar-badge" title="Instagram">
                             <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor">

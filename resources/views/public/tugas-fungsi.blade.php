@@ -381,16 +381,24 @@
         <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="subpage-decor-img">
     </div>
 
+    @php
+        $tf = $tfContent ?? \App\Models\TugasFungsiContentModel::getData();
+        $resolveAsset = static function (?string $path): string {
+            $path = trim((string) $path);
+            if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+                return $path;
+            }
+            return asset($path);
+        };
+    @endphp
     <div class="tugas-wrapper">
 
     <!-- ==========================================================================
          BAGIAN ATAS: TUGAS DAN FUNGSI UTAMA
          ========================================================================== -->
     <div class="tugas-header-area">
-        <h1>Tugas dan Fungsi Balai K3 Medan</h1>
-        <p class="tugas-header-subtitle">
-            Berdasarkan Peraturan Menteri Ketenagakerjaan RI Nomor 1 Tahun 2022
-        </p>
+        <h1>{{ $tf['header']['title'] }}</h1>
+        <p class="tugas-header-subtitle">{{ $tf['header']['subtitle'] }}</p>
     </div>
 
     <!-- KONTEN 2 KOLOM (DOKUMENTASI & URAIAN TUGAS FUNGSI) -->
@@ -399,12 +407,11 @@
         <!-- FOTO DOKUMENTASI UPT -->
         <div class="image-frame">
             <div class="image-grid">
+                @foreach($tf['gallery_images'] as $idx => $imgPath)
                 <div class="image-grid-item img-skeleton-wrap">
-                    <img src="<?= asset('assets/kegiatan k3.jpeg') ?>" alt="Pelayanan Laboratorium Balai K3" loading="lazy">
+                    <img src="{{ $resolveAsset($imgPath) }}" alt="Dokumentasi Tugas dan Fungsi {{ $idx + 1 }}" loading="lazy">
                 </div>
-                <div class="image-grid-item img-skeleton-wrap">
-                    <img src="<?= asset('assets/galeri8.jpeg') ?>" alt="Pemeriksaan Kesehatan Tenaga Kerja" loading="lazy">
-                </div>
+                @endforeach
             </div>
         </div>
 
@@ -417,32 +424,18 @@
                     <div class="block-icon">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                     </div>
-                    <h2>Tugas Pokok</h2>
+                    <h2>{{ $tf['tugas']['title'] }}</h2>
                 </div>
-                <p class="block-desc">
-                    Sesuai Pasal 45 Permenaker No. 1/2022, Balai K3 Medan mempunyai tugas melaksanakan:
-                </p>
+                <p class="block-desc">{{ $tf['tugas']['description'] }}</p>
                 <ul class="custom-list">
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Pengujian keselamatan dan kesehatan kerja</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Peningkatan kapasitas dan uji kompetensi personil K3</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Pemeriksaan kesehatan kerja</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Pelayanan konsultasi K3</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Peningkatan jejaring K3</span>
-                    </li>
+                    @foreach($tf['tugas']['items'] as $item)
+                        @if(trim($item) !== '')
+                        <li>
+                            <span class="list-dot"></span>
+                            <span>{{ $item }}</span>
+                        </li>
+                        @endif
+                    @endforeach
                 </ul>
             </div>
 
@@ -452,40 +445,18 @@
                     <div class="block-icon">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                     </div>
-                    <h2>Fungsi Operasional</h2>
+                    <h2>{{ $tf['fungsi']['title'] }}</h2>
                 </div>
-                <p class="block-desc">
-                    Dalam melaksanakan tugas, Balai K3 Medan menyelenggarakan fungsi:
-                </p>
+                <p class="block-desc">{{ $tf['fungsi']['description'] }}</p>
                 <ul class="custom-list">
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Penyusunan rencana, program, dan anggaran</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Analisis dan pengujian K3</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Peningkatan kapasitas personil K3</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Pemeriksaan kesehatan kerja</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Konsultasi dan rekomendasi K3</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Pengelolaan tata usaha, kepegawaian, dan BMN</span>
-                    </li>
-                    <li>
-                        <span class="list-dot"></span>
-                        <span>Evaluasi dan pelaporan berkala</span>
-                    </li>
+                    @foreach($tf['fungsi']['items'] as $item)
+                        @if(trim($item) !== '')
+                        <li>
+                            <span class="list-dot"></span>
+                            <span>{{ $item }}</span>
+                        </li>
+                        @endif
+                    @endforeach
                 </ul>
             </div>
 
@@ -500,59 +471,28 @@
          BAGIAN BAWAH: 3 KOLOM KEGIATAN & PELAYANAN K3
          ========================================================================== -->
     <div class="bottom-section-header">
-        <h2>Kegiatan dan Pelayanan K3</h2>
-        <p class="bottom-section-subtitle">
-            Dokumentasi pengujian lingkungan kerja, bimbingan teknis, dan kunjungan edukasi K3.
-        </p>
+        <h2>{{ $tf['bottom_section']['title'] }}</h2>
+        <p class="bottom-section-subtitle">{{ $tf['bottom_section']['subtitle'] }}</p>
     </div>
 
     <!-- GRID 3 KOLOM KARTU -->
     <div class="bottom-cards-grid">
-
-        <!-- KARTU 1: BIMTEK -->
+        @foreach($tf['bottom_section']['cards'] as $card)
         <div class="bottom-kegiatan-card">
             <div class="bottom-card-media img-skeleton-wrap">
-                <img src="<?= asset('assets/bimbingan teknis.jpg') ?>" alt="Bimbingan Teknis Audit Internal SMK3" loading="lazy">
+                <img src="{{ $resolveAsset($card['image']) }}" alt="{{ $card['title'] }}" loading="lazy">
             </div>
             <div class="bottom-card-body">
-                <h3 class="card-title-bottom">Bimbingan Teknis Audit SMK3</h3>
-                <p class="card-desc-bottom">
-                    Pembinaan auditor internal SMK3 bagi personil perusahaan.
-                </p>
+                <h3 class="card-title-bottom">{{ $card['title'] }}</h3>
+                <p class="card-desc-bottom">{{ $card['description'] }}</p>
             </div>
         </div>
-
-        <!-- KARTU 2: FIELD TRIP & JEJARING EDUKASI -->
-        <div class="bottom-kegiatan-card">
-            <div class="bottom-card-media img-skeleton-wrap">
-                <img src="<?= asset('assets/field trip.jpg') ?>" alt="Field Trip Mahasiswa Universitas Efarina" loading="lazy">
-            </div>
-            <div class="bottom-card-body">
-                <h3 class="card-title-bottom">Field Trip Mahasiswa/i</h3>
-                <p class="card-desc-bottom">
-                    Kunjungan studi edukasi laboratorium bersama Universitas Efarina.
-                </p>
-            </div>
-        </div>
-
-        <!-- KARTU 3: PENGUJIAN LINGKUNGAN KERJA -->
-        <div class="bottom-kegiatan-card">
-            <div class="bottom-card-media img-skeleton-wrap">
-                <img src="<?= asset('assets/pengujian lingkungan kerja.jpg') ?>" alt="Pengujian K3 Lingkungan Kerja Industri" loading="lazy">
-            </div>
-            <div class="bottom-card-body">
-                <h3 class="card-title-bottom">Pengujian Lingkungan Kerja</h3>
-                <p class="card-desc-bottom">
-                    Pengukuran faktor fisika, kimia, dan ergonomi langsung di industri.
-                </p>
-            </div>
-        </div>
-
+        @endforeach
     </div>
 
     <!-- FOOTER NOTE -->
     <div class="page-footer-note">
-        &copy; 2026 Balai Keselamatan dan Kesehatan Kerja Medan &mdash; Kementerian Ketenagakerjaan RI
+        &copy; {{ date('Y') }} {{ $tf['footer_note'] }}
     </div>
 
 </div>

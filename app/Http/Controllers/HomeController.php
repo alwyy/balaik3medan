@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HomeContentModel;
 use App\Models\InstagramModel;
-use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
@@ -11,13 +11,15 @@ class HomeController extends Controller
     {
         $activities = InstagramModel::getLatestPosts(15);
         $profile = InstagramModel::getProfile();
+        $homeContent = HomeContentModel::getData();
 
         return view('public.home', [
             'title' => 'Balai Keselamatan dan Kesehatan Kerja Medan – Kemnaker RI',
             'activePage' => 'home',
             'isHome' => true,
             'activities' => $activities,
-            'igProfile' => $profile
+            'igProfile' => $profile,
+            'homeContent' => $homeContent,
         ]);
     }
 }

@@ -1,11 +1,36 @@
 @extends('layouts.app')
 
 @section('content')
+@php
+    $home = $homeContent ?? \App\Models\HomeContentModel::getData();
+    $resolveLink = static function (?string $link): string {
+        $link = trim((string) $link);
+        if ($link === '' || str_starts_with($link, '#') || str_starts_with($link, 'http://') || str_starts_with($link, 'https://')) {
+            return $link !== '' ? $link : '#';
+        }
+        return url($link);
+    };
+    $resolveAsset = static function (?string $path): string {
+        $path = trim((string) $path);
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+        return asset($path);
+    };
+    $hero = $home['hero'];
+    $slides = !empty($hero['slides']) ? $hero['slides'] : ['assets/gambar 4.jpeg'];
+    $serviceCards = $home['service_cards'];
+    $activitySec = $home['activity_section'];
+    $about = $home['about'];
+    $vm = $home['visi_misi'];
+    $wilayah = $home['wilayah'];
+    $contact = $home['contact'];
+@endphp
 <section class="home" id="home">
     <div class="slider" id="slider">
-        <div class="slide active" style="background-image:url('<?= asset('assets/gambar 4.jpeg') ?>')"></div>
-        <div class="slide" style="background-image:url('<?= asset('assets/bimbingan teknis.jpg') ?>')"></div>
-        <div class="slide" style="background-image:url('<?= asset('assets/overlay.jpg') ?>')"></div>
+        @foreach($slides as $idx => $slidePath)
+            <div class="slide {{ $idx === 0 ? 'active' : '' }}" style="background-image:url('{{ $resolveAsset($slidePath) }}')"></div>
+        @endforeach
     </div>
 
     <!-- OVERLAY -->
@@ -13,16 +38,16 @@
 
     <!-- HERO TEXT (Taste-Skill Rule 5: data-enter & fold-action) -->
     <div class="home-text" data-enter>
-        <div class="hero-badge hero-enter-1">KEMENTERIAN KETENAGAKERJAAN RI</div>
-        <h1 class="hero-enter-2">Selamat Datang di Situs Resmi</h1>
-        <h2 class="hero-enter-2">Balai Keselamatan dan Kesehatan Kerja Medan</h2>
-        <p class="hero-enter-3">Kecepatan, Akurasi, Ketepatan, dan Akuntabel dalam Pelayanan K3</p>
+        <div class="hero-badge hero-enter-1">{{ $hero['badge'] }}</div>
+        <h1 class="hero-enter-2">{{ $hero['title'] }}</h1>
+        <h2 class="hero-enter-2">{{ $hero['subtitle'] }}</h2>
+        <p class="hero-enter-3">{{ $hero['motto'] }}</p>
         <div class="hero-actions hero-enter-4">
-            <a href="<?= url('layanan') ?>" class="btn btn-primary btn-shimmer">
-                Lihat Layanan K3
+            <a href="{{ $resolveLink($hero['primary_cta_url']) }}" class="btn btn-primary btn-shimmer">
+                {{ $hero['primary_cta_text'] }}
             </a>
-            <a href="<?= url('maklumat') ?>" class="btn btn-secondary">
-                Maklumat Pelayanan
+            <a href="{{ $resolveLink($hero['secondary_cta_url']) }}" class="btn btn-secondary">
+                {{ $hero['secondary_cta_text'] }}
             </a>
         </div>
     </div>
@@ -32,6 +57,7 @@
 <section class="services" id="services">
     <div class="container services-grid">
 
+        @if(!empty($serviceCards[0]))
         <div class="service-card">
             <div class="icon-circle">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -39,16 +65,15 @@
                     <path d="m9 12 2 2 4-4"/>
                 </svg>
             </div>
-            <h3>Kegiatan Layanan K3</h3>
-            <p>
-                Paket pelatihan K3 bagi tenaga medis, paramedis,
-                dan industri dengan sertifikasi resmi.
-            </p>
-            <a href="<?= url('layanan') ?>" class="service-card-link">
-                Lihat Layanan
+            <h3>{{ $serviceCards[0]['title'] }}</h3>
+            <p>{{ $serviceCards[0]['description'] }}</p>
+            <a href="{{ $resolveLink($serviceCards[0]['link_url']) }}" class="service-card-link">
+                {{ $serviceCards[0]['link_text'] }}
             </a>
         </div>
+        @endif
 
+        @if(!empty($serviceCards[1]))
         <div class="service-card">
             <div class="icon-circle">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -57,15 +82,13 @@
                     <line x1="6" y1="20" x2="6" y2="14"/>
                 </svg>
             </div>
-            <h3>Capaian Kinerja K3</h3>
-            <p>
-                Pengujian lingkungan kerja, udara, faktor fisik,
-                kualitas air, hingga pemeriksaan kesehatan.
-            </p>
-            <a href="<?= url('capaian-kinerja') ?>" class="service-card-link">
-                Lihat Capaian
+            <h3>{{ $serviceCards[1]['title'] }}</h3>
+            <p>{{ $serviceCards[1]['description'] }}</p>
+            <a href="{{ $resolveLink($serviceCards[1]['link_url']) }}" class="service-card-link">
+                {{ $serviceCards[1]['link_text'] }}
             </a>
         </div>
+        @endif
 
     </div>
 </section>
@@ -74,10 +97,8 @@
 <section class="activity-section" id="aktivitas">
     <div class="activity-bg-glow"></div>
     <div class="container activity-header-wrap">
-        <h2 class="activity-title">Aktivitas Terkini Balai K3 Medan</h2>
-        <p class="activity-subtitle">
-            Ikuti dokumentasi kegiatan pelayanan, bimbingan teknis, dan pengujian K3 secara langsung dari media sosial resmi kami.
-        </p>
+        <h2 class="activity-title">{{ $activitySec['title'] }}</h2>
+        <p class="activity-subtitle">{{ $activitySec['subtitle'] }}</p>
     </div>
 
     <div class="activity-carousel-wrapper" id="activityCarouselWrapper" aria-roledescription="carousel" aria-label="Aktivitas Instagram Balai K3 Medan">
@@ -118,7 +139,7 @@
                     <!-- AVATAR LINGKARAN INSTAGRAM DENGAN LOGO KEMNAKER RESMI -->
                     <div class="activity-avatar" title="@balaik3medan (Akun Resmi Balai K3 Medan)">
                         <div class="activity-avatar-ring">
-                            <img src="<?= asset('assets/kemnaker.png') ?>?v=<?= filemtime(APP_ROOT . '/assets/kemnaker.png') ?>" alt="Logo Balai K3 Medan">
+                            <img src="{{ asset('assets/kemnaker.png') }}?v={{ file_exists(public_path('assets/kemnaker.png')) ? filemtime(public_path('assets/kemnaker.png')) : time() }}" alt="Logo Balai K3 Medan">
                         </div>
                         <span class="activity-avatar-ig-badge" title="Instagram Resmi">
                             <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor">
@@ -168,13 +189,13 @@
     <div class="activity-footer-controls">
         <div class="activity-dots" id="activityDots"></div>
         <div class="activity-ig-cta">
-            <a href="https://www.instagram.com/balaik3medan?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="btn-ig-visit">
+            <a href="{{ $resolveLink($activitySec['cta_url']) }}" target="_blank" rel="noopener noreferrer" class="btn-ig-visit">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
                     <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
                 </svg>
-                <span>Ikuti Kami di Instagram @balaik3medan</span>
+                <span>{{ $activitySec['cta_text'] }}</span>
             </a>
         </div>
     </div>
@@ -186,24 +207,17 @@
     <div class="container about-container">
         <!-- FOTO WITH SKELETON SHIMMER -->
         <div class="about-image img-skeleton-wrap">
-            <img src="<?= asset('assets/galeri77.png') ?>" alt="Tentang Balai K3 Medan" loading="lazy">
+            <img src="{{ $resolveAsset($about['image']) }}" alt="{{ $about['title'] }}" loading="lazy">
         </div>
         <!-- KETERANGAN -->
         <div class="about-desc">
-            <div class="section-badge">Profil Lembaga</div>
-            <h2>Balai Keselamatan dan Kesehatan Kerja Medan</h2>
-            <p>
-                Balai Keselamatan dan Kesehatan Kerja (K3) Medan merupakan Unit Pelaksana Teknis (UPT) di lingkungan Kementerian Ketenagakerjaan Republik Indonesia yang berada di bawah dan bertanggung jawab kepada Direktorat Jenderal Pembinaan Pengawasan Ketenagakerjaan dan Keselamatan dan Kesehatan Kerja (Ditjen Binwasnaker dan K3).
-            </p>
-
-            <p>
-                Pembentukan, tugas, fungsi, dan susunan organisasi Balai K3 Medan berpedoman pada Peraturan Menteri Ketenagakerjaan Republik Indonesia Nomor 1 Tahun 2022 tentang Organisasi dan Tata Kerja Unit Pelaksana Teknis di Bidang Keselamatan dan Kesehatan Kerja.
-            </p>
-
-            <p>
-                Wilayah kerja Balai K3 Medan meliputi:
-                Provinsi Aceh, Sumatera Utara, Sumatera Barat, Riau, Kepulauan Riau, Jambi, Bangka Belitung, Bengkulu, dan Sumatera Selatan.
-            </p>
+            <div class="section-badge">{{ $about['badge'] }}</div>
+            <h2>{{ $about['title'] }}</h2>
+            @foreach($about['paragraphs'] as $paragraph)
+                @if(trim($paragraph) !== '')
+                    <p>{{ $paragraph }}</p>
+                @endif
+            @endforeach
         </div>
     </div>
 </section>
@@ -215,10 +229,8 @@
         
         <!-- SECTION HEADER -->
         <div class="visi-misi-header" data-enter>
-            <h2 class="section-title vm-title">Visi &amp; Misi</h2>
-            <p class="vm-subtitle">
-                Landasan arah strategis Balai K3 Medan dalam mewujudkan keselamatan, kesehatan, dan produktivitas tenaga kerja di seluruh wilayah Pulau Sumatera.
-            </p>
+            <h2 class="section-title vm-title">{{ $vm['title'] }}</h2>
+            <p class="vm-subtitle">{{ $vm['subtitle'] }}</p>
         </div>
 
         <div class="visi-misi-content-wrap">
@@ -226,96 +238,69 @@
             <!-- 1. GRAND VISI BANNER CARD -->
             <div class="vm-card-visi">
                 <div class="vm-visi-overlay-pattern"></div>
-                    <div class="vm-quote-icon">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 21c3 0 7-1 7-8V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2 0 4-1 6-3 8z"/>
-                            <path d="M15 21c3 0 7-1 7-8V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2 0 4-1 6-3 8z"/>
-                        </svg>
-                    </div>
-                    <blockquote class="vm-visi-text">
-                        &ldquo;Terpenuhinya syarat Keselamatan dan Kesehatan Kerja (K3) di tempat kerja guna mewujudkan tenaga kerja yang produktif dan sejahtera.&rdquo;
-                    </blockquote>
+                <div class="vm-quote-icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21c3 0 7-1 7-8V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2 0 4-1 6-3 8z"/>
+                        <path d="M15 21c3 0 7-1 7-8V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2 0 4-1 6-3 8z"/>
+                    </svg>
                 </div>
+                <blockquote class="vm-visi-text">
+                    &ldquo;{{ $vm['visi'] }}&rdquo;
+                </blockquote>
             </div>
 
             <!-- 2. TIGA PILAR MISI -->
             <div class="vm-misi-grid">
-                
-                <!-- MISI 1 -->
-                <div class="vm-misi-card card-cyan">
+                @php
+                    $misiClasses = ['card-cyan', 'card-amber', 'card-emerald'];
+                @endphp
+                @foreach($vm['misi'] as $mIdx => $misi)
+                <div class="vm-misi-card {{ $misiClasses[$mIdx % 3] }}">
                     <div class="vm-misi-card-header">
                         <div class="vm-misi-icon-wrap">
+                            @if($mIdx === 0)
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M10 2v7.5a2 2 0 0 1-.2 1L4.7 20.6a1 1 0 0 0 .9 1.4h12.8a1 1 0 0 0 .9-1.4L14.2 10.5a2 2 0 0 1-.2-1V2"/>
                                 <path d="M8.5 2h7"/>
                                 <path d="M7 16h10"/>
                             </svg>
-                        </div>
-                        <span class="vm-misi-number">01</span>
-                    </div>
-                    <span class="vm-misi-tag">Pengujian &amp; Akreditasi</span>
-                    <h3 class="vm-misi-title">Layanan Uji K3 &amp; Laboratorium</h3>
-                    <p class="vm-misi-desc">
-                        Memberikan layanan pengujian K3 bagi masyarakat industri melalui laboratorium terakreditasi KAN dan SDM kompeten, serta layanan bantuan teknis pemenuhan syarat K3.
-                    </p>
-                    <div class="vm-misi-footer">
-                        <span class="vm-feature-chip">Lab Terakreditasi</span>
-                        <span class="vm-feature-chip">Bantuan Teknis</span>
-                    </div>
-                </div>
-
-                <!-- MISI 2 -->
-                <div class="vm-misi-card card-amber">
-                    <div class="vm-misi-card-header">
-                        <div class="vm-misi-icon-wrap">
+                            @elseif($mIdx === 1)
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
                                 <path d="M6 12v5c3 3 9 3 12 0v-5"/>
                             </svg>
-                        </div>
-                        <span class="vm-misi-number">02</span>
-                    </div>
-                    <span class="vm-misi-tag">Kapasitas &amp; Pelatihan</span>
-                    <h3 class="vm-misi-title">Pelatihan Tenaga Kerja Terampil</h3>
-                    <p class="vm-misi-desc">
-                        Mempersiapkan tenaga kerja yang terampil di bidang K3 melalui pelatihan sesuai kebutuhan perusahaan dan pemetaan potensi bahaya di lingkungan tempat kerja.
-                    </p>
-                    <div class="vm-misi-footer">
-                        <span class="vm-feature-chip">Uji Kompetensi</span>
-                        <span class="vm-feature-chip">Sertifikasi Resmi</span>
-                    </div>
-                </div>
-
-                <!-- MISI 3 -->
-                <div class="vm-misi-card card-emerald">
-                    <div class="vm-misi-card-header">
-                        <div class="vm-misi-icon-wrap">
+                            @else
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="10"/>
                                 <line x1="2" y1="12" x2="22" y2="12"/>
                                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/>
                             </svg>
+                            @endif
                         </div>
-                        <span class="vm-misi-number">03</span>
+                        <span class="vm-misi-number">{{ sprintf('%02d', $mIdx + 1) }}</span>
                     </div>
-                    <span class="vm-misi-tag">Edukasi &amp; Kemitraan</span>
-                    <h3 class="vm-misi-title">Penyebaran Budaya &amp; Informasi K3</h3>
-                    <p class="vm-misi-desc">
-                        Memberikan kontribusi aktif dalam penyebaran informasi, literasi, dan edukasi K3 kepada masyarakat luas, perguruan tinggi, serta jejaring pengawas ketenagakerjaan.
-                    </p>
+                    <span class="vm-misi-tag">{{ $misi['tag'] }}</span>
+                    <h3 class="vm-misi-title">{{ $misi['title'] }}</h3>
+                    <p class="vm-misi-desc">{{ $misi['description'] }}</p>
                     <div class="vm-misi-footer">
-                        <span class="vm-feature-chip">Jejaring 9 Provinsi</span>
-                        <span class="vm-feature-chip">Edukasi Publik</span>
+                        @foreach($misi['chips'] ?? [] as $chip)
+                            @if(trim($chip) !== '')
+                                <span class="vm-feature-chip">{{ $chip }}</span>
+                            @endif
+                        @endforeach
                     </div>
                 </div>
-
+                @endforeach
             </div>
+
+        </div>
+    </div>
 </section>
 
 <!-- WILAYAH KERJA -->
 <section class="wilayah-section" id="wilayah-kerja">
     <div class="container">
-        <h2 class="section-title">Wilayah Kerja Balai K3 Medan</h2>
+        <h2 class="section-title">{{ $wilayah['section_title'] }}</h2>
 
         <div class="wilayah-container">
 
@@ -338,75 +323,23 @@
             <!-- DAFTAR 9 PROVINSI INTERAKTIF -->
             <div class="wilayah-content">
                 <div class="wilayah-content-header">
-                    <h2>Cakupan 9 Provinsi Wilayah Kerja</h2>
-                    <p class="wilayah-lead">Berdasarkan Permenaker RI Nomor 1 Tahun 2022, Balai K3 Medan mengampu pelayanan dan pengujian K3 di 9 provinsi Pulau Sumatera:</p>
+                    <h2>{{ $wilayah['lead_title'] }}</h2>
+                    <p class="wilayah-lead">{{ $wilayah['lead_description'] }}</p>
                 </div>
 
                 <!-- DAFTAR RESMI 9 PROVINSI -->
                 <div class="wilayah-list" id="wilayahList" role="list">
-                    <button type="button" class="wilayah-item is-pusat active" data-province="sumut" role="listitem" title="Lihat lokasi Sumatera Utara">
-                        <span class="wilayah-dot dot-pusat"></span>
+                    @foreach($wilayah['provinces'] as $prov)
+                    <button type="button" class="wilayah-item {{ !empty($prov['is_pusat']) ? 'is-pusat active' : '' }}" data-province="{{ $prov['code'] }}" role="listitem" title="Lihat lokasi {{ $prov['name'] }}">
+                        <span class="wilayah-dot {{ !empty($prov['is_pusat']) ? 'dot-pusat' : '' }}"></span>
                         <div class="wilayah-item-text">
-                            <strong>Sumatera Utara</strong>
+                            <strong>{{ $prov['name'] }}</strong>
                         </div>
-                        <span class="wilayah-badge-tag">Kantor Balai</span>
+                        @if(!empty($prov['badge']))
+                            <span class="wilayah-badge-tag">{{ $prov['badge'] }}</span>
+                        @endif
                     </button>
-
-                    <button type="button" class="wilayah-item" data-province="aceh" role="listitem" title="Lihat lokasi Aceh">
-                        <span class="wilayah-dot"></span>
-                        <div class="wilayah-item-text">
-                            <strong>Aceh</strong>
-                        </div>
-                    </button>
-
-                    <button type="button" class="wilayah-item" data-province="riau" role="listitem" title="Lihat lokasi Riau">
-                        <span class="wilayah-dot"></span>
-                        <div class="wilayah-item-text">
-                            <strong>Riau</strong>
-                        </div>
-                    </button>
-
-                    <button type="button" class="wilayah-item" data-province="kepri" role="listitem" title="Lihat lokasi Kepulauan Riau">
-                        <span class="wilayah-dot"></span>
-                        <div class="wilayah-item-text">
-                            <strong>Kepulauan Riau</strong>
-                        </div>
-                    </button>
-
-                    <button type="button" class="wilayah-item" data-province="sumbar" role="listitem" title="Lihat lokasi Sumatera Barat">
-                        <span class="wilayah-dot"></span>
-                        <div class="wilayah-item-text">
-                            <strong>Sumatera Barat</strong>
-                        </div>
-                    </button>
-
-                    <button type="button" class="wilayah-item" data-province="jambi" role="listitem" title="Lihat lokasi Jambi">
-                        <span class="wilayah-dot"></span>
-                        <div class="wilayah-item-text">
-                            <strong>Jambi</strong>
-                        </div>
-                    </button>
-
-                    <button type="button" class="wilayah-item" data-province="bengkulu" role="listitem" title="Lihat lokasi Bengkulu">
-                        <span class="wilayah-dot"></span>
-                        <div class="wilayah-item-text">
-                            <strong>Bengkulu</strong>
-                        </div>
-                    </button>
-
-                    <button type="button" class="wilayah-item" data-province="sumsel" role="listitem" title="Lihat lokasi Sumatera Selatan">
-                        <span class="wilayah-dot"></span>
-                        <div class="wilayah-item-text">
-                            <strong>Sumatera Selatan</strong>
-                        </div>
-                    </button>
-
-                    <button type="button" class="wilayah-item" data-province="babel" role="listitem" title="Lihat lokasi Kepulauan Bangka Belitung">
-                        <span class="wilayah-dot"></span>
-                        <div class="wilayah-item-text">
-                            <strong>Kepulauan Bangka Belitung</strong>
-                        </div>
-                    </button>
+                    @endforeach
                 </div>
             </div>
 
@@ -438,12 +371,10 @@
                             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                         </svg>
                     </span>
-                    <h3 class="contact-pengaduan-title">Layanan Pengaduan &amp; Kendala</h3>
+                    <h3 class="contact-pengaduan-title">{{ $contact['pengaduan_title'] }}</h3>
                 </div>
-                <p class="contact-pengaduan-desc">
-                    Jika ada laporan, masukan, atau kendala terkait pelayanan kami, Anda dapat mengisi formulir pengaduan secara online melalui Google Form berikut:
-                </p>
-                <a href="https://tinyurl.com/FormPengaduanBalaiK3Medan" target="_blank" rel="noopener noreferrer" class="contact-pengaduan-btn">
+                <p class="contact-pengaduan-desc">{{ $contact['pengaduan_desc'] }}</p>
+                <a href="{{ $resolveLink($contact['pengaduan_url']) }}" target="_blank" rel="noopener noreferrer" class="contact-pengaduan-btn">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                         <polyline points="14 2 14 8 20 8"/>
@@ -451,7 +382,7 @@
                         <line x1="16" y1="17" x2="8" y2="17"/>
                         <polyline points="10 9 9 9 8 9"/>
                     </svg>
-                    <span>Isi Google Form Pengaduan</span>
+                    <span>{{ $contact['pengaduan_btn_text'] }}</span>
                     <svg class="contact-btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M7 17l9.2-9.2M17 17V8H8"/>
                     </svg>
@@ -462,7 +393,7 @@
         <!-- KANAN -->
         <div class="contact-right">
 
-            <h2>Hubungi Kami</h2>
+            <h2>{{ $contact['heading'] }}</h2>
 
             <ul class="contact-list">
                 <li>
@@ -471,7 +402,7 @@
                             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                         </svg>
                     </span>
-                    <p>(061) 6850613</p>
+                    <p>{{ $contact['phone'] }}</p>
                 </li>
                 <li>
                     <span class="contact-icon">
@@ -480,7 +411,7 @@
                             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                         </svg>
                     </span>
-                    <p>balaik3medan@gmail.com</p>
+                    <p>{{ $contact['email'] }}</p>
                 </li>
                 <li>
                     <span class="contact-icon">
@@ -489,13 +420,13 @@
                             <circle cx="12" cy="10" r="3"/>
                         </svg>
                     </span>
-                    <p>Jl. KL. Yos Sudarso No.64, Titi Papan, Kec. Medan Deli, Kota Medan, Sumatera Utara 20242</p>
+                    <p>{{ $contact['address'] }}</p>
                 </li>
             </ul>
 
             <div class="contact-map img-skeleton-wrap">
                 <iframe
-                    src="https://maps.google.com/maps?q=balai%20k3%20medan&t=&z=15&output=embed"
+                    src="{{ $contact['map_embed_url'] }}"
                     loading="lazy"
                     title="Peta Lokasi Balai K3 Medan">
                 </iframe>

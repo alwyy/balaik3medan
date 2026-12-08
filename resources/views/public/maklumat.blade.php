@@ -357,66 +357,99 @@
         <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="abstract-line-img">
     </div>
 
+    @php
+        $mk = $maklumat ?? \App\Models\MaklumatContentModel::getData();
+        $hasPdf = !empty($mk['pdf_file']);
+        $pdfUrl = $hasPdf ? ((str_starts_with($mk['pdf_file'], 'http://') || str_starts_with($mk['pdf_file'], 'https://')) ? $mk['pdf_file'] : asset($mk['pdf_file'])) : '';
+        $barcodeImg = (str_starts_with($mk['barcode_image'], 'http://') || str_starts_with($mk['barcode_image'], 'https://'))
+            ? $mk['barcode_image']
+            : asset($mk['barcode_image']);
+    @endphp
     <div class="maklumat-frame">
 
         <!-- WATERMARK OPACITY WARNA DARI LOGO KEMNAKER -->
         <div class="maklumat-watermark" aria-hidden="true">
-            <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= filemtime(APP_ROOT . '/assets/kemnaker_mark.png') ?>" alt="" class="maklumat-watermark-img">
+            <img src="{{ asset('assets/kemnaker_mark.png') }}?v={{ file_exists(public_path('assets/kemnaker_mark.png')) ? filemtime(public_path('assets/kemnaker_mark.png')) : time() }}" alt="" class="maklumat-watermark-img">
         </div>
 
-        <div class="maklumat-header">
-            <!-- 3 LOGO SEJAJAR HORIZONTAL (SESUAI UKURAN & POSISI ACUAN) -->
-            <div class="maklumat-logos-row">
-                <div class="logo-item logo-left">
-                    <img src="<?= asset('assets/binwasnaker.png') ?>" alt="Binwasnaker">
-                </div>
-                <div class="logo-item logo-center">
-                    <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= filemtime(APP_ROOT . '/assets/kemnaker_mark.png') ?>" alt="Kemnaker">
-                </div>
-                <div class="logo-item logo-right">
-                    <img src="<?= asset('assets/penguji k3.png') ?>" alt="Penguji K3">
-                </div>
-            </div>
+        @if($hasPdf)
+            <h1 class="maklumat-title" style="margin-top: 10px;">{{ $mk['title'] }}</h1>
 
-            <!-- TEKS KOP SURAT KEMENTERIAN DI BAWAHNYA -->
-            <div class="maklumat-header-text">
-                <h4>KEMENTERIAN KETENAGAKERJAAN</h4>
-                <h4>DIREKTORAT JENDERAL PEMBINAAN PENGAWASAN KETENAGAKERJAAN DAN K3</h4>
-                <div class="maklumat-brand-title">
-                    <span>BALAI KESELAMATAN DAN KESEHATAN KERJA MEDAN</span>
-                </div>
-            </div>
-        </div>
-
-        <h1 class="maklumat-title">MAKLUMAT PELAYANAN</h1>
-
-        <div class="maklumat-content">
-            <p>
-                DENGAN INI KAMI SELURUH PEGAWAI<br>
-                BALAI KESELAMATAN DAN KESEHATAN KERJA MEDAN
-                MENYATAKAN
-            </p>
-
-            <div class="maklumat-isi">
-                "SIAP MENYELENGGARAKAN PELAYANAN SESUAI STANDAR PELAYANAN
-                YANG TELAH DITETAPKAN DAN KAMI SIAP MENERIMA KRITIK,
-                SARAN, DAN SANKSI GUNA PERBAIKAN PELAYANAN"
-            </div>
-
-            <p class="maklumat-jabatan">KEPALA BALAI K3 MEDAN</p>
-
-            <div class="maklumat-ttd">
-                <a href="https://tte.kemnaker.go.id/qr-code/4a2a73af8179b4e361b31c86929ced62" target="_blank" rel="noopener noreferrer" class="barcode-link" title="Verifikasi Tanda Tangan Elektronik Kemnaker">
-                    <div class="barcode-img-box img-skeleton-wrap">
-                        <img src="<?= asset('assets/barcode.png') ?>" alt="Barcode Tanda Tangan Elektronik" loading="lazy">
-                    </div>
-                </a>
-                <p>
-                    <strong>dr. Muzakir, M.K.M.</strong><br>
-                    NIP. 19740214 200501 1 002
+            @if(!empty($mk['description']))
+                <p style="position:relative; z-index:2; text-align:center; color:#475569; font-size:14.5px; margin-bottom:20px;">
+                    {{ $mk['description'] }}
                 </p>
+            @endif
+
+            <div style="position:relative; z-index:2; display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
+                <a href="{{ $pdfUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    Buka Dokumen PDF
+                </a>
+                <a href="{{ $pdfUrl }}" download class="btn btn-secondary">
+                    Unduh PDF
+                </a>
             </div>
-        </div>
+
+            <div style="position:relative; z-index:2; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; background:#f8fafc;">
+                <iframe
+                    src="{{ $pdfUrl }}#toolbar=1&view=FitH"
+                    title="{{ $mk['title'] }}"
+                    style="width:100%; height:760px; border:0; display:block;">
+                    <p style="padding:24px; text-align:center;">
+                        Browser Anda tidak mendukung tampilan PDF langsung.
+                        <a href="{{ $pdfUrl }}" target="_blank" rel="noopener noreferrer" style="color:#09377D; font-weight:600; text-decoration:underline;">Klik di sini untuk membuka PDF</a>.
+                    </p>
+                </iframe>
+            </div>
+        @else
+            <div class="maklumat-header">
+                <!-- 3 LOGO SEJAJAR HORIZONTAL (SESUAI UKURAN & POSISI ACUAN) -->
+                <div class="maklumat-logos-row">
+                    <div class="logo-item logo-left">
+                        <img src="<?= asset('assets/binwasnaker.png') ?>" alt="Binwasnaker">
+                    </div>
+                    <div class="logo-item logo-center">
+                        <img src="{{ asset('assets/kemnaker_mark.png') }}?v={{ file_exists(public_path('assets/kemnaker_mark.png')) ? filemtime(public_path('assets/kemnaker_mark.png')) : time() }}" alt="Kemnaker">
+                    </div>
+                    <div class="logo-item logo-right">
+                        <img src="<?= asset('assets/penguji k3.png') ?>" alt="Penguji K3">
+                    </div>
+                </div>
+
+                <!-- TEKS KOP SURAT KEMENTERIAN DI BAWAHNYA -->
+                <div class="maklumat-header-text">
+                    <h4>{{ $mk['kop_line_1'] }}</h4>
+                    <h4>{{ $mk['kop_line_2'] }}</h4>
+                    <div class="maklumat-brand-title">
+                        <span>{{ $mk['kop_brand'] }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="maklumat-title">{{ $mk['title'] }}</h1>
+
+            <div class="maklumat-content">
+                <p>{!! nl2br(e($mk['pembuka'])) !!}</p>
+
+                <div class="maklumat-isi">
+                    {{ $mk['isi'] }}
+                </div>
+
+                <p class="maklumat-jabatan">{{ $mk['jabatan'] }}</p>
+
+                <div class="maklumat-ttd">
+                    <a href="{{ $mk['barcode_url'] }}" target="_blank" rel="noopener noreferrer" class="barcode-link" title="Verifikasi Tanda Tangan Elektronik Kemnaker">
+                        <div class="barcode-img-box img-skeleton-wrap">
+                            <img src="{{ $barcodeImg }}" alt="Barcode Tanda Tangan Elektronik" loading="lazy">
+                        </div>
+                    </a>
+                    <p>
+                        <strong>{{ $mk['nama_pejabat'] }}</strong><br>
+                        {{ $mk['nip'] }}
+                    </p>
+                </div>
+            </div>
+        @endif
 
     </div>
 </section>

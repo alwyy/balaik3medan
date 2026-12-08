@@ -551,62 +551,49 @@
         <img src="<?= asset('assets/decor_loop_navy.png') ?>" alt="" class="standar-decor-img">
     </div>
 
+    @php
+        $st = $standar ?? \App\Models\StandarContentModel::getData();
+    @endphp
     <div class="standar-container">
 
         <!-- HEADER & HERO SUMMARY -->
         <header class="standar-header">
-            <h1 class="standar-title">Standar Pelayanan &amp; Tata Kerja Organisasi</h1>
-            <p class="standar-subtitle">
-                Ringkasan sistematis Peraturan Menteri Ketenagakerjaan RI No. 1 Tahun 2022 tentang Organisasi dan Tata Kerja Unit Pelaksana Teknis (UPT) di lingkungan Kementerian Ketenagakerjaan Republik Indonesia.
-            </p>
+            <h1 class="standar-title">{{ $st['header']['title'] }}</h1>
+            <p class="standar-subtitle">{{ $st['header']['subtitle'] }}</p>
         </header>
 
         <!-- 4 HIGHLIGHT CARDS -->
         <div class="standar-highlights">
+            @foreach($st['highlights'] as $hIdx => $hl)
             <div class="highlight-card">
                 <div class="highlight-card-icon">
+                    @if($hIdx === 0)
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                         <polyline points="14 2 14 8 20 8"/>
                         <line x1="16" y1="13" x2="8" y2="13"/>
                         <line x1="16" y1="17" x2="8" y2="17"/>
                     </svg>
-                </div>
-                <h4 class="highlight-card-title">Dasar Hukum</h4>
-                <p class="highlight-card-desc">Permenaker No. 1 Tahun 2022</p>
-            </div>
-
-            <div class="highlight-card">
-                <div class="highlight-card-icon">
+                    @elseif($hIdx === 1)
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"/>
                         <path d="m9 12 2 2 4-4"/>
                     </svg>
-                </div>
-                <h4 class="highlight-card-title">Klasifikasi UPT</h4>
-                <p class="highlight-card-desc">Balai K3 Regional Medan</p>
-            </div>
-
-            <div class="highlight-card">
-                <div class="highlight-card-icon">
+                    @elseif($hIdx === 2)
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="3" width="18" height="18" rx="2"/>
                         <path d="M3 9h18M9 21V9"/>
                     </svg>
-                </div>
-                <h4 class="highlight-card-title">Struktur Regulasi</h4>
-                <p class="highlight-card-desc">68 Pasal Terverifikasi</p>
-            </div>
-
-            <div class="highlight-card">
-                <div class="highlight-card-icon">
+                    @else
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
                     </svg>
+                    @endif
                 </div>
-                <h4 class="highlight-card-title">Akuntabilitas</h4>
-                <p class="highlight-card-desc">SPIP &amp; Pengawasan Mutu ISO</p>
+                <h4 class="highlight-card-title">{{ $hl['title'] }}</h4>
+                <p class="highlight-card-desc">{{ $hl['desc'] }}</p>
             </div>
+            @endforeach
         </div>
 
         <!-- BANNER SOROTAN KHUSUS BIDANG K3 (PASAL 36 - 49) -->
@@ -618,15 +605,13 @@
                     </svg>
                 </div>
                 <div class="k3-featured-text">
-                    <h3>Dasar Hukum Utama: UPT Bidang Keselamatan &amp; Kesehatan Kerja (Pasal 36 &ndash; 49)</h3>
-                    <p>
-                        Pasal 36 s/d 49 menetapkan kedudukan resmi, struktur organisasi, wilayah kerja, serta tugas pokok <strong>Balai K3 Medan</strong> dalam pengujian teknis lingkungan kerja, kalibrasi instrumen, pemeriksaan kesehatan kerja, dan bimbingan teknis K3 regional.
-                    </p>
+                    <h3>{{ $st['featured_banner']['title'] }}</h3>
+                    <p>{{ $st['featured_banner']['description'] }}</p>
                 </div>
             </div>
             <div class="k3-featured-action">
                 <button type="button" class="k3-featured-btn" id="btnFilterK3Direct">
-                    Lihat Pasal Bidang K3 &rarr;
+                    {{ $st['featured_banner']['button_text'] }}
                 </button>
             </div>
         </div>
@@ -658,276 +643,16 @@
 
         <!-- GRID DAFTAR PASAL TERSTRUKTUR -->
         <div class="pasal-grid" id="pasalGrid">
-
-            <!-- KLASTER 1: KETENTUAN UMUM -->
-            <div class="pasal-card" data-category="umum" data-keywords="definisi istilah unit pelaksana teknis upt wilayah kerja kementerian menteri">
+            @foreach($st['pasal_items'] as $pasal)
+            <div class="pasal-card {{ !empty($pasal['is_k3']) ? 'k3-accent' : '' }}" data-category="{{ $pasal['category'] }}" data-keywords="{{ $pasal['keywords'] }}">
                 <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 1</span>
-                    <span class="pasal-category-tag">Ketentuan Umum</span>
+                    <span class="pasal-badge">{{ $pasal['badge'] }}</span>
+                    <span class="pasal-category-tag">{{ $pasal['category_tag'] }}</span>
                 </div>
-                <h3 class="pasal-card-title">Definisi &amp; Istilah Pokok Organisasi</h3>
-                <p class="pasal-card-desc">
-                    Mengatur pengertian dan batasan definisi istilah penting, mencakup Unit Pelaksana Teknis (UPT), pembagian wilayah kerja kedinasan, struktur Kementerian Ketenagakerjaan, dan wewenang Menteri.
-                </p>
+                <h3 class="pasal-card-title">{{ $pasal['title'] }}</h3>
+                <p class="pasal-card-desc">{{ $pasal['desc'] }}</p>
             </div>
-
-            <!-- KLASTER 2: PELATIHAN VOKASI & PRODUKTIVITAS -->
-            <div class="pasal-card" data-category="vokasi" data-keywords="pelatihan vokasi produktivitas binalavotas balai besar kelas I II klasifikasi">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 2 &ndash; 3</span>
-                    <span class="pasal-category-tag">Pelatihan Vokasi</span>
-                </div>
-                <h3 class="pasal-card-title">Kedudukan &amp; Klasifikasi UPT Pelatihan Vokasi</h3>
-                <p class="pasal-card-desc">
-                    Menetapkan kedudukan UPT Bidang Pelatihan Vokasi dan Produktivitas di bawah naungan Ditjen Binalavotas dengan klasifikasi: Balai Besar, Balai Kelas I, dan Balai Kelas II.
-                </p>
-            </div>
-
-            <div class="pasal-card" data-category="vokasi" data-keywords="tugas fungsi balai besar pelatihan vokasi produktivitas sertifikasi kompetensi uji coba konsultansi">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 4 &ndash; 5</span>
-                    <span class="pasal-category-tag">Pelatihan Vokasi</span>
-                </div>
-                <h3 class="pasal-card-title">Tugas &amp; Fungsi Balai Besar Pelatihan Vokasi</h3>
-                <p class="pasal-card-desc">
-                    Mengatur pelaksanaan program pelatihan vokasi, penguatan produktivitas, uji kompetensi dan sertifikasi, pengembangan metode inovasi pelatihan, konsultansi, serta perluasan jejaring kemitraan.
-                </p>
-            </div>
-
-            <div class="pasal-card" data-category="vokasi" data-keywords="susunan organisasi struktur bagian umum jabatan fungsional balai besar vokasi">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 6 &ndash; 9</span>
-                    <span class="pasal-category-tag">Pelatihan Vokasi</span>
-                </div>
-                <h3 class="pasal-card-title">Susunan Organisasi Balai Besar Pelatihan Vokasi</h3>
-                <p class="pasal-card-desc">
-                    Mengatur susunan organisasi Balai Besar Pelatihan Vokasi yang mencakup Bagian Umum, Subbagian Tata Usaha, dan Kelompok Jabatan Fungsional instruktur/asesor.
-                </p>
-            </div>
-
-            <div class="pasal-card" data-category="vokasi" data-keywords="lokasi balai besar vokasi medan serang bekasi bandung semarang makassar">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 10</span>
-                    <span class="pasal-category-tag">Pelatihan Vokasi</span>
-                </div>
-                <h3 class="pasal-card-title">Penetapan Lokasi Balai Besar Pelatihan Vokasi</h3>
-                <p class="pasal-card-desc">
-                    Menetapkan sebaran lokasi resmi Balai Besar Pelatihan Vokasi dan Produktivitas di kota Medan, Serang, Bekasi, Bandung, Semarang, dan Makassar.
-                </p>
-            </div>
-
-            <div class="pasal-card" data-category="vokasi" data-keywords="tugas fungsi balai kelas I pelatihan vokasi sertifikasi kompetensi">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 11 &ndash; 12</span>
-                    <span class="pasal-category-tag">Pelatihan Vokasi</span>
-                </div>
-                <h3 class="pasal-card-title">Tugas &amp; Fungsi Balai Pelatihan Vokasi Kelas I</h3>
-                <p class="pasal-card-desc">
-                    Mengatur pelaksanaan pelatihan keterampilan vokasi, sertifikasi kompetensi kerja, layanan konsultansi teknis, dan penguatan jejaring kemitraan industri tingkat provinsi.
-                </p>
-            </div>
-
-            <div class="pasal-card" data-category="vokasi" data-keywords="susunan organisasi balai kelas I subbagian umum fungsional">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 13 &ndash; 14</span>
-                    <span class="pasal-category-tag">Pelatihan Vokasi</span>
-                </div>
-                <h3 class="pasal-card-title">Susunan Organisasi Balai Kelas I</h3>
-                <p class="pasal-card-desc">
-                    Mengatur struktur tata kelola Balai Kelas I yang terdiri atas Subbagian Umum dan Kelompok Jabatan Fungsional pelaksana teknis pelatihan.
-                </p>
-            </div>
-
-            <div class="pasal-card" data-category="vokasi" data-keywords="lokasi balai pelatihan vokasi kelas I">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 15</span>
-                    <span class="pasal-category-tag">Pelatihan Vokasi</span>
-                </div>
-                <h3 class="pasal-card-title">Penetapan Lokasi Balai Pelatihan Vokasi Kelas I</h3>
-                <p class="pasal-card-desc">
-                    Menetapkan wilayah kerja dan lokasi administratif penempatan Balai Pelatihan Vokasi dan Produktivitas Kelas I di berbagai provinsi di Indonesia.
-                </p>
-            </div>
-
-            <div class="pasal-card" data-category="vokasi" data-keywords="tugas fungsi susunan balai kelas II pelatihan vokasi">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 16 &ndash; 20</span>
-                    <span class="pasal-category-tag">Pelatihan Vokasi</span>
-                </div>
-                <h3 class="pasal-card-title">Tugas, Organisasi &amp; Lokasi Balai Kelas II</h3>
-                <p class="pasal-card-desc">
-                    Mengatur rincian tugas operasional, susunan organisasi, tata kerja, serta penetapan lokasi Balai Pelatihan Vokasi dan Produktivitas Kelas II.
-                </p>
-            </div>
-
-            <div class="pasal-card" data-category="vokasi" data-keywords="satuan pelayanan satpel nonstruktural jangkauan layanan vokasi">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 21</span>
-                    <span class="pasal-category-tag">Pelatihan Vokasi</span>
-                </div>
-                <h3 class="pasal-card-title">Satuan Pelayanan Nonstruktural</h3>
-                <p class="pasal-card-desc">
-                    Mengatur dasar pembentukan Satuan Pelayanan (Satpel) sebagai unit kerja nonstruktural guna memperluas jangkauan akses pelatihan dan sertifikasi ke daerah.
-                </p>
-            </div>
-
-            <!-- KLASTER 3: PERLUASAN KESEMPATAN KERJA -->
-            <div class="pasal-card" data-category="kesempatan" data-keywords="perluasan kesempatan kerja tenaga kerja mandiri kawasan wirausaha tkm">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 22 &ndash; 30</span>
-                    <span class="pasal-category-tag">Kesempatan Kerja</span>
-                </div>
-                <h3 class="pasal-card-title">Balai Besar Perluasan Kesempatan Kerja</h3>
-                <p class="pasal-card-desc">
-                    Mengatur kedudukan, tugas, fungsi pendampingan Tenaga Kerja Mandiri (TKM) lanjutan, program padat karya, model kawasan pemberdayaan, struktur Bagian Umum, dan lokasinya.
-                </p>
-            </div>
-
-            <div class="pasal-card" data-category="kesempatan" data-keywords="balai perluasan kesempatan kerja tkm pemula rintisan wirausaha">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 31 &ndash; 35</span>
-                    <span class="pasal-category-tag">Kesempatan Kerja</span>
-                </div>
-                <h3 class="pasal-card-title">Balai Perluasan Kesempatan Kerja</h3>
-                <p class="pasal-card-desc">
-                    Mengatur tugas inkubasi bisnis dan penciptaan tenaga kerja mandiri pemula, tata kelola susunan organisasi unit kerja, dan penetapan wilayah kerjanya.
-                </p>
-            </div>
-
-            <!-- KLASTER 4: KESELAMATAN & KESEHATAN KERJA (K3) - FOKUS BALAI K3 MEDAN -->
-            <div class="pasal-card k3-accent" data-category="k3" data-keywords="kedudukan klasifikasi upt k3 balai besar k3 balai k3 binwasnaker">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 36 &ndash; 37</span>
-                    <span class="pasal-category-tag">Regulasi Inti K3</span>
-                </div>
-                <h3 class="pasal-card-title">Kedudukan &amp; Klasifikasi UPT Bidang K3</h3>
-                <p class="pasal-card-desc">
-                    Menetapkan bahwa UPT Bidang Keselamatan dan Kesehatan Kerja berada langsung di bawah Direktorat Jenderal Pembinaan Pengawasan Ketenagakerjaan dan K3, diklasifikasikan menjadi: <strong>Balai Besar K3</strong> dan <strong>Balai K3 Regional</strong>.
-                </p>
-            </div>
-
-            <div class="pasal-card k3-accent" data-category="k3" data-keywords="tugas fungsi balai besar k3 pengujian kalibrasi kesehatan kerja ergonomi konsultansi">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 38 &ndash; 39</span>
-                    <span class="pasal-category-tag">Regulasi Inti K3</span>
-                </div>
-                <h3 class="pasal-card-title">Tugas &amp; Fungsi Balai Besar K3</h3>
-                <p class="pasal-card-desc">
-                    Mengatur penyelenggaraan pengujian teknis faktor fisika, kimia, biologi, ergonomi, keselamatan kerja, pengujian kesehatan tenaga kerja, kalibrasi instrumen laboratorium, serta layanan konsultansi K3 rujukan nasional.
-                </p>
-            </div>
-
-            <div class="pasal-card k3-accent" data-category="k3" data-keywords="susunan organisasi balai besar k3 bagian umum jakarta">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 40 &ndash; 44</span>
-                    <span class="pasal-category-tag">Regulasi Inti K3</span>
-                </div>
-                <h3 class="pasal-card-title">Struktur Organisasi &amp; Lokasi Balai Besar K3</h3>
-                <p class="pasal-card-desc">
-                    Mengatur susunan organisasi Balai Besar K3 (Bagian Umum, Subbagian Tata Usaha, Tim Kerja Teknis, dan Jabatan Fungsional Penguji K3) serta penetapan kedudukan di DKI Jakarta.
-                </p>
-            </div>
-
-            <div class="pasal-card k3-accent" data-category="k3" data-keywords="tugas fungsi balai k3 medan regional pengujian lingkungan kerja kesehatan kerja ergonomi keselamatan kerja">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 45 &ndash; 46</span>
-                    <span class="pasal-category-tag">Regulasi Balai K3 Medan</span>
-                </div>
-                <h3 class="pasal-card-title">Tugas &amp; Fungsi Balai K3 Regional Medan</h3>
-                <p class="pasal-card-desc">
-                    Menjadi payung hukum langsung pelaksanaan pengujian lingkungan kerja (NAB faktor fisika &amp; kimia), pemeriksaan kesehatan kerja tenaga kerja, identifikasi ergonomi &amp; keselamatan instalasi, serta konsultansi teknis di wilayah kerja regional.
-                </p>
-            </div>
-
-            <div class="pasal-card k3-accent" data-category="k3" data-keywords="susunan organisasi balai k3 kepala balai subbagian tata usaha penguji k3 fungsional">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 47 &ndash; 48</span>
-                    <span class="pasal-category-tag">Regulasi Balai K3 Medan</span>
-                </div>
-                <h3 class="pasal-card-title">Susunan Organisasi Balai K3 Regional</h3>
-                <p class="pasal-card-desc">
-                    Mengatur struktur tata kelola Balai K3 yang terdiri atas: <strong>Kepala Balai</strong>, <strong>Subbagian Tata Usaha</strong> (administrasi, keuangan &amp; kepegawaian), dan <strong>Kelompok Jabatan Fungsional Penguji K3</strong>.
-                </p>
-            </div>
-
-            <div class="pasal-card k3-accent" data-category="k3" data-keywords="lokasi balai k3 medan bandung surabaya surakarta samarinda makassar">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 49</span>
-                    <span class="pasal-category-tag">Wilayah Kerja K3</span>
-                </div>
-                <h3 class="pasal-card-title">Penetapan Lokasi Resmi Balai K3 di Indonesia</h3>
-                <p class="pasal-card-desc">
-                    Menetapkan 6 Balai K3 Regional di Indonesia: <strong>Balai K3 Medan</strong> (membawahi wilayah Sumatera), Bandung, Surabaya, Surakarta, Samarinda, dan Makassar.
-                </p>
-            </div>
-
-            <!-- KLASTER 5: JABATAN FUNGSIONAL & TATA KERJA -->
-            <div class="pasal-card" data-category="tatakerja" data-keywords="kelompok jabatan fungsional penguji k3 instruktur pengantar kerja formasi analisis beban kerja">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 50 &ndash; 52</span>
-                    <span class="pasal-category-tag">Jabatan Fungsional</span>
-                </div>
-                <h3 class="pasal-card-title">Kelompok Jabatan Fungsional UPT</h3>
-                <p class="pasal-card-desc">
-                    Mengatur kedudukan pejabat fungsional (Penguji K3, Analis Kebijakan, Pengelola Pengadaan), penjenjangan karir, kompetensi profesi, dan penetapan formasi berdasarkan Analisis Beban Kerja (ABK).
-                </p>
-            </div>
-
-            <div class="pasal-card" data-category="tatakerja" data-keywords="tata kerja akuntabilitas koordinasi pengawasan spip sistem pengendalian internal">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 53 &ndash; 59</span>
-                    <span class="pasal-category-tag">Tata Kerja &amp; SPIP</span>
-                </div>
-                <h3 class="pasal-card-title">Tata Kerja, Akuntabilitas &amp; Sistem Pengendalian Internal</h3>
-                <p class="pasal-card-desc">
-                    Mengatur prinsip kerja koordinatif dan hierarkis, pelaporan berkala berjenjang, kepatuhan audit kinerja, serta kewajiban implementasi Sistem Pengendalian Internal Pemerintah (SPIP) di lingkungan UPT.
-                </p>
-            </div>
-
-            <!-- KLASTER 6: KETENTUAN JABATAN, PERALIHAN & PENUTUP -->
-            <div class="pasal-card" data-category="penutup" data-keywords="ketentuan jabatan eselon struktural pengangkatan pemberhentian pejabat">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 60 &ndash; 61</span>
-                    <span class="pasal-category-tag">Ketentuan Jabatan</span>
-                </div>
-                <h3 class="pasal-card-title">Pengangkatan &amp; Pemberhentian Pejabat UPT</h3>
-                <p class="pasal-card-desc">
-                    Mengatur jenjang eselon jabatan struktural (Kepala UPT &amp; Kasubbag TU) serta mekanisme pengangkatan dan pemberhentian aparatur sesuai regulasi kepegawaian aparatur sipil negara.
-                </p>
-            </div>
-
-            <div class="pasal-card" data-category="penutup" data-keywords="ketentuan lain lampiran nomenklatur wilayah kerja peta">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 62 &ndash; 63</span>
-                    <span class="pasal-category-tag">Ketentuan Lain-lain</span>
-                </div>
-                <h3 class="pasal-card-title">Lampiran Nomenklatur &amp; Wilayah Kerja</h3>
-                <p class="pasal-card-desc">
-                    Mengatur bahwa peta rincian wilayah kerja, bagan struktur organisasi, dan nomenklatur jabatan UPT merupakan bagian lampiran yang mengikat dari Peraturan Menteri.
-                </p>
-            </div>
-
-            <div class="pasal-card" data-category="penutup" data-keywords="ketentuan peralihan peraturan sebelumnya keberlanjutan tugas upt">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 64 &ndash; 65</span>
-                    <span class="pasal-category-tag">Ketentuan Peralihan</span>
-                </div>
-                <h3 class="pasal-card-title">Ketentuan Peralihan Operasional</h3>
-                <p class="pasal-card-desc">
-                    Menjamin kepastian hukum bahwa seluruh operasional pelayanan dan penugasan aparatur tetap berjalan secara sah selama penyesuaian menuju struktur tata kerja yang baru.
-                </p>
-            </div>
-
-            <div class="pasal-card" data-category="penutup" data-keywords="ketentuan penutup pencabutan peraturan lama berlaku resmi permenaker">
-                <div class="pasal-card-header">
-                    <span class="pasal-badge">Pasal 66 &ndash; 68</span>
-                    <span class="pasal-category-tag">Ketentuan Penutup</span>
-                </div>
-                <h3 class="pasal-card-title">Pencabutan Aturan Lama &amp; Mulai Berlaku</h3>
-                <p class="pasal-card-desc">
-                    Mencabut Permenaker No. 13 Tahun 2015 serta menyatakan Peraturan Menteri Ketenagakerjaan No. 1 Tahun 2022 resmi diundangkan dan berkekuatan hukum penuh.
-                </p>
-            </div>
+            @endforeach
 
             <!-- Empty Search State -->
             <div class="pasal-empty-state" id="pasalEmptyState">
@@ -952,14 +677,12 @@
                     </svg>
                 </div>
                 <div class="download-card-text">
-                    <h4>Dokumen Resmi Permenaker No. 1 Tahun 2022</h4>
-                    <p>
-                        Salinan resmi Naskah Peraturan Menteri Ketenagakerjaan RI lengkap dengan lampiran struktur bagan organisasi dan peta wilayah kerja dapat diakses melalui portal JDIH Kemnaker.
-                    </p>
+                    <h4>{{ $st['download_card']['title'] }}</h4>
+                    <p>{{ $st['download_card']['description'] }}</p>
                 </div>
             </div>
-            <a href="https://jdih.kemnaker.go.id" target="_blank" rel="noopener noreferrer" class="download-btn">
-                <span>Akses Portal JDIH Kemnaker</span>
+            <a href="{{ $st['download_card']['button_url'] }}" target="_blank" rel="noopener noreferrer" class="download-btn">
+                <span>{{ $st['download_card']['button_text'] }}</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
                     <polyline points="15 3 21 3 21 9"/>

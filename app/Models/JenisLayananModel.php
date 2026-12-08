@@ -10,9 +10,16 @@ namespace App\Models;
  */
 class JenisLayananModel
 {
+    private static ?string $customDataFile = null;
+
+    public static function setDataFile(?string $path): void
+    {
+        self::$customDataFile = $path;
+    }
+
     private static function getDataFile()
     {
-        return base_path('data/jenis_layanan.json');
+        return self::$customDataFile ?? base_path('data/jenis_layanan.json');
     }
 
     /**

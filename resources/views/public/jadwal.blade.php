@@ -245,16 +245,19 @@
 
         <div class="logo-container">
             <img src="<?= asset('assets/binwasnaker.png') ?>" alt="Binwasnaker">
-            <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= filemtime(APP_ROOT . '/assets/kemnaker_mark.png') ?>" alt="Kemnaker" class="logo-center-mark">
+            <img src="{{ asset('assets/kemnaker_mark.png') }}?v={{ file_exists(public_path('assets/kemnaker_mark.png')) ? filemtime(public_path('assets/kemnaker_mark.png')) : time() }}" alt="Kemnaker" class="logo-center-mark">
             <img src="<?= asset('assets/penguji k3.png') ?>" alt="Penguji K3">
         </div>
 
-        <div class="header-title">KEMENTERIAN KETENAGAKERJAAN</div>
+        @php
+            $jd = $jadwal ?? \App\Models\JadwalContentModel::getData();
+        @endphp
+        <div class="header-title">{{ $jd['header_title'] }}</div>
         <div class="sub-title">
-            <span>BALAI KESELAMATAN DAN KESEHATAN KERJA MEDAN</span>
+            <span>{{ $jd['sub_title'] }}</span>
         </div>
 
-        <div class="main-title">JADWAL PELAYANAN</div>
+        <div class="main-title">{{ $jd['main_title'] }}</div>
 
         <table class="jadwal-table">
             <thead>
@@ -264,19 +267,24 @@
                 </tr>
             </thead>
             <tbody>
-                <tr><td>Senin</td><td>07.30 - 16.00 WIB</td></tr>
-                <tr><td>Selasa</td><td>07.30 - 16.00 WIB</td></tr>
-                <tr><td>Rabu</td><td>07.30 - 16.00 WIB</td></tr>
-                <tr><td>Kamis</td><td>07.30 - 16.00 WIB</td></tr>
-                <tr><td>Jumat</td><td>07.30 - 16.30 WIB</td></tr>
-                <tr><td>Sabtu</td><td><span class="badge-libur">Libur</span></td></tr>
-                <tr><td>Minggu</td><td><span class="badge-libur">Libur</span></td></tr>
+                @foreach($jd['days'] as $day)
+                <tr>
+                    <td>{{ $day['hari'] }}</td>
+                    <td>
+                        @if(!empty($day['is_libur']))
+                            <span class="badge-libur">{{ $day['jam'] ?: 'Libur' }}</span>
+                        @else
+                            {{ $day['jam'] }}
+                        @endif
+                    </td>
+                </tr>
+                @endforeach
             </tbody>
         </table>
 
         <div class="jadwal-footer">
-            Medan, 2026<br>
-            <strong>Kepala Balai K3 Medan</strong>
+            {{ $jd['footer_location'] }}<br>
+            <strong>{{ $jd['footer_signatory'] }}</strong>
         </div>
 
     </div>

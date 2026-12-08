@@ -10,6 +10,8 @@ namespace App\Models;
  */
 class CapaianKinerjaModel
 {
+    private static ?string $customDataFile = null;
+
     private static $namaBulan = [
         '01' => 'Januari',
         '02' => 'Februari',
@@ -25,9 +27,19 @@ class CapaianKinerjaModel
         '12' => 'Desember'
     ];
 
+    public static function setDataFile(?string $path): void
+    {
+        self::$customDataFile = $path;
+    }
+
+    public static function getMonthNames(): array
+    {
+        return self::$namaBulan;
+    }
+
     private static function getDataFile()
     {
-        return base_path('data/capaian_kinerja.json');
+        return self::$customDataFile ?? base_path('data/capaian_kinerja.json');
     }
 
     /**
@@ -211,7 +223,12 @@ class CapaianKinerjaModel
     public static function resolveLogoUrl($company)
     {
         if (!empty($company['logo_custom'])) {
-            return $company['logo_custom'];
+            $custom = trim((string) $company['logo_custom']);
+            if (str_starts_with($custom, 'http://') || str_starts_with($custom, 'https://') || str_starts_with($custom, '/')) {
+                return $custom;
+            }
+
+            return function_exists('asset') ? asset($custom) : $custom;
         }
 
         if (!empty($company['domain'])) {
@@ -249,6 +266,20 @@ class CapaianKinerjaModel
             if (!isset($data['laporan_bulanan'])) $data['laporan_bulanan'] = [];
             $data['laporan_bulanan'][(string)$key] = $reportData;
         }
+        return self::saveData($data);
+    }
+
+    public static function deleteReport(string $tipe, string $key): bool
+    {
+        $data = self::getData();
+        $bucket = $tipe === 'tahunan' ? 'laporan_tahunan' : 'laporan_bulanan';
+
+        if (!isset($data[$bucket][$key])) {
+            return false;
+        }
+
+        unset($data[$bucket][$key]);
+
         return self::saveData($data);
     }
 
