@@ -288,60 +288,93 @@
     </div>
 </section>
 
-<!-- FAQ SECTION (SEBELUM FOOTER) -->
+<!-- FAQ & MAKLUMAT SECTION (SEBELUM FOOTER) -->
 <section class="faq-section" id="faq">
     <div class="container">
-        <div class="faq-header">
-            <span class="section-label">Informasi</span>
-            <h2 class="faq-title">Pertanyaan yang Sering Diajukan</h2>
-        </div>
+        <div class="info-grid">
+            <div>
+                <div class="faq-header">
+                    <span class="section-label">Informasi</span>
+                    <h2 class="faq-title">Pertanyaan yang Sering Diajukan</h2>
+                </div>
 
-        <div class="faq-list">
-            <div class="faq-item is-open">
-                <button type="button" class="faq-question" aria-expanded="true">
-                    <span>Bagaimana cara mengajukan permohonan pengujian K3 di Balai K3 Medan?</span>
-                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                </button>
-                <div class="faq-answer">
-                    Permohonan pengujian dapat diajukan melalui menu Jenis Layanan pada halaman ini dengan memilih layanan yang dibutuhkan, lalu mengikuti prosedur permohonan resmi atau menghubungi kontak layanan Balai K3 Medan.
+                <div class="faq-list">
+                    <div class="faq-item is-open">
+                        <button type="button" class="faq-question" aria-expanded="true">
+                            <span>Bagaimana cara mengajukan permohonan pengujian K3 di Balai K3 Medan?</span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            Permohonan pengujian dapat diajukan melalui menu Jenis Layanan pada halaman ini dengan memilih layanan yang dibutuhkan, lalu mengikuti prosedur permohonan resmi atau menghubungi kontak layanan Balai K3 Medan.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Provinsi mana saja yang menjadi wilayah kerja Balai K3 Medan?</span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            Berdasarkan Permenaker RI Nomor 1 Tahun 2022, wilayah kerja Balai K3 Medan mencakup 9 provinsi di Pulau Sumatera: Aceh, Sumatera Utara, Sumatera Barat, Riau, Kepulauan Riau, Jambi, Bengkulu, Sumatera Selatan, dan Kepulauan Bangka Belitung.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Kapan jam operasional pelayanan Balai K3 Medan?</span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            Pelayanan dibuka setiap hari Senin sampai Kamis pukul 07.30 - 16.00 WIB dan hari Jumat pukul 07.30 - 16.30 WIB (Sabtu, Minggu, dan Hari Libur Nasional tutup).
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Apakah laboratorium pengujian Balai K3 Medan telah terakreditasi?</span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            Ya, laboratorium pengujian Balai K3 Medan telah terakreditasi oleh Komite Akreditasi Nasional (KAN) sesuai standar SNI ISO/IEC 17025:2017.
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="faq-item">
-                <button type="button" class="faq-question" aria-expanded="false">
-                    <span>Provinsi mana saja yang menjadi wilayah kerja Balai K3 Medan?</span>
-                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                </button>
-                <div class="faq-answer">
-                    Berdasarkan Permenaker RI Nomor 1 Tahun 2022, wilayah kerja Balai K3 Medan mencakup 9 provinsi di Pulau Sumatera: Aceh, Sumatera Utara, Sumatera Barat, Riau, Kepulauan Riau, Jambi, Bengkulu, Sumatera Selatan, dan Kepulauan Bangka Belitung.
+            <div>
+                <div class="faq-header">
+                    <span class="section-label">Komitmen Layanan</span>
+                    <h2 class="faq-title">Maklumat Pelayanan</h2>
                 </div>
-            </div>
 
-            <div class="faq-item">
-                <button type="button" class="faq-question" aria-expanded="false">
-                    <span>Kapan jam operasional pelayanan Balai K3 Medan?</span>
-                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                </button>
-                <div class="faq-answer">
-                    Pelayanan dibuka setiap hari Senin sampai Kamis pukul 07.30 - 16.00 WIB dan hari Jumat pukul 07.30 - 16.30 WIB (Sabtu, Minggu, dan Hari Libur Nasional tutup).
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button type="button" class="faq-question" aria-expanded="false">
-                    <span>Apakah laboratorium pengujian Balai K3 Medan telah terakreditasi?</span>
-                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                </button>
-                <div class="faq-answer">
-                    Ya, laboratorium pengujian Balai K3 Medan telah terakreditasi oleh Komite Akreditasi Nasional (KAN) sesuai standar SNI ISO/IEC 17025:2017.
+                <div class="maklumat-home-card">
+                    <img src="<?= asset('assets/logokemnaker_blue.png') ?>" alt="Logo Kementerian Ketenagakerjaan RI" class="maklumat-home-logo" loading="lazy">
+                    <h3 class="maklumat-home-title">MAKLUMAT PELAYANAN</h3>
+                    <p class="maklumat-home-intro">
+                        DENGAN INI KAMI SELURUH PEGAWAI<br>
+                        BALAI KESELAMATAN DAN KESEHATAN KERJA MEDAN MENYATAKAN
+                    </p>
+                    <blockquote class="maklumat-home-quote">
+                        "SIAP MENYELENGGARAKAN PELAYANAN SESUAI STANDAR PELAYANAN YANG TELAH DITETAPKAN DAN KAMI SIAP MENERIMA KRITIK, SARAN, DAN SANKSI GUNA PERBAIKAN PELAYANAN"
+                    </blockquote>
+                    <p class="maklumat-home-sign">KEPALA BALAI K3 MEDAN</p>
+                    <a href="<?= url('maklumat') ?>" class="btn-flow">
+                        <span>Lihat Maklumat</span>
+                        <span class="icon-flow" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </span>
+                    </a>
                 </div>
             </div>
         </div>
