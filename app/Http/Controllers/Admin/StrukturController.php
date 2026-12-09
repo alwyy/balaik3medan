@@ -42,12 +42,6 @@ class StrukturController extends Controller
             'master_options.jabatan.*' => ['nullable', 'string', 'max:160'],
             'master_options.klasifikasi' => ['nullable', 'array'],
             'master_options.klasifikasi.*' => ['nullable', 'string', 'max:160'],
-            'master_options.golongan' => ['nullable', 'array'],
-            'master_options.golongan.*' => ['nullable', 'string', 'max:160'],
-            'master_options.pendidikan' => ['nullable', 'array'],
-            'master_options.pendidikan.*' => ['nullable', 'string', 'max:160'],
-            'master_options.gender' => ['nullable', 'array', 'max:2'],
-            'master_options.gender.*' => ['nullable', 'string', 'max:60'],
 
             'header.title' => ['required', 'string', 'max:180'],
             'header.subtitle' => ['required', 'string', 'max:320'],
@@ -57,18 +51,12 @@ class StrukturController extends Controller
             'pimpinan.name' => ['required', 'string', 'max:120'],
             'pimpinan.nip' => ['required', 'string', 'max:100'],
             'pimpinan.klasifikasi' => ['nullable', 'string', 'max:160'],
-            'pimpinan.golongan' => ['nullable', 'string', 'max:160'],
-            'pimpinan.pendidikan' => ['nullable', 'string', 'max:160'],
-            'pimpinan.gender' => ['nullable', 'string', 'max:60'],
 
             'fungsional.leader.badge' => ['nullable', 'string', 'max:100'],
             'fungsional.leader.title' => ['required', 'string', 'max:160'],
             'fungsional.leader.name' => ['required', 'string', 'max:120'],
             'fungsional.leader.nip' => ['required', 'string', 'max:140'],
             'fungsional.leader.klasifikasi' => ['nullable', 'string', 'max:160'],
-            'fungsional.leader.golongan' => ['nullable', 'string', 'max:160'],
-            'fungsional.leader.pendidikan' => ['nullable', 'string', 'max:160'],
-            'fungsional.leader.gender' => ['nullable', 'string', 'max:60'],
 
             'fungsional.list_units' => ['required', 'array', 'min:1'],
             'fungsional.list_units.*.title' => ['required', 'string', 'max:140'],
@@ -76,9 +64,6 @@ class StrukturController extends Controller
             'fungsional.list_units.*.members' => ['nullable', 'array'],
             'fungsional.list_units.*.members.*.name' => ['nullable', 'string', 'max:140'],
             'fungsional.list_units.*.members.*.klasifikasi' => ['nullable', 'string', 'max:160'],
-            'fungsional.list_units.*.members.*.golongan' => ['nullable', 'string', 'max:160'],
-            'fungsional.list_units.*.members.*.pendidikan' => ['nullable', 'string', 'max:160'],
-            'fungsional.list_units.*.members.*.gender' => ['nullable', 'string', 'max:60'],
 
             'fungsional.terampil_unit.title' => ['required', 'string', 'max:140'],
             'fungsional.terampil_unit.groups' => ['required', 'array', 'min:1'],
@@ -87,18 +72,12 @@ class StrukturController extends Controller
             'fungsional.terampil_unit.groups.*.members' => ['nullable', 'array'],
             'fungsional.terampil_unit.groups.*.members.*.name' => ['nullable', 'string', 'max:140'],
             'fungsional.terampil_unit.groups.*.members.*.klasifikasi' => ['nullable', 'string', 'max:160'],
-            'fungsional.terampil_unit.groups.*.members.*.golongan' => ['nullable', 'string', 'max:160'],
-            'fungsional.terampil_unit.groups.*.members.*.pendidikan' => ['nullable', 'string', 'max:160'],
-            'fungsional.terampil_unit.groups.*.members.*.gender' => ['nullable', 'string', 'max:60'],
 
             'umum.leader.badge' => ['nullable', 'string', 'max:100'],
             'umum.leader.title' => ['required', 'string', 'max:160'],
             'umum.leader.name' => ['required', 'string', 'max:120'],
             'umum.leader.nip' => ['required', 'string', 'max:100'],
             'umum.leader.klasifikasi' => ['nullable', 'string', 'max:160'],
-            'umum.leader.golongan' => ['nullable', 'string', 'max:160'],
-            'umum.leader.pendidikan' => ['nullable', 'string', 'max:160'],
-            'umum.leader.gender' => ['nullable', 'string', 'max:60'],
 
             'umum.units' => ['required', 'array', 'min:1'],
             'umum.units.*.title' => ['required', 'string', 'max:140'],
@@ -108,14 +87,11 @@ class StrukturController extends Controller
             'umum.units.*.groups.*.members' => ['nullable', 'array'],
             'umum.units.*.groups.*.members.*.name' => ['nullable', 'string', 'max:140'],
             'umum.units.*.groups.*.members.*.klasifikasi' => ['nullable', 'string', 'max:160'],
-            'umum.units.*.groups.*.members.*.golongan' => ['nullable', 'string', 'max:160'],
-            'umum.units.*.groups.*.members.*.pendidikan' => ['nullable', 'string', 'max:160'],
-            'umum.units.*.groups.*.members.*.gender' => ['nullable', 'string', 'max:60'],
 
             'dasar_hukum.heading' => ['required', 'string', 'max:160'],
             'dasar_hukum.body' => ['required', 'string', 'max:1500'],
 
-            'rekap_tables' => ['required', 'array', 'size:4'],
+            'rekap_tables' => ['required', 'array', 'size:1'],
             'rekap_tables.*.title' => ['required', 'string', 'max:120'],
             'rekap_tables.*.col_label' => ['required', 'string', 'max:100'],
             'rekap_tables.*.col_value' => ['required', 'string', 'max:60'],
@@ -149,9 +125,6 @@ class StrukturController extends Controller
             'jabatan_umum' => $jabatanUmum,
             'jabatan' => array_values(array_unique(array_merge($jabatanPimpinan, $jabatanFungsional, $jabatanUmum))),
             'klasifikasi' => $cleanOptionList($submittedMaster['klasifikasi'] ?? null, $current['master_options']['klasifikasi'] ?? $defaults['master_options']['klasifikasi']),
-            'golongan' => $cleanOptionList($submittedMaster['golongan'] ?? null, $current['master_options']['golongan'] ?? $defaults['master_options']['golongan']),
-            'pendidikan' => $cleanOptionList($submittedMaster['pendidikan'] ?? null, $current['master_options']['pendidikan'] ?? $defaults['master_options']['pendidikan']),
-            'gender' => array_slice($cleanOptionList($submittedMaster['gender'] ?? null, $current['master_options']['gender'] ?? $defaults['master_options']['gender']), 0, 2),
         ];
 
         $parseLines = static function (?string $text): array {
@@ -172,9 +145,6 @@ class StrukturController extends Controller
                     $members[] = [
                         'name' => $name,
                         'klasifikasi' => trim((string) ($m['klasifikasi'] ?? '')),
-                        'golongan' => trim((string) ($m['golongan'] ?? '')),
-                        'pendidikan' => trim((string) ($m['pendidikan'] ?? '')),
-                        'gender' => trim((string) ($m['gender'] ?? '')),
                     ];
                 }
 
@@ -184,9 +154,6 @@ class StrukturController extends Controller
             return array_map(static fn (string $name): array => [
                 'name' => $name,
                 'klasifikasi' => '',
-                'golongan' => '',
-                'pendidikan' => '',
-                'gender' => '',
             ], $parseLines($item['names_text'] ?? ''));
         };
 
@@ -243,9 +210,6 @@ class StrukturController extends Controller
                 'name' => trim((string) $leader['name']),
                 'nip' => trim((string) $leader['nip']),
                 'klasifikasi' => $klasifikasi,
-                'golongan' => trim((string) ($leader['golongan'] ?? '')),
-                'pendidikan' => trim((string) ($leader['pendidikan'] ?? '')),
-                'gender' => trim((string) ($leader['gender'] ?? '')),
             ];
         };
 
