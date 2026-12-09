@@ -50,9 +50,10 @@ class StrukturEditTest extends TestCase
             ->assertSee('Nama Jabatan — Pimpinan & Koordinator')
             ->assertSee('Nama Jabatan — Jabatan Fungsional')
             ->assertSee('Nama Jabatan — Subbagian Umum')
-            ->assertSee('2 pilihan (tetap)')
-            ->assertDontSee('data-add-master="gender"', false)
-            ->assertDontSee('data-remove-master="gender"', false)
+            ->assertSee('Pilihan Klasifikasi Jabatan')
+            ->assertDontSee('Pilihan Golongan / Pangkat')
+            ->assertDontSee('Pilihan Tingkat Pendidikan')
+            ->assertDontSee('Pilihan Gender')
             ->assertSee('Rekapitulasi Otomatis');
 
         $payload = StrukturContentModel::defaults();
@@ -62,21 +63,15 @@ class StrukturEditTest extends TestCase
         unset($payload['pimpinan']['badge'], $payload['fungsional']['leader']['badge'], $payload['umum']['leader']['badge']);
         $payload['dasar_hukum']['heading'] = 'DASAR HUKUM DIPERBARUI';
 
-        // Ganti unit pertama list_units menjadi 2 personil dengan atribut lengkap
+        // Ganti unit pertama list_units menjadi 2 personil dengan atribut klasifikasi
         $payload['fungsional']['list_units'][0]['members'] = [
             [
                 'name' => 'Personil Satu',
                 'klasifikasi' => 'Fungsional Penguji K3 (Madya, Muda, Pertama)',
-                'golongan' => 'Golongan III (Penata Tk I, Penata, Penata Muda)',
-                'pendidikan' => 'Sarjana (S1 / D4)',
-                'gender' => 'Laki-laki',
             ],
             [
                 'name' => 'Personil Dua',
                 'klasifikasi' => 'Fungsional Penguji K3 (Madya, Muda, Pertama)',
-                'golongan' => 'Golongan III (Penata Tk I, Penata, Penata Muda)',
-                'pendidikan' => 'Pasca Sarjana (S2) & Profesi Dokter',
-                'gender' => 'Perempuan',
             ],
         ];
         unset($payload['fungsional']['list_units'][0]['names']);
@@ -88,9 +83,6 @@ class StrukturEditTest extends TestCase
                 [
                     'name' => 'Dr. Ir. Pegawai Utama',
                     'klasifikasi' => 'Fungsional Penguji K3 (Madya, Muda, Pertama)',
-                    'golongan' => 'Golongan IV (Pembina IV/a)',
-                    'pendidikan' => 'Pasca Sarjana (S2) & Profesi Dokter',
-                    'gender' => 'Laki-laki',
                 ],
             ],
         ];
@@ -109,8 +101,8 @@ class StrukturEditTest extends TestCase
         $this->assertEquals('Manajemen Operasional • Eselon IV', $saved['umum']['leader']['badge']);
 
         // Hitung total otomatis: sebelumnya 43, unit[0] berubah dari 8 -> 2 (-6), tambah 1 unit baru (+1) = 38 orang
+        $this->assertCount(1, $saved['rekap_tables']);
         $this->assertEquals('38 orang', $saved['rekap_tables'][0]['total_value']);
-        $this->assertEquals('38 orang (100%)', $saved['rekap_tables'][3]['total_value']);
 
         $publicPage = $this->get(route('struktur'));
         $publicPage->assertOk();
@@ -120,7 +112,11 @@ class StrukturEditTest extends TestCase
         $publicPage->assertSee('Dr. Ir. Pegawai Utama');
         $publicPage->assertSee('2 Personil');
         $publicPage->assertSee('DASAR HUKUM DIPERBARUI');
+        $publicPage->assertSee('Menurut Jenjang Jabatan');
         $publicPage->assertSee('38 orang');
+        $publicPage->assertDontSee('Menurut Golongan / Pangkat');
+        $publicPage->assertDontSee('Menurut Tingkat Pendidikan');
+        $publicPage->assertDontSee('Komposisi Gender');
     }
 
     public function test_admin_can_reset_struktur_to_defaults_with_consistent_rekap(): void
@@ -137,41 +133,42 @@ class StrukturEditTest extends TestCase
 
         $defaults = StrukturContentModel::getData();
         $this->assertEquals('dr. Santi Yuliandri, M.Kes', $defaults['pimpinan']['name']);
+        $this->assertCount(1, $defaults['rekap_tables']);
         $this->assertEquals('43 orang', $defaults['rekap_tables'][0]['total_value']);
-        $this->assertEquals('43 orang', $defaults['rekap_tables'][1]['total_value']);
-        $this->assertEquals('43 orang', $defaults['rekap_tables'][2]['total_value']);
-        $this->assertEquals('43 orang (100%)', $defaults['rekap_tables'][3]['total_value']);
-        $this->assertEquals('23 orang (53.5%)', $defaults['rekap_tables'][3]['rows'][0]['value']);
-        $this->assertEquals('20 orang (46.5%)', $defaults['rekap_tables'][3]['rows'][1]['value']);
     }
 
-    public function test_gender_options_are_fixed_at_two_and_only_editable(): void
+    public function test_legacy_golongan_pendidikan_and_gender_attributes_are_stripped(): void
     {
-        $admin = User::factory()->admin()->create(['is_active' => true]);
+        $legacy = StrukturContentModel::defaults();
+        $legacy['master_options']['golongan'] = ['Golongan III'];
+        $legacy['master_options']['pendidikan'] = ['Sarjana (S1 / D4)'];
+        $legacy['master_options']['gender'] = ['Laki-laki', 'Perempuan'];
+        $legacy['pimpinan']['golongan'] = 'Golongan IV';
+        $legacy['pimpinan']['pendidikan'] = 'S2';
+        $legacy['pimpinan']['gender'] = 'Perempuan';
+        $legacy['fungsional']['list_units'][0]['members'][0]['golongan'] = 'Golongan III';
+        $legacy['fungsional']['list_units'][0]['members'][0]['pendidikan'] = 'S2';
+        $legacy['fungsional']['list_units'][0]['members'][0]['gender'] = 'Perempuan';
+        $legacy['rekap_tables'][] = [
+            'title' => 'Menurut Golongan / Pangkat',
+            'col_label' => 'Pangkat / Golongan',
+            'col_value' => 'Jumlah',
+            'rows' => [],
+            'total_label' => 'Total',
+            'total_value' => '43 orang',
+        ];
 
-        $payload = StrukturContentModel::defaults();
-        $payload['master_options']['gender'] = ['Pria', 'Wanita'];
+        $normalized = StrukturContentModel::normalizeStructure($legacy);
 
-        $this->actingAs($admin)
-            ->put(route('admin.struktur.update'), $payload)
-            ->assertRedirect(route('admin.struktur.edit'));
-
-        $saved = StrukturContentModel::getData();
-        $this->assertSame(['Pria', 'Wanita'], $saved['master_options']['gender']);
-
-        // Jika mencoba menghapus menjadi 1 item, sistem tetap menjaga 2 pilihan
-        $payload['master_options']['gender'] = ['Pria'];
-        $this->actingAs($admin)
-            ->put(route('admin.struktur.update'), $payload)
-            ->assertRedirect(route('admin.struktur.edit'));
-
-        $savedAfter = StrukturContentModel::getData();
-        $this->assertCount(2, $savedAfter['master_options']['gender']);
-
-        // Jika mencoba menambah lebih dari 2 item, validasi menolak
-        $payload['master_options']['gender'] = ['Pria', 'Wanita', 'Lainnya'];
-        $this->actingAs($admin)
-            ->put(route('admin.struktur.update'), $payload)
-            ->assertSessionHasErrors('master_options.gender');
+        $this->assertArrayNotHasKey('golongan', $normalized['master_options']);
+        $this->assertArrayNotHasKey('pendidikan', $normalized['master_options']);
+        $this->assertArrayNotHasKey('gender', $normalized['master_options']);
+        $this->assertArrayNotHasKey('golongan', $normalized['pimpinan']);
+        $this->assertArrayNotHasKey('pendidikan', $normalized['pimpinan']);
+        $this->assertArrayNotHasKey('gender', $normalized['pimpinan']);
+        $this->assertArrayNotHasKey('golongan', $normalized['fungsional']['list_units'][0]['members'][0]);
+        $this->assertArrayNotHasKey('pendidikan', $normalized['fungsional']['list_units'][0]['members'][0]);
+        $this->assertArrayNotHasKey('gender', $normalized['fungsional']['list_units'][0]['members'][0]);
+        $this->assertCount(1, $normalized['rekap_tables']);
     }
 }
