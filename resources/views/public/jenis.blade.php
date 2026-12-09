@@ -140,10 +140,10 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
 
 .services-controls-panel {
     background: #ffffff;
-    border: 1px solid var(--color-border, #e2e8f0);
-    border-radius: var(--radius-xl, 14px);
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    padding: 15px 16px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    padding: 18px 18px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -747,13 +747,20 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 6px 12px;
-    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 50px;
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.25s ease,
+                background-color 0.2s ease;
     white-space: nowrap;
+}
+
+.service-btn-ajukan:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(9, 55, 125, 0.22);
 }
 
 /* Pagination Bar (6 Layanan per Halaman) */
@@ -764,11 +771,11 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
     justify-content: space-between;
     gap: 12px;
     background: #ffffff;
-    border: 1px solid var(--color-border, #e2e8f0);
-    border-radius: 12px;
-    padding: 12px 16px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    padding: 12px 18px;
     margin-top: 6px;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
 }
 
 .pagination-info {
@@ -790,8 +797,8 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
 .page-btn {
     min-width: 34px;
     height: 34px;
-    padding: 0 11px;
-    border-radius: 8px;
+    padding: 0 12px;
+    border-radius: 50px;
     border: 1px solid #cbd5e1;
     background: #ffffff;
     color: #09377D;
