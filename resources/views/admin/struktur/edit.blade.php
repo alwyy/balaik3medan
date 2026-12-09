@@ -244,8 +244,8 @@
 
     .members-table-head {
         display: grid;
-        grid-template-columns: 34px minmax(180px, 1.5fr) minmax(140px, 1.15fr) 115px 110px 105px 32px;
-        gap: 0.45rem;
+        grid-template-columns: 34px minmax(220px, 1.4fr) minmax(200px, 1fr) 32px;
+        gap: 0.55rem;
         padding: 0.5rem 0.9rem;
         background: #fcfcfd;
         border-bottom: 1px solid var(--cms-border);
@@ -263,8 +263,8 @@
 
     .member-card-row {
         display: grid;
-        grid-template-columns: 34px minmax(180px, 1.5fr) minmax(140px, 1.15fr) 115px 110px 105px 32px;
-        gap: 0.45rem;
+        grid-template-columns: 34px minmax(220px, 1.4fr) minmax(200px, 1fr) 32px;
+        gap: 0.55rem;
         align-items: center;
         padding: 0.48rem 0.9rem;
         border-bottom: 1px solid var(--cms-border);
@@ -435,9 +435,6 @@
         $jabatanFungsionalOpts = array_values(array_filter($master['jabatan_fungsional'] ?? [], fn ($v) => trim((string)$v) !== ''));
         $jabatanUmumOpts = array_values(array_filter($master['jabatan_umum'] ?? [], fn ($v) => trim((string)$v) !== ''));
         $klasifikasiOpts = array_values(array_filter($master['klasifikasi'] ?? [], fn ($v) => trim((string)$v) !== ''));
-        $golonganOpts = array_values(array_filter($master['golongan'] ?? [], fn ($v) => trim((string)$v) !== ''));
-        $pendidikanOpts = array_values(array_filter($master['pendidikan'] ?? [], fn ($v) => trim((string)$v) !== ''));
-        $genderOpts = array_values(array_filter($master['gender'] ?? [], fn ($v) => trim((string)$v) !== ''));
     @endphp
 
     <div class="edit-topbar">
@@ -617,12 +614,12 @@
                     </div>
 
                     <!-- MASTER KLASIFIKASI -->
-                    <div class="master-box" data-master-group="klasifikasi">
+                    <div class="master-box is-full" data-master-group="klasifikasi">
                         <div class="master-box-head">
                             <span class="master-box-title"><i class="fa-solid fa-layer-group"></i> Pilihan Klasifikasi Jabatan</span>
                             <span class="count-pill" data-master-count="klasifikasi">{{ count($klasifikasiOpts) }} pilihan</span>
                         </div>
-                        <div class="master-items-list" data-master-list="klasifikasi">
+                        <div class="master-items-list cols-2" data-master-list="klasifikasi">
                             @foreach($klasifikasiOpts as $opt)
                                 <div class="master-item-row">
                                     <input type="text" class="form-control form-control-sm master-opt-input" data-master-key="klasifikasi" data-prev-val="{{ $opt }}" name="master_options[klasifikasi][]" value="{{ $opt }}" required>
@@ -633,64 +630,6 @@
                         <div class="master-add-bar">
                             <input type="text" class="form-control form-control-sm" data-new-master-input="klasifikasi" placeholder="Tambah klasifikasi jabatan...">
                             <button type="button" class="btn-add-cms" data-add-master="klasifikasi"><i class="fa-solid fa-plus"></i><span>Tambah</span></button>
-                        </div>
-                    </div>
-
-                    <!-- MASTER GOLONGAN -->
-                    <div class="master-box" data-master-group="golongan">
-                        <div class="master-box-head">
-                            <span class="master-box-title"><i class="fa-solid fa-award"></i> Pilihan Golongan / Pangkat</span>
-                            <span class="count-pill" data-master-count="golongan">{{ count($golonganOpts) }} pilihan</span>
-                        </div>
-                        <div class="master-items-list" data-master-list="golongan">
-                            @foreach($golonganOpts as $opt)
-                                <div class="master-item-row">
-                                    <input type="text" class="form-control form-control-sm master-opt-input" data-master-key="golongan" data-prev-val="{{ $opt }}" name="master_options[golongan][]" value="{{ $opt }}" required>
-                                    <button type="button" class="btn-icon-del" data-remove-master="golongan" title="Hapus pilihan"><i class="fa-solid fa-xmark"></i></button>
-                                </div>
-                            @endforeach
-                        </div>
-                        <div class="master-add-bar">
-                            <input type="text" class="form-control form-control-sm" data-new-master-input="golongan" placeholder="Tambah golongan / pangkat...">
-                            <button type="button" class="btn-add-cms" data-add-master="golongan"><i class="fa-solid fa-plus"></i><span>Tambah</span></button>
-                        </div>
-                    </div>
-
-                    <!-- MASTER PENDIDIKAN -->
-                    <div class="master-box" data-master-group="pendidikan">
-                        <div class="master-box-head">
-                            <span class="master-box-title"><i class="fa-solid fa-graduation-cap"></i> Pilihan Tingkat Pendidikan</span>
-                            <span class="count-pill" data-master-count="pendidikan">{{ count($pendidikanOpts) }} pilihan</span>
-                        </div>
-                        <div class="master-items-list" data-master-list="pendidikan">
-                            @foreach($pendidikanOpts as $opt)
-                                <div class="master-item-row">
-                                    <input type="text" class="form-control form-control-sm master-opt-input" data-master-key="pendidikan" data-prev-val="{{ $opt }}" name="master_options[pendidikan][]" value="{{ $opt }}" required>
-                                    <button type="button" class="btn-icon-del" data-remove-master="pendidikan" title="Hapus pilihan"><i class="fa-solid fa-xmark"></i></button>
-                                </div>
-                            @endforeach
-                        </div>
-                        <div class="master-add-bar">
-                            <input type="text" class="form-control form-control-sm" data-new-master-input="pendidikan" placeholder="Tambah tingkat pendidikan...">
-                            <button type="button" class="btn-add-cms" data-add-master="pendidikan"><i class="fa-solid fa-plus"></i><span>Tambah</span></button>
-                        </div>
-                    </div>
-
-                    <!-- MASTER GENDER (TETAP: HANYA DAPAT DIEDIT) -->
-                    <div class="master-box" data-master-group="gender">
-                        <div class="master-box-head">
-                            <span class="master-box-title"><i class="fa-solid fa-venus-mars"></i> Pilihan Gender</span>
-                            <span class="count-pill" data-master-count="gender">{{ count($genderOpts) }} pilihan (tetap)</span>
-                        </div>
-                        <div class="master-items-list" data-master-list="gender">
-                            @foreach($genderOpts as $opt)
-                                <div class="master-item-row">
-                                    <input type="text" class="form-control form-control-sm master-opt-input" data-master-key="gender" data-prev-val="{{ $opt }}" name="master_options[gender][]" value="{{ $opt }}" required>
-                                </div>
-                            @endforeach
-                        </div>
-                        <div style="font-size: 0.75rem; color: var(--cms-text-muted); padding-top: 0.35rem; border-top: 1px solid var(--cms-border);">
-                            Pilihan gender bersifat tetap (hanya dapat diedit labelnya, tidak dapat ditambah atau dihapus).
                         </div>
                     </div>
                 </div>
@@ -752,23 +691,9 @@
                     <label for="pim_nip" class="form-label">NIP</label>
                     <input type="text" id="pim_nip" name="pimpinan[nip]" class="form-control" value="{{ $pimpinanData['nip'] ?? '' }}" required>
                 </div>
-                <div class="form-grid-4" style="margin-top: 0.75rem; padding-top: 0.85rem; border-top: 1px solid var(--cms-border);">
-                    <div>
-                        <label class="mini-field-label">Klasifikasi Jabatan</label>
-                        <select name="pimpinan[klasifikasi]" class="form-control form-control-sm attr-select" data-attr-key="klasifikasi" data-current-val="{{ $pimpinanData['klasifikasi'] ?? '' }}"></select>
-                    </div>
-                    <div>
-                        <label class="mini-field-label">Golongan / Pangkat</label>
-                        <select name="pimpinan[golongan]" class="form-control form-control-sm attr-select" data-attr-key="golongan" data-current-val="{{ $pimpinanData['golongan'] ?? '' }}"></select>
-                    </div>
-                    <div>
-                        <label class="mini-field-label">Tingkat Pendidikan</label>
-                        <select name="pimpinan[pendidikan]" class="form-control form-control-sm attr-select" data-attr-key="pendidikan" data-current-val="{{ $pimpinanData['pendidikan'] ?? '' }}"></select>
-                    </div>
-                    <div>
-                        <label class="mini-field-label">Gender</label>
-                        <select name="pimpinan[gender]" class="form-control form-control-sm attr-select" data-attr-key="gender" data-current-val="{{ $pimpinanData['gender'] ?? '' }}"></select>
-                    </div>
+                <div class="form-group" style="margin-top: 0.75rem; padding-top: 0.85rem; border-top: 1px solid var(--cms-border);">
+                    <label class="mini-field-label">Klasifikasi Jabatan</label>
+                    <select name="pimpinan[klasifikasi]" class="form-control form-control-sm attr-select" data-attr-key="klasifikasi" data-current-val="{{ $pimpinanData['klasifikasi'] ?? '' }}"></select>
                 </div>
             </div>
 
@@ -803,23 +728,9 @@
                         <label for="fung_nip" class="form-label">Keterangan / Jabatan Fungsional</label>
                         <input type="text" id="fung_nip" name="fungsional[leader][nip]" class="form-control" value="{{ $fungLeader['nip'] ?? '' }}" required>
                     </div>
-                    <div class="form-grid-2" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--cms-border); gap: 0.65rem;">
-                        <div>
-                            <label class="mini-field-label">Klasifikasi</label>
-                            <select name="fungsional[leader][klasifikasi]" class="form-control form-control-sm attr-select" data-attr-key="klasifikasi" data-current-val="{{ $fungLeader['klasifikasi'] ?? '' }}"></select>
-                        </div>
-                        <div>
-                            <label class="mini-field-label">Golongan</label>
-                            <select name="fungsional[leader][golongan]" class="form-control form-control-sm attr-select" data-attr-key="golongan" data-current-val="{{ $fungLeader['golongan'] ?? '' }}"></select>
-                        </div>
-                        <div>
-                            <label class="mini-field-label">Pendidikan</label>
-                            <select name="fungsional[leader][pendidikan]" class="form-control form-control-sm attr-select" data-attr-key="pendidikan" data-current-val="{{ $fungLeader['pendidikan'] ?? '' }}"></select>
-                        </div>
-                        <div>
-                            <label class="mini-field-label">Gender</label>
-                            <select name="fungsional[leader][gender]" class="form-control form-control-sm attr-select" data-attr-key="gender" data-current-val="{{ $fungLeader['gender'] ?? '' }}"></select>
-                        </div>
+                    <div class="form-group" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--cms-border);">
+                        <label class="mini-field-label">Klasifikasi Jabatan</label>
+                        <select name="fungsional[leader][klasifikasi]" class="form-control form-control-sm attr-select" data-attr-key="klasifikasi" data-current-val="{{ $fungLeader['klasifikasi'] ?? '' }}"></select>
                     </div>
                 </div>
 
@@ -853,23 +764,9 @@
                         <label for="umum_nip" class="form-label">NIP</label>
                         <input type="text" id="umum_nip" name="umum[leader][nip]" class="form-control" value="{{ $umumLeader['nip'] ?? '' }}" required>
                     </div>
-                    <div class="form-grid-2" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--cms-border); gap: 0.65rem;">
-                        <div>
-                            <label class="mini-field-label">Klasifikasi</label>
-                            <select name="umum[leader][klasifikasi]" class="form-control form-control-sm attr-select" data-attr-key="klasifikasi" data-current-val="{{ $umumLeader['klasifikasi'] ?? '' }}"></select>
-                        </div>
-                        <div>
-                            <label class="mini-field-label">Golongan</label>
-                            <select name="umum[leader][golongan]" class="form-control form-control-sm attr-select" data-attr-key="golongan" data-current-val="{{ $umumLeader['golongan'] ?? '' }}"></select>
-                        </div>
-                        <div>
-                            <label class="mini-field-label">Pendidikan</label>
-                            <select name="umum[leader][pendidikan]" class="form-control form-control-sm attr-select" data-attr-key="pendidikan" data-current-val="{{ $umumLeader['pendidikan'] ?? '' }}"></select>
-                        </div>
-                        <div>
-                            <label class="mini-field-label">Gender</label>
-                            <select name="umum[leader][gender]" class="form-control form-control-sm attr-select" data-attr-key="gender" data-current-val="{{ $umumLeader['gender'] ?? '' }}"></select>
-                        </div>
+                    <div class="form-group" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--cms-border);">
+                        <label class="mini-field-label">Klasifikasi Jabatan</label>
+                        <select name="umum[leader][klasifikasi]" class="form-control form-control-sm attr-select" data-attr-key="klasifikasi" data-current-val="{{ $umumLeader['klasifikasi'] ?? '' }}"></select>
                     </div>
                 </div>
             </div>
@@ -935,9 +832,6 @@
                                 <span>#</span>
                                 <span>Nama Lengkap &amp; Gelar</span>
                                 <span>Klasifikasi</span>
-                                <span>Golongan</span>
-                                <span>Pendidikan</span>
-                                <span>Gender</span>
                                 <span></span>
                             </div>
 
@@ -948,15 +842,6 @@
                                         <input type="text" name="fungsional[list_units][{{ $uIdx }}][members][{{ $mIdx }}][name]" class="form-control form-control-sm person-name-input" value="{{ $member['name'] ?? '' }}" placeholder="Nama Lengkap &amp; Gelar" required>
                                         <div class="member-attr-cell">
                                             <select name="fungsional[list_units][{{ $uIdx }}][members][{{ $mIdx }}][klasifikasi]" class="form-control form-control-sm attr-select" data-attr-key="klasifikasi" data-current-val="{{ $member['klasifikasi'] ?? '' }}" aria-label="Klasifikasi Jabatan"></select>
-                                        </div>
-                                        <div class="member-attr-cell">
-                                            <select name="fungsional[list_units][{{ $uIdx }}][members][{{ $mIdx }}][golongan]" class="form-control form-control-sm attr-select" data-attr-key="golongan" data-current-val="{{ $member['golongan'] ?? '' }}" aria-label="Golongan"></select>
-                                        </div>
-                                        <div class="member-attr-cell">
-                                            <select name="fungsional[list_units][{{ $uIdx }}][members][{{ $mIdx }}][pendidikan]" class="form-control form-control-sm attr-select" data-attr-key="pendidikan" data-current-val="{{ $member['pendidikan'] ?? '' }}" aria-label="Pendidikan"></select>
-                                        </div>
-                                        <div class="member-attr-cell">
-                                            <select name="fungsional[list_units][{{ $uIdx }}][members][{{ $mIdx }}][gender]" class="form-control form-control-sm attr-select" data-attr-key="gender" data-current-val="{{ $member['gender'] ?? '' }}" aria-label="Gender"></select>
                                         </div>
                                         <button type="button" class="btn-icon-del" data-remove-member title="Hapus personil"><i class="fa-solid fa-xmark"></i></button>
                                     </div>
@@ -1021,9 +906,6 @@
                                 <span>#</span>
                                 <span>Nama Lengkap &amp; Gelar</span>
                                 <span>Klasifikasi</span>
-                                <span>Golongan</span>
-                                <span>Pendidikan</span>
-                                <span>Gender</span>
                                 <span></span>
                             </div>
 
@@ -1034,15 +916,6 @@
                                         <input type="text" name="fungsional[terampil_unit][groups][{{ $gIdx }}][members][{{ $mIdx }}][name]" class="form-control form-control-sm person-name-input" value="{{ $member['name'] ?? '' }}" placeholder="Nama Lengkap &amp; Gelar" required>
                                         <div class="member-attr-cell">
                                             <select name="fungsional[terampil_unit][groups][{{ $gIdx }}][members][{{ $mIdx }}][klasifikasi]" class="form-control form-control-sm attr-select" data-attr-key="klasifikasi" data-current-val="{{ $member['klasifikasi'] ?? '' }}" aria-label="Klasifikasi Jabatan"></select>
-                                        </div>
-                                        <div class="member-attr-cell">
-                                            <select name="fungsional[terampil_unit][groups][{{ $gIdx }}][members][{{ $mIdx }}][golongan]" class="form-control form-control-sm attr-select" data-attr-key="golongan" data-current-val="{{ $member['golongan'] ?? '' }}" aria-label="Golongan"></select>
-                                        </div>
-                                        <div class="member-attr-cell">
-                                            <select name="fungsional[terampil_unit][groups][{{ $gIdx }}][members][{{ $mIdx }}][pendidikan]" class="form-control form-control-sm attr-select" data-attr-key="pendidikan" data-current-val="{{ $member['pendidikan'] ?? '' }}" aria-label="Pendidikan"></select>
-                                        </div>
-                                        <div class="member-attr-cell">
-                                            <select name="fungsional[terampil_unit][groups][{{ $gIdx }}][members][{{ $mIdx }}][gender]" class="form-control form-control-sm attr-select" data-attr-key="gender" data-current-val="{{ $member['gender'] ?? '' }}" aria-label="Gender"></select>
                                         </div>
                                         <button type="button" class="btn-icon-del" data-remove-member title="Hapus personil"><i class="fa-solid fa-xmark"></i></button>
                                     </div>
@@ -1122,9 +995,6 @@
                                         <span>#</span>
                                         <span>Nama Lengkap &amp; Gelar</span>
                                         <span>Klasifikasi</span>
-                                        <span>Golongan</span>
-                                        <span>Pendidikan</span>
-                                        <span>Gender</span>
                                         <span></span>
                                     </div>
 
@@ -1135,15 +1005,6 @@
                                                 <input type="text" name="umum[units][{{ $uIdx }}][groups][{{ $gIdx }}][members][{{ $mIdx }}][name]" class="form-control form-control-sm person-name-input" value="{{ $member['name'] ?? '' }}" placeholder="Nama Lengkap &amp; Gelar" required>
                                                 <div class="member-attr-cell">
                                                     <select name="umum[units][{{ $uIdx }}][groups][{{ $gIdx }}][members][{{ $mIdx }}][klasifikasi]" class="form-control form-control-sm attr-select" data-attr-key="klasifikasi" data-current-val="{{ $member['klasifikasi'] ?? '' }}" aria-label="Klasifikasi Jabatan"></select>
-                                                </div>
-                                                <div class="member-attr-cell">
-                                                    <select name="umum[units][{{ $uIdx }}][groups][{{ $gIdx }}][members][{{ $mIdx }}][golongan]" class="form-control form-control-sm attr-select" data-attr-key="golongan" data-current-val="{{ $member['golongan'] ?? '' }}" aria-label="Golongan"></select>
-                                                </div>
-                                                <div class="member-attr-cell">
-                                                    <select name="umum[units][{{ $uIdx }}][groups][{{ $gIdx }}][members][{{ $mIdx }}][pendidikan]" class="form-control form-control-sm attr-select" data-attr-key="pendidikan" data-current-val="{{ $member['pendidikan'] ?? '' }}" aria-label="Pendidikan"></select>
-                                                </div>
-                                                <div class="member-attr-cell">
-                                                    <select name="umum[units][{{ $uIdx }}][groups][{{ $gIdx }}][members][{{ $mIdx }}][gender]" class="form-control form-control-sm attr-select" data-attr-key="gender" data-current-val="{{ $member['gender'] ?? '' }}" aria-label="Gender"></select>
                                                 </div>
                                                 <button type="button" class="btn-icon-del" data-remove-member title="Hapus personil"><i class="fa-solid fa-xmark"></i></button>
                                             </div>
@@ -1168,13 +1029,11 @@
              TAB 5: TABEL REKAPITULASI (AUTO-CALCULATED)
              ============================================================ -->
         <div class="tab-panel {{ $activeTab === 'rekap' ? 'active' : '' }}" data-tab-panel="rekap">
-            <div class="live-rekap-grid" id="liveRekapMiniGrid"></div>
-
-            @foreach($rekapTablesData as $tIdx => $table)
+            @foreach(array_slice($rekapTablesData, 0, 1) as $tIdx => $table)
                 <div class="editor-card" data-rekap-table-idx="{{ $tIdx }}">
                     <div class="editor-card-header">
                         <div>
-                            <h2 class="editor-card-title">Tabel {{ $tIdx + 1 }}: {{ $table['title'] }}</h2>
+                            <h2 class="editor-card-title">Rekapitulasi: {{ $table['title'] }}</h2>
                             <p class="editor-card-desc">Angka terhitung otomatis dari personil pada tab 2, 3, dan 4. Ubah label kolom di bawah jika diperlukan.</p>
                         </div>
                     </div>
@@ -1287,17 +1146,16 @@
         }
 
         function updateMasterCounts() {
-            ['jabatan_pimpinan', 'jabatan_fungsional', 'jabatan_umum', 'klasifikasi', 'golongan', 'pendidikan', 'gender'].forEach(function (key) {
+            ['jabatan_pimpinan', 'jabatan_fungsional', 'jabatan_umum', 'klasifikasi'].forEach(function (key) {
                 var badge = document.querySelector('[data-master-count="' + key + '"]');
                 if (badge) {
                     var cnt = getMasterOptions(key).length;
-                    badge.textContent = key === 'gender' ? (cnt + ' pilihan (tetap)') : (cnt + ' pilihan');
+                    badge.textContent = cnt + ' pilihan';
                 }
             });
         }
 
         function addMasterOptionRow(key, value) {
-            if (key === 'gender') return false;
             var val = String(value || '').trim();
             if (!val) return false;
 
@@ -1363,13 +1221,10 @@
                 populateSelectElement(sel, getMasterOptions(jabScope), '-- Pilih Nama Jabatan --');
             });
 
-            ['klasifikasi', 'golongan', 'pendidikan', 'gender'].forEach(function (key) {
+            ['klasifikasi'].forEach(function (key) {
                 var opts = getMasterOptions(key);
                 var phMap = {
-                    klasifikasi: '-- Klasifikasi --',
-                    golongan: '-- Golongan --',
-                    pendidikan: '-- Pendidikan --',
-                    gender: '-- Gender --'
+                    klasifikasi: '-- Klasifikasi --'
                 };
                 root.querySelectorAll('.attr-select[data-attr-key="' + key + '"]').forEach(function (sel) {
                     populateSelectElement(sel, opts, phMap[key]);
@@ -1418,10 +1273,7 @@
                 if (!name) return;
                 people.push({
                     name: name,
-                    klasifikasi: (card.querySelector('[data-attr-key="klasifikasi"]') || {}).value || '',
-                    golongan: (card.querySelector('[data-attr-key="golongan"]') || {}).value || '',
-                    pendidikan: (card.querySelector('[data-attr-key="pendidikan"]') || {}).value || '',
-                    gender: (card.querySelector('[data-attr-key="gender"]') || {}).value || ''
+                    klasifikasi: (card.querySelector('[data-attr-key="klasifikasi"]') || {}).value || ''
                 });
             });
 
@@ -1431,10 +1283,7 @@
                 if (!name) return;
                 people.push({
                     name: name,
-                    klasifikasi: (row.querySelector('[data-attr-key="klasifikasi"]') || {}).value || '',
-                    golongan: (row.querySelector('[data-attr-key="golongan"]') || {}).value || '',
-                    pendidikan: (row.querySelector('[data-attr-key="pendidikan"]') || {}).value || '',
-                    gender: (row.querySelector('[data-attr-key="gender"]') || {}).value || ''
+                    klasifikasi: (row.querySelector('[data-attr-key="klasifikasi"]') || {}).value || ''
                 });
             });
 
@@ -1479,7 +1328,7 @@
 
             var incomplete = 0;
             people.forEach(function (p) {
-                if (!p.klasifikasi || !p.golongan || !p.pendidikan || !p.gender) {
+                if (!p.klasifikasi) {
                     incomplete++;
                 }
             });
@@ -1495,10 +1344,7 @@
             }
 
             var dims = [
-                { idx: 0, key: 'klasifikasi', title: 'Klasifikasi Jabatan', withPct: false },
-                { idx: 1, key: 'golongan', title: 'Golongan / Pangkat', withPct: false },
-                { idx: 2, key: 'pendidikan', title: 'Tingkat Pendidikan', withPct: false },
-                { idx: 3, key: 'gender', title: 'Gender', withPct: true }
+                { idx: 0, key: 'klasifikasi', title: 'Klasifikasi Jabatan', withPct: false }
             ];
 
             var miniGrid = document.getElementById('liveRekapMiniGrid');
@@ -1562,7 +1408,7 @@
                 var nameInp = row.querySelector('.person-name-input');
                 if (nameInp) nameInp.name = prefix + '[' + mIdx + '][name]';
 
-                ['klasifikasi', 'golongan', 'pendidikan', 'gender'].forEach(function (attr) {
+                ['klasifikasi'].forEach(function (attr) {
                     var sel = row.querySelector('[data-attr-key="' + attr + '"]');
                     if (sel) sel.name = prefix + '[' + mIdx + '][' + attr + ']';
                 });
@@ -1610,9 +1456,6 @@
                 '<span class="member-num-badge">1</span>' +
                 '<input type="text" class="form-control form-control-sm person-name-input" placeholder="Nama Lengkap &amp; Gelar" required>' +
                 '<div class="member-attr-cell"><select class="form-control form-control-sm attr-select" data-attr-key="klasifikasi" data-current-val="' + escHtml(defaultKlasifikasi || '') + '" aria-label="Klasifikasi Jabatan"></select></div>' +
-                '<div class="member-attr-cell"><select class="form-control form-control-sm attr-select" data-attr-key="golongan" data-current-val="" aria-label="Golongan"></select></div>' +
-                '<div class="member-attr-cell"><select class="form-control form-control-sm attr-select" data-attr-key="pendidikan" data-current-val="" aria-label="Pendidikan"></select></div>' +
-                '<div class="member-attr-cell"><select class="form-control form-control-sm attr-select" data-attr-key="gender" data-current-val="" aria-label="Gender"></select></div>' +
                 '<button type="button" class="btn-icon-del" data-remove-member title="Hapus personil"><i class="fa-solid fa-xmark"></i></button>';
             refreshAllSelects(row);
             return row;
@@ -1646,7 +1489,7 @@
                     '</div>' +
                 '</div>' +
                 '<div class="members-table-head">' +
-                    '<span>#</span><span>Nama Lengkap &amp; Gelar</span><span>Klasifikasi</span><span>Golongan</span><span>Pendidikan</span><span>Gender</span><span></span>' +
+                    '<span>#</span><span>Nama Lengkap &amp; Gelar</span><span>Klasifikasi</span><span></span>' +
                 '</div>' +
                 '<div class="members-stack" data-members-container></div>' +
                 '<div class="jabatan-group-foot">' +
