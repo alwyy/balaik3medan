@@ -530,6 +530,8 @@
 /* SHARED SUBPAGE DECORATION */
 .subpage-decor-wrapper {
     position: relative;
+    overflow: clip;
+    isolation: isolate;
 }
 
 .subpage-decor {

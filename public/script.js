@@ -934,4 +934,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
     initGsapSectionReveal();
 
+    /* ==========================================================================
+       11. FAQ ACCORDION (BERANDA)
+       ========================================================================== */
+    document.querySelectorAll(".faq-question").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const item = btn.closest(".faq-item");
+            if (!item) return;
+            const isOpen = item.classList.toggle("is-open");
+            btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+    });
+
 });
