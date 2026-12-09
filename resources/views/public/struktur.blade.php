@@ -461,6 +461,11 @@
     margin-bottom: 25px;
 }
 
+.tables-grid.single-table {
+    grid-template-columns: minmax(0, 720px);
+    justify-content: center;
+}
+
 .table-title {
     text-align: left;
     font-size: 17px;
@@ -830,7 +835,7 @@
          ========================================================================== -->
     <div class="data-wrapper" id="orgDataView">
 
-        <div class="tables-grid">
+        <div class="tables-grid {{ count($org['rekap_tables']) <= 1 ? 'single-table' : '' }}">
             @foreach($org['rekap_tables'] as $tIdx => $table)
             <div>
                 <h2 class="table-title">
