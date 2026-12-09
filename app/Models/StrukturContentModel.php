@@ -61,6 +61,7 @@ class StrukturContentModel extends JsonContentStore
         $defaults = self::defaults();
 
         $master = $data['master_options'] ?? [];
+        $data['master_options'] = [];
         foreach ($defaults['master_options'] as $key => $defaultList) {
             $raw = $master[$key] ?? $defaultList;
             $cleaned = array_values(array_unique(array_filter(
@@ -70,16 +71,6 @@ class StrukturContentModel extends JsonContentStore
             $data['master_options'][$key] = !empty($cleaned) ? $cleaned : $defaultList;
         }
 
-        // Gender bersifat tetap (2 pilihan: hanya dapat diedit labelnya, tidak ditambah/dihapus)
-        $genderDefaults = $defaults['master_options']['gender'];
-        $genderList = array_slice($data['master_options']['gender'], 0, 2);
-        foreach ($genderDefaults as $gIdx => $gDef) {
-            if (!isset($genderList[$gIdx]) || trim((string) $genderList[$gIdx]) === '') {
-                $genderList[$gIdx] = $gDef;
-            }
-        }
-        $data['master_options']['gender'] = array_values($genderList);
-
         $data['master_options']['jabatan'] = array_values(array_unique(array_merge(
             $data['master_options']['jabatan_pimpinan'],
             $data['master_options']['jabatan_fungsional'],
@@ -88,20 +79,27 @@ class StrukturContentModel extends JsonContentStore
 
         $memberLookup = self::defaultMemberAttributesIndex($defaults);
 
-        if (!isset($data['pimpinan']) || !is_array($data['pimpinan'])) {
-            $data['pimpinan'] = $defaults['pimpinan'];
-        } else {
-            $data['pimpinan'] = array_merge($defaults['pimpinan'], $data['pimpinan']);
-        }
-        $data['pimpinan']['badge'] = self::buildLeaderBadge('pimpinan', (string) ($data['pimpinan']['klasifikasi'] ?? ''));
+        $normalizeLeaderNode = static function ($node, array $fallback, string $roleType): array {
+            $merged = is_array($node) ? array_merge($fallback, $node) : $fallback;
+            $klasifikasi = trim((string) ($merged['klasifikasi'] ?? ''));
+
+            return [
+                'badge' => self::buildLeaderBadge($roleType, $klasifikasi),
+                'title' => trim((string) ($merged['title'] ?? '')),
+                'name' => trim((string) ($merged['name'] ?? '')),
+                'nip' => trim((string) ($merged['nip'] ?? '')),
+                'klasifikasi' => $klasifikasi,
+            ];
+        };
+
+        $data['pimpinan'] = $normalizeLeaderNode($data['pimpinan'] ?? null, $defaults['pimpinan'], 'pimpinan');
 
         foreach (['fungsional', 'umum'] as $wing) {
-            if (!isset($data[$wing]['leader']) || !is_array($data[$wing]['leader'])) {
-                $data[$wing]['leader'] = $defaults[$wing]['leader'];
-            } else {
-                $data[$wing]['leader'] = array_merge($defaults[$wing]['leader'], $data[$wing]['leader']);
-            }
-            $data[$wing]['leader']['badge'] = self::buildLeaderBadge($wing, (string) ($data[$wing]['leader']['klasifikasi'] ?? ''));
+            $data[$wing]['leader'] = $normalizeLeaderNode(
+                $data[$wing]['leader'] ?? null,
+                $defaults[$wing]['leader'],
+                $wing
+            );
         }
 
         $hydrateMembers = static function (array $item, array $fallbackAttrs = []) use ($memberLookup): array {
@@ -119,9 +117,6 @@ class StrukturContentModel extends JsonContentStore
                     $members[] = [
                         'name' => $name,
                         'klasifikasi' => trim((string) ($m['klasifikasi'] ?? ($known['klasifikasi'] ?? ($fallbackAttrs['klasifikasi'] ?? '')))),
-                        'golongan' => trim((string) ($m['golongan'] ?? ($known['golongan'] ?? ($fallbackAttrs['golongan'] ?? '')))),
-                        'pendidikan' => trim((string) ($m['pendidikan'] ?? ($known['pendidikan'] ?? ($fallbackAttrs['pendidikan'] ?? '')))),
-                        'gender' => trim((string) ($m['gender'] ?? ($known['gender'] ?? ($fallbackAttrs['gender'] ?? '')))),
                     ];
                 }
             } elseif (!empty($item['names']) && is_array($item['names'])) {
@@ -134,9 +129,6 @@ class StrukturContentModel extends JsonContentStore
                     $members[] = [
                         'name' => $name,
                         'klasifikasi' => trim((string) ($known['klasifikasi'] ?? ($fallbackAttrs['klasifikasi'] ?? ''))),
-                        'golongan' => trim((string) ($known['golongan'] ?? ($fallbackAttrs['golongan'] ?? ''))),
-                        'pendidikan' => trim((string) ($known['pendidikan'] ?? ($fallbackAttrs['pendidikan'] ?? ''))),
-                        'gender' => trim((string) ($known['gender'] ?? ($fallbackAttrs['gender'] ?? ''))),
                     ];
                 }
             }
@@ -222,9 +214,6 @@ class StrukturContentModel extends JsonContentStore
                 $all[] = [
                     'name' => $name,
                     'klasifikasi' => trim((string) ($node['klasifikasi'] ?? '')),
-                    'golongan' => trim((string) ($node['golongan'] ?? '')),
-                    'pendidikan' => trim((string) ($node['pendidikan'] ?? '')),
-                    'gender' => trim((string) ($node['gender'] ?? '')),
                 ];
             }
         }
@@ -259,7 +248,7 @@ class StrukturContentModel extends JsonContentStore
     }
 
     /**
-     * Hitung 4 tabel rekapitulasi secara otomatis dari daftar seluruh personil.
+     * Hitung tabel rekapitulasi secara otomatis dari daftar seluruh personil.
      */
     public static function buildRekapTables(array $data): array
     {
@@ -271,9 +260,6 @@ class StrukturContentModel extends JsonContentStore
 
         $dimensions = [
             0 => ['key' => 'klasifikasi', 'with_pct' => false],
-            1 => ['key' => 'golongan', 'with_pct' => false],
-            2 => ['key' => 'pendidikan', 'with_pct' => false],
-            3 => ['key' => 'gender', 'with_pct' => true],
         ];
 
         $tables = [];
@@ -364,19 +350,11 @@ class StrukturContentModel extends JsonContentStore
         return $index;
     }
 
-    private static function member(
-        string $name,
-        string $klasifikasi,
-        string $golongan,
-        string $pendidikan,
-        string $gender
-    ): array {
+    private static function member(string $name, string $klasifikasi): array
+    {
         return [
             'name' => $name,
             'klasifikasi' => $klasifikasi,
-            'golongan' => $golongan,
-            'pendidikan' => $pendidikan,
-            'gender' => $gender,
         ];
     }
 
@@ -388,38 +366,25 @@ class StrukturContentModel extends JsonContentStore
         $kFungLain = 'Fungsional Lainnya (Arsiparis, Prakom, Labkes, Keuangan, BMN)';
         $kPelaksana = 'Jabatan Pelaksana & Operasional';
 
-        $g4 = 'Golongan IV (Pembina IV/a)';
-        $g3 = 'Golongan III (Penata Tk I, Penata, Penata Muda)';
-        $g2 = 'Golongan II (Pengatur II/c)';
-        $gPppk = 'PPPK (Golongan IX, VII & Lainnya)';
-
-        $pS2 = 'Pasca Sarjana (S2) & Profesi Dokter';
-        $pS1 = 'Sarjana (S1 / D4)';
-        $pD3 = 'Diploma (D3)';
-        $pSlta = 'SLTA / Sederajat';
-
-        $laki = 'Laki-laki';
-        $perempuan = 'Perempuan';
-
         $mudaMembers = [
-            self::member('dr. Wayu Putri Wulandari', $kPenguji, $g3, $pS2, $perempuan),
-            self::member('Fadjar Budi Suhartono, S.K.M', $kPenguji, $g4, $pS2, $laki),
-            self::member('Agus Munandar, S.T', $kPenguji, $g3, $pS2, $laki),
-            self::member('Jufri Cardo Pasaribu, S.T', $kPenguji, $g3, $pS1, $laki),
-            self::member('Prihatmoko Saptinis H, M.K.M', $kPenguji, $g3, $pS2, $laki),
-            self::member('Irza Menka Deviliany K, S.T', $kPenguji, $g3, $pS1, $perempuan),
-            self::member('Shofia Rija Napitupulu, S.T', $kPenguji, $g3, $pS1, $perempuan),
-            self::member('dr. Olin Aditama, M.K.K', $kPenguji, $g3, $pS2, $perempuan),
+            self::member('dr. Wayu Putri Wulandari', $kPenguji),
+            self::member('Fadjar Budi Suhartono, S.K.M', $kPenguji),
+            self::member('Agus Munandar, S.T', $kPenguji),
+            self::member('Jufri Cardo Pasaribu, S.T', $kPenguji),
+            self::member('Prihatmoko Saptinis H, M.K.M', $kPenguji),
+            self::member('Irza Menka Deviliany K, S.T', $kPenguji),
+            self::member('Shofia Rija Napitupulu, S.T', $kPenguji),
+            self::member('dr. Olin Aditama, M.K.K', $kPenguji),
         ];
 
         $pertamaMembers = [
-            self::member('Sudana, S.K.M', $kPenguji, $g3, $pS1, $laki),
-            self::member('Aulia Fadhli Sani Lubis, S.T', $kPenguji, $g3, $pS1, $laki),
-            self::member('Astri Requita Br Tarigan, S.Si', $kPenguji, $g3, $pS1, $perempuan),
-            self::member('Desni J. Sihotang, S.K.M', $kPenguji, $g3, $pS1, $perempuan),
-            self::member('Agus Alfianto Sitinjak, SKM', $kPenguji, $g3, $pS1, $laki),
-            self::member('Jeremy Ocmiidia Eykel Putra', $kPenguji, $g3, $pS1, $laki),
-            self::member('Siagian, S.T.', $kPenguji, $g3, $pS1, $laki),
+            self::member('Sudana, S.K.M', $kPenguji),
+            self::member('Aulia Fadhli Sani Lubis, S.T', $kPenguji),
+            self::member('Astri Requita Br Tarigan, S.Si', $kPenguji),
+            self::member('Desni J. Sihotang, S.K.M', $kPenguji),
+            self::member('Agus Alfianto Sitinjak, SKM', $kPenguji),
+            self::member('Jeremy Ocmiidia Eykel Putra', $kPenguji),
+            self::member('Siagian, S.T.', $kPenguji),
         ];
 
         $jabatanPimpinan = [
@@ -463,22 +428,6 @@ class StrukturContentModel extends JsonContentStore
                     $kFungLain,
                     $kPelaksana,
                 ],
-                'golongan' => [
-                    $g4,
-                    $g3,
-                    $g2,
-                    $gPppk,
-                ],
-                'pendidikan' => [
-                    $pS2,
-                    $pS1,
-                    $pD3,
-                    $pSlta,
-                ],
-                'gender' => [
-                    $laki,
-                    $perempuan,
-                ],
             ],
             'header' => [
                 'title' => 'Struktur Organisasi Balai K3 Medan',
@@ -490,9 +439,6 @@ class StrukturContentModel extends JsonContentStore
                 'name' => 'dr. Santi Yuliandri, M.Kes',
                 'nip' => 'NIP. 19830702 200901 2 003',
                 'klasifikasi' => $kEselon3,
-                'golongan' => $g4,
-                'pendidikan' => $pS2,
-                'gender' => $perempuan,
             ],
             'fungsional' => [
                 'leader' => [
@@ -501,9 +447,6 @@ class StrukturContentModel extends JsonContentStore
                     'name' => 'Syaiful, S.Si, M.K.M',
                     'nip' => 'Penguji K3 Ahli Madya (Sub-Koordinator)',
                     'klasifikasi' => $kPenguji,
-                    'golongan' => $g4,
-                    'pendidikan' => $pS2,
-                    'gender' => $laki,
                 ],
                 'list_units' => [
                     [
@@ -524,29 +467,29 @@ class StrukturContentModel extends JsonContentStore
                             'role' => 'Teknisi Litkayasa Penyelia',
                             'names' => ['Abdul Rahman'],
                             'members' => [
-                                self::member('Abdul Rahman', $kPelaksana, $g2, $pSlta, $laki),
+                                self::member('Abdul Rahman', $kPelaksana),
                             ],
                         ],
                         [
                             'role' => 'Pranata Komputer Mahir',
                             'names' => ['Jernita Tambunan, A.Md'],
                             'members' => [
-                                self::member('Jernita Tambunan, A.Md', $kFungLain, $g3, $pD3, $perempuan),
+                                self::member('Jernita Tambunan, A.Md', $kFungLain),
                             ],
                         ],
                         [
                             'role' => 'Arsiparis Ahli Pertama',
                             'names' => ['Gunawan Wibisono, S.T', 'Muhammad Arif, S.T'],
                             'members' => [
-                                self::member('Gunawan Wibisono, S.T', $kFungLain, $g3, $pS1, $laki),
-                                self::member('Muhammad Arif, S.T', $kFungLain, $g3, $pS1, $laki),
+                                self::member('Gunawan Wibisono, S.T', $kFungLain),
+                                self::member('Muhammad Arif, S.T', $kFungLain),
                             ],
                         ],
                         [
                             'role' => 'Pranata Laboratorium Kesehatan Terampil',
                             'names' => ['Roida Pangaribuan, A.Md, A.K'],
                             'members' => [
-                                self::member('Roida Pangaribuan, A.Md, A.K', $kFungLain, $g2, $pD3, $perempuan),
+                                self::member('Roida Pangaribuan, A.Md, A.K', $kFungLain),
                             ],
                         ],
                     ],
@@ -559,9 +502,6 @@ class StrukturContentModel extends JsonContentStore
                     'name' => 'Muhammad Rizki Nasution, S.H',
                     'nip' => 'NIP. 19810412 201101 1 006',
                     'klasifikasi' => $kEselon4,
-                    'golongan' => $g4,
-                    'pendidikan' => $pS2,
-                    'gender' => $laki,
                 ],
                 'units' => [
                     [
@@ -571,21 +511,21 @@ class StrukturContentModel extends JsonContentStore
                                 'role' => 'Analis Pengelolaan Keuangan APBN Ahli Pertama',
                                 'names' => ['Miftakhul Zahra Shofrina, S.E'],
                                 'members' => [
-                                    self::member('Miftakhul Zahra Shofrina, S.E', $kFungLain, $g3, $pS1, $perempuan),
+                                    self::member('Miftakhul Zahra Shofrina, S.E', $kFungLain),
                                 ],
                             ],
                             [
                                 'role' => 'Penata Laksana Barang Terampil (BMN)',
                                 'names' => ['Friska Jenifer Manurung, A.Md'],
                                 'members' => [
-                                    self::member('Friska Jenifer Manurung, A.Md', $kFungLain, $g3, $pD3, $perempuan),
+                                    self::member('Friska Jenifer Manurung, A.Md', $kFungLain),
                                 ],
                             ],
                             [
                                 'role' => 'Pranata Keuangan APBN Terampil',
                                 'names' => ['Efrianti Br Purba, A.Md'],
                                 'members' => [
-                                    self::member('Efrianti Br Purba, A.Md', $kFungLain, $g3, $pD3, $perempuan),
+                                    self::member('Efrianti Br Purba, A.Md', $kFungLain),
                                 ],
                             ],
                         ],
@@ -597,14 +537,14 @@ class StrukturContentModel extends JsonContentStore
                                 'role' => 'Pengolah Data dan Informasi',
                                 'names' => ['Nur Khalilah, A.Md'],
                                 'members' => [
-                                    self::member('Nur Khalilah, A.Md', $kPelaksana, $g3, $pD3, $perempuan),
+                                    self::member('Nur Khalilah, A.Md', $kPelaksana),
                                 ],
                             ],
                             [
                                 'role' => 'Pengadministrasi Perkantoran',
                                 'names' => ['Syamsuddin'],
                                 'members' => [
-                                    self::member('Syamsuddin', $kPelaksana, $g2, $pSlta, $laki),
+                                    self::member('Syamsuddin', $kPelaksana),
                                 ],
                             ],
                             [
@@ -615,9 +555,9 @@ class StrukturContentModel extends JsonContentStore
                                     'Muhammad Abi Muzaki, S.Kom',
                                 ],
                                 'members' => [
-                                    self::member('Rizal Ofgani Purba, S.T', $kPelaksana, $gPppk, $pS1, $laki),
-                                    self::member('Ridwan Hermawan Syah, S.T', $kPelaksana, $gPppk, $pS1, $laki),
-                                    self::member('Muhammad Abi Muzaki, S.Kom', $kPelaksana, $gPppk, $pS1, $laki),
+                                    self::member('Rizal Ofgani Purba, S.T', $kPelaksana),
+                                    self::member('Ridwan Hermawan Syah, S.T', $kPelaksana),
+                                    self::member('Muhammad Abi Muzaki, S.Kom', $kPelaksana),
                                 ],
                             ],
                         ],
@@ -637,13 +577,13 @@ class StrukturContentModel extends JsonContentStore
                                     'Sri Juli Indiyati, S.K.M',
                                 ],
                                 'members' => [
-                                    self::member('Indria Primiaty, S.Si, M.M', $kPelaksana, $g3, $pS2, $perempuan),
-                                    self::member('Frida Simorangkir, S.K.M', $kPelaksana, $g3, $pS1, $perempuan),
-                                    self::member('Melva Septika, S.K.M', $kPelaksana, $gPppk, $pS1, $perempuan),
-                                    self::member('Tri Yudika, S.K.M', $kPelaksana, $gPppk, $pS1, $laki),
-                                    self::member('Royto Siagian, S.E', $kPelaksana, $gPppk, $pS1, $perempuan),
-                                    self::member('Irpan Subhan, S.K.M', $kPelaksana, $gPppk, $pS1, $laki),
-                                    self::member('Sri Juli Indiyati, S.K.M', $kPelaksana, $gPppk, $pS1, $perempuan),
+                                    self::member('Indria Primiaty, S.Si, M.M', $kPelaksana),
+                                    self::member('Frida Simorangkir, S.K.M', $kPelaksana),
+                                    self::member('Melva Septika, S.K.M', $kPelaksana),
+                                    self::member('Tri Yudika, S.K.M', $kPelaksana),
+                                    self::member('Royto Siagian, S.E', $kPelaksana),
+                                    self::member('Irpan Subhan, S.K.M', $kPelaksana),
+                                    self::member('Sri Juli Indiyati, S.K.M', $kPelaksana),
                                 ],
                             ],
                             [
@@ -653,8 +593,8 @@ class StrukturContentModel extends JsonContentStore
                                     'Hasmela Revi, M.Kes',
                                 ],
                                 'members' => [
-                                    self::member('Rina Agustin, S.Pd', $kPelaksana, $g3, $pS1, $perempuan),
-                                    self::member('Hasmela Revi, M.Kes', $kPelaksana, $g3, $pS2, $perempuan),
+                                    self::member('Rina Agustin, S.Pd', $kPelaksana),
+                                    self::member('Hasmela Revi, M.Kes', $kPelaksana),
                                 ],
                             ],
                             [
@@ -664,15 +604,15 @@ class StrukturContentModel extends JsonContentStore
                                     'Zeffry, S.T',
                                 ],
                                 'members' => [
-                                    self::member('Dimas Anggit B, S.T', $kPelaksana, $g3, $pS1, $laki),
-                                    self::member('Zeffry, S.T', $kPelaksana, $g3, $pS1, $laki),
+                                    self::member('Dimas Anggit B, S.T', $kPelaksana),
+                                    self::member('Zeffry, S.T', $kPelaksana),
                                 ],
                             ],
                             [
                                 'role' => 'Operator Layanan Operasional',
                                 'names' => ['Dedy Haryandy'],
                                 'members' => [
-                                    self::member('Dedy Haryandy', $kPelaksana, $g2, $pSlta, $laki),
+                                    self::member('Dedy Haryandy', $kPelaksana),
                                 ],
                             ],
                         ],
@@ -697,43 +637,6 @@ class StrukturContentModel extends JsonContentStore
                     ],
                     'total_label' => 'Total Pegawai & PPPK',
                     'total_value' => '43 orang',
-                ],
-                [
-                    'title' => 'Menurut Golongan / Pangkat',
-                    'col_label' => 'Pangkat / Golongan',
-                    'col_value' => 'Jumlah',
-                    'rows' => [
-                        ['label' => $g4, 'value' => '4 orang'],
-                        ['label' => $g3, 'value' => '27 orang'],
-                        ['label' => $g2, 'value' => '4 orang'],
-                        ['label' => $gPppk, 'value' => '8 orang'],
-                    ],
-                    'total_label' => 'Total Pegawai & PPPK',
-                    'total_value' => '43 orang',
-                ],
-                [
-                    'title' => 'Menurut Tingkat Pendidikan',
-                    'col_label' => 'Jenjang Pendidikan',
-                    'col_value' => 'Jumlah',
-                    'rows' => [
-                        ['label' => $pS2, 'value' => '10 orang'],
-                        ['label' => $pS1, 'value' => '25 orang'],
-                        ['label' => $pD3, 'value' => '5 orang'],
-                        ['label' => $pSlta, 'value' => '3 orang'],
-                    ],
-                    'total_label' => 'Total',
-                    'total_value' => '43 orang',
-                ],
-                [
-                    'title' => 'Komposisi Gender',
-                    'col_label' => 'Jenis Kelamin',
-                    'col_value' => 'Jumlah',
-                    'rows' => [
-                        ['label' => $laki, 'value' => '23 orang (53.5%)'],
-                        ['label' => $perempuan, 'value' => '20 orang (46.5%)'],
-                    ],
-                    'total_label' => 'Total',
-                    'total_value' => '43 orang (100%)',
                 ],
             ],
         ];
