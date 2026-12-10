@@ -13,7 +13,7 @@
         border: 1px solid var(--cms-border);
         border-radius: var(--cms-radius);
         overflow: hidden;
-        background: var(--cms-surface-alt);
+        background: var(--cms-surface);
         display: flex;
         flex-direction: column;
     }
@@ -33,7 +33,6 @@
         gap: 0.5rem;
         font-size: 0.75rem;
         color: var(--cms-text-muted);
-        background: var(--cms-surface);
         border-top: 1px solid var(--cms-border);
     }
 
@@ -80,21 +79,24 @@
 
     .province-code-pill {
         display: inline-block;
-        font-size: 0.73rem;
+        font-size: 0.72rem;
         font-weight: 600;
         text-transform: uppercase;
         color: var(--cms-navy);
         background: var(--cms-navy-soft);
-        padding: 4px 8px;
+        padding: 3px 8px;
         border-radius: 5px;
-        min-width: 72px;
+        min-width: 70px;
         text-align: center;
     }
 
-    .section-divider {
-        border: none;
-        border-top: 1px solid var(--cms-border);
-        margin: 1.25rem 0;
+    .misi-block {
+        padding: 1.1rem 0;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .misi-block:last-child {
+        padding-bottom: 0;
     }
 
     @media (max-width: 760px) {
@@ -122,22 +124,27 @@
                 <span>Dashboard</span>
             </a>
             <h1 class="page-title">Edit Beranda Utama</h1>
-            <p class="page-subtitle">Kelola konten yang tampil berurutan di halaman depan portal Balai K3 Medan.</p>
+            <p class="page-subtitle">Kelola konten yang tampil di halaman depan portal Balai K3 Medan.</p>
         </div>
 
         <div class="edit-actions-top">
             <a href="{{ route('home') }}" target="_blank" rel="noopener noreferrer" class="btn-secondary-cms">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                <span>Pratinjau Beranda</span>
+                <span>Pratinjau</span>
             </a>
 
             <form action="{{ route('admin.home.reset') }}" method="POST" onsubmit="return confirm('Kembalikan seluruh teks dan foto Beranda Utama ke pengaturan awal?');">
                 @csrf
                 <button type="submit" class="btn-danger-outline">
                     <i class="fa-solid fa-rotate-left"></i>
-                    <span>Reset Bawaan</span>
+                    <span>Reset</span>
                 </button>
             </form>
+
+            <button type="submit" form="homeEditForm" class="btn-primary-cms">
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span>Simpan Perubahan</span>
+            </button>
         </div>
     </div>
 
@@ -163,24 +170,12 @@
     @endif
 
     <div class="edit-tabs" role="tablist" aria-label="Bagian Beranda">
-        <button type="button" class="edit-tab-btn {{ $activeTab === 'hero' ? 'active' : '' }}" data-tab="hero">
-            <span>1. Hero &amp; Slider</span>
-        </button>
-        <button type="button" class="edit-tab-btn {{ $activeTab === 'layanan' ? 'active' : '' }}" data-tab="layanan">
-            <span>2. Kartu Layanan &amp; IG</span>
-        </button>
-        <button type="button" class="edit-tab-btn {{ $activeTab === 'profil' ? 'active' : '' }}" data-tab="profil">
-            <span>3. Profil Lembaga</span>
-        </button>
-        <button type="button" class="edit-tab-btn {{ $activeTab === 'visimisi' ? 'active' : '' }}" data-tab="visimisi">
-            <span>4. Visi &amp; Misi</span>
-        </button>
-        <button type="button" class="edit-tab-btn {{ $activeTab === 'wilayah' ? 'active' : '' }}" data-tab="wilayah">
-            <span>5. Wilayah Kerja</span>
-        </button>
-        <button type="button" class="edit-tab-btn {{ $activeTab === 'kontak' ? 'active' : '' }}" data-tab="kontak">
-            <span>6. Kontak &amp; Pengaduan</span>
-        </button>
+        <button type="button" class="edit-tab-btn {{ $activeTab === 'hero' ? 'active' : '' }}" data-tab="hero">Hero &amp; Slider</button>
+        <button type="button" class="edit-tab-btn {{ $activeTab === 'layanan' ? 'active' : '' }}" data-tab="layanan">Kartu Layanan &amp; IG</button>
+        <button type="button" class="edit-tab-btn {{ $activeTab === 'profil' ? 'active' : '' }}" data-tab="profil">Profil Lembaga</button>
+        <button type="button" class="edit-tab-btn {{ $activeTab === 'visimisi' ? 'active' : '' }}" data-tab="visimisi">Visi &amp; Misi</button>
+        <button type="button" class="edit-tab-btn {{ $activeTab === 'wilayah' ? 'active' : '' }}" data-tab="wilayah">Wilayah Kerja</button>
+        <button type="button" class="edit-tab-btn {{ $activeTab === 'kontak' ? 'active' : '' }}" data-tab="kontak">Kontak &amp; Pengaduan</button>
     </div>
 
     <form action="{{ route('admin.home.update') }}" method="POST" enctype="multipart/form-data" id="homeEditForm">
@@ -222,10 +217,8 @@
                 <hr class="section-divider">
 
                 <div class="form-grid-2">
-                    <div class="subcard-box">
-                        <div class="subcard-head">
-                            <span class="subcard-title">Tombol Aksi Utama</span>
-                        </div>
+                    <div>
+                        <h3 class="subsection-title">Tombol Aksi Utama</h3>
                         <div class="form-group">
                             <label for="primary_cta_text" class="form-label">Teks Tombol</label>
                             <input type="text" id="primary_cta_text" name="hero[primary_cta_text]" class="form-control" value="{{ old('hero.primary_cta_text', $home['hero']['primary_cta_text']) }}" required>
@@ -233,14 +226,12 @@
                         <div class="form-group">
                             <label for="primary_cta_url" class="form-label">Tujuan Link</label>
                             <input type="text" id="primary_cta_url" name="hero[primary_cta_url]" class="form-control" value="{{ old('hero.primary_cta_url', $home['hero']['primary_cta_url']) }}" required>
-                            <span class="form-hint">Contoh: <code>layanan</code> atau URL lengkap <code>https://...</code></span>
+                            <span class="form-hint">Contoh: <code>layanan</code> atau <code>https://...</code></span>
                         </div>
                     </div>
 
-                    <div class="subcard-box">
-                        <div class="subcard-head">
-                            <span class="subcard-title">Tombol Aksi Sekunder</span>
-                        </div>
+                    <div>
+                        <h3 class="subsection-title">Tombol Aksi Sekunder</h3>
                         <div class="form-group">
                             <label for="secondary_cta_text" class="form-label">Teks Tombol</label>
                             <input type="text" id="secondary_cta_text" name="hero[secondary_cta_text]" class="form-control" value="{{ old('hero.secondary_cta_text', $home['hero']['secondary_cta_text']) }}" required>
@@ -258,7 +249,7 @@
                 <div class="editor-card-header">
                     <div>
                         <h2 class="editor-card-title">Foto Slider Beranda</h2>
-                        <p class="editor-card-desc">Kelola foto latar yang berganti otomatis di bagian hero. Minimal 1 foto aktif.</p>
+                        <p class="editor-card-desc">Kelola foto latar yang berganti otomatis di bagian hero (minimal 1 foto aktif).</p>
                     </div>
                 </div>
 
@@ -288,17 +279,15 @@
             <div class="editor-card">
                 <div class="editor-card-header">
                     <div>
-                        <h2 class="editor-card-title">Dua Kartu Pintasan di Bawah Hero</h2>
+                        <h2 class="editor-card-title">Kartu Pintasan di Bawah Hero</h2>
                         <p class="editor-card-desc">Kartu sebelah kiri (Kegiatan Layanan) dan kanan (Capaian Kinerja).</p>
                     </div>
                 </div>
 
                 <div class="form-grid-2">
                     @foreach($home['service_cards'] as $cIdx => $card)
-                        <div class="subcard-box">
-                            <div class="subcard-head">
-                                <span class="subcard-title">Kartu {{ $cIdx + 1 }}</span>
-                            </div>
+                        <div>
+                            <h3 class="subsection-title">Kartu {{ $cIdx + 1 }}</h3>
                             <div class="form-group">
                                 <label class="form-label" for="sc_title_{{ $cIdx }}">Judul Kartu</label>
                                 <input type="text" id="sc_title_{{ $cIdx }}" name="service_cards[{{ $cIdx }}][title]" class="form-control" value="{{ old("service_cards.$cIdx.title", $card['title']) }}" required>
@@ -326,7 +315,7 @@
                 <div class="editor-card-header">
                     <div>
                         <h2 class="editor-card-title">Header Seksi Aktivitas Instagram</h2>
-                        <p class="editor-card-desc">Judul dan tombol ajakan ikuti di atas carousel postingan Instagram.</p>
+                        <p class="editor-card-desc">Judul dan tombol ajakan di atas carousel postingan Instagram.</p>
                     </div>
                 </div>
 
@@ -359,7 +348,7 @@
                 <div class="editor-card-header">
                     <div>
                         <h2 class="editor-card-title">Profil Lembaga</h2>
-                        <p class="editor-card-desc">Tampil di bawah carousel Instagram: foto di sisi kiri dan 3 paragraf profil di sisi kanan.</p>
+                        <p class="editor-card-desc">Foto di sisi kiri dan 3 paragraf profil lembaga di sisi kanan.</p>
                     </div>
                 </div>
 
@@ -407,7 +396,7 @@
                 <div class="editor-card-header">
                     <div>
                         <h2 class="editor-card-title">Visi &amp; Tiga Pilar Misi</h2>
-                        <p class="editor-card-desc">Banner kutipan Visi berada di atas, diikuti 3 kartu Pilar Misi (01, 02, 03) berjejer di bawahnya.</p>
+                        <p class="editor-card-desc">Banner kutipan Visi di bagian atas, diikuti 3 kartu Pilar Misi di bawahnya.</p>
                     </div>
                 </div>
 
@@ -427,16 +416,12 @@
                     <textarea id="vm_visi" name="visi_misi[visi]" class="form-control" required>{{ old('visi_misi.visi', $home['visi_misi']['visi']) }}</textarea>
                 </div>
 
-                <hr class="section-divider">
-
                 @foreach($home['visi_misi']['misi'] as $mIdx => $misi)
                     @php
                         $chipsDefault = implode(', ', $misi['chips'] ?? []);
                     @endphp
-                    <div class="subcard-box">
-                        <div class="subcard-head">
-                            <span class="subcard-title">Pilar Misi {{ sprintf('%02d', $mIdx + 1) }}</span>
-                        </div>
+                    <div class="misi-block">
+                        <h3 class="subsection-title">Pilar Misi {{ sprintf('%02d', $mIdx + 1) }}</h3>
                         <div class="form-grid-2">
                             <div class="form-group">
                                 <label class="form-label" for="misi_tag_{{ $mIdx }}">Label / Tag Atas</label>
@@ -466,7 +451,7 @@
                 <div class="editor-card-header">
                     <div>
                         <h2 class="editor-card-title">Wilayah Kerja 9 Provinsi</h2>
-                        <p class="editor-card-desc">Judul dan daftar provinsi di samping peta interaktif Sumatera pada beranda.</p>
+                        <p class="editor-card-desc">Judul dan daftar provinsi di samping peta Sumatera pada beranda.</p>
                     </div>
                 </div>
 

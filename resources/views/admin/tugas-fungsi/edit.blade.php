@@ -12,12 +12,6 @@
         background: var(--cms-surface-alt);
         display: block;
     }
-
-    .section-divider {
-        border: none;
-        border-top: 1px solid var(--cms-border);
-        margin: 1.25rem 0;
-    }
 </style>
 @endsection
 
@@ -33,21 +27,25 @@
                 <span>Dashboard</span>
             </a>
             <h1 class="page-title">Edit Tugas &amp; Fungsi</h1>
-            <p class="page-subtitle">Kelola uraian tugas pokok, fungsi operasional, serta dokumentasi halaman Tugas &amp; Fungsi.</p>
+            <p class="page-subtitle">Kelola uraian tugas pokok, fungsi operasional, serta dokumentasi halaman <code>/tugas-fungsi</code>.</p>
         </div>
 
         <div class="edit-actions-top">
             <a href="{{ route('tugas-fungsi') }}" target="_blank" rel="noopener noreferrer" class="btn-secondary-cms">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                <span>Pratinjau Halaman</span>
+                <span>Pratinjau</span>
             </a>
             <form action="{{ route('admin.tugas-fungsi.reset') }}" method="POST" onsubmit="return confirm('Kembalikan konten Tugas & Fungsi ke pengaturan awal?');">
                 @csrf
                 <button type="submit" class="btn-danger-outline">
                     <i class="fa-solid fa-rotate-left"></i>
-                    <span>Reset Bawaan</span>
+                    <span>Reset</span>
                 </button>
             </form>
+            <button type="submit" form="tugasFungsiForm" class="btn-primary-cms">
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span>Simpan Perubahan</span>
+            </button>
         </div>
     </div>
 
@@ -72,14 +70,14 @@
         </div>
     @endif
 
-    <form action="{{ route('admin.tugas-fungsi.update') }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('admin.tugas-fungsi.update') }}" method="POST" enctype="multipart/form-data" id="tugasFungsiForm">
         @csrf
         @method('PUT')
 
         <div class="editor-card">
             <div class="editor-card-header">
                 <div>
-                    <h2 class="editor-card-title">1. Judul Halaman &amp; Dasar Regulasi</h2>
+                    <h2 class="editor-card-title">Judul Halaman &amp; Dasar Regulasi</h2>
                     <p class="editor-card-desc">Tampil di bagian atas halaman <code>/tugas-fungsi</code>.</p>
                 </div>
             </div>
@@ -99,16 +97,14 @@
         <div class="editor-card">
             <div class="editor-card-header">
                 <div>
-                    <h2 class="editor-card-title">2. Tugas Pokok &amp; Fungsi Operasional</h2>
-                    <p class="editor-card-desc">Blok Tugas Pokok di atas dan Fungsi Operasional di bawahnya pada kolom kanan.</p>
+                    <h2 class="editor-card-title">Tugas Pokok &amp; Fungsi Operasional</h2>
+                    <p class="editor-card-desc">Uraian tugas pokok dan daftar fungsi operasional kelembagaan.</p>
                 </div>
             </div>
 
             <div class="form-grid-2">
-                <div class="subcard-box">
-                    <div class="subcard-head">
-                        <span class="subcard-title">Blok Tugas Pokok</span>
-                    </div>
+                <div>
+                    <h3 class="subsection-title">Tugas Pokok</h3>
                     <div class="form-group">
                         <label for="tugas_title" class="form-label">Judul Blok</label>
                         <input type="text" id="tugas_title" name="tugas[title]" class="form-control" value="{{ old('tugas.title', $tf['tugas']['title']) }}" required>
@@ -124,10 +120,8 @@
                     </div>
                 </div>
 
-                <div class="subcard-box">
-                    <div class="subcard-head">
-                        <span class="subcard-title">Blok Fungsi Operasional</span>
-                    </div>
+                <div>
+                    <h3 class="subsection-title">Fungsi Operasional</h3>
                     <div class="form-group">
                         <label for="fungsi_title" class="form-label">Judul Blok</label>
                         <input type="text" id="fungsi_title" name="fungsi[title]" class="form-control" value="{{ old('fungsi.title', $tf['fungsi']['title']) }}" required>
@@ -148,14 +142,14 @@
         <div class="editor-card">
             <div class="editor-card-header">
                 <div>
-                    <h2 class="editor-card-title">3. Foto Dokumentasi Samping</h2>
+                    <h2 class="editor-card-title">Foto Dokumentasi Samping</h2>
                     <p class="editor-card-desc">Dua foto vertikal di kolom kiri sebelah uraian Tugas Pokok &amp; Fungsi.</p>
                 </div>
             </div>
 
             <div class="form-grid-2">
                 @foreach($tf['gallery_images'] as $gIdx => $gPath)
-                    <div class="subcard-box">
+                    <div>
                         <img src="{{ $resolveImg($gPath) }}" alt="Foto dokumentasi {{ $gIdx + 1 }}" class="img-preview-box">
                         <label for="gallery_file_{{ $gIdx }}" class="form-label">
                             {{ $gIdx === 0 ? 'Foto Atas (Kolom Kiri)' : 'Foto Bawah (Kolom Kiri)' }}
@@ -170,8 +164,8 @@
         <div class="editor-card">
             <div class="editor-card-header">
                 <div>
-                    <h2 class="editor-card-title">4. Seksi Kegiatan dan Pelayanan K3</h2>
-                    <p class="editor-card-desc">Tiga kartu kegiatan berjejer beserta catatan penutup di bawah halaman.</p>
+                    <h2 class="editor-card-title">Seksi Kegiatan dan Pelayanan K3</h2>
+                    <p class="editor-card-desc">Tiga kartu kegiatan beserta catatan penutup di bawah halaman.</p>
                 </div>
             </div>
 
@@ -191,7 +185,7 @@
             <div class="form-grid-3">
                 @php $cardPositions = ['Kartu Kiri', 'Kartu Tengah', 'Kartu Kanan']; @endphp
                 @foreach($tf['bottom_section']['cards'] as $cIdx => $card)
-                    <div class="subcard-box">
+                    <div>
                         <img src="{{ $resolveImg($card['image']) }}" alt="{{ $card['title'] }}" class="img-preview-box">
                         <div class="form-group">
                             <label class="form-label" for="bcard_file_{{ $cIdx }}">{{ $cardPositions[$cIdx] ?? ('Kartu ' . ($cIdx + 1)) }} &mdash; Ganti Foto</label>

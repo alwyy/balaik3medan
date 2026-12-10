@@ -8,15 +8,29 @@
         border-radius: var(--cms-radius);
         padding: 1.5rem;
         text-align: center;
-        margin-top: 0.5rem;
+        margin-top: 0.75rem;
     }
 
     .pdf-frame {
         width: 100%;
-        height: 500px;
+        height: 480px;
         border: 1px solid var(--cms-border);
         border-radius: 6px;
         background: #ffffff;
+    }
+
+    .pasal-item {
+        padding: 1.05rem 0;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .pasal-item:first-child {
+        padding-top: 0;
+        border-top: none;
+    }
+
+    .pasal-item:last-child {
+        padding-bottom: 0;
     }
 </style>
 @endsection
@@ -72,11 +86,9 @@
 
     <div class="edit-tabs" role="tablist">
         <button type="button" class="edit-tab-btn {{ $activeTab === 'maklumat' ? 'active' : '' }}" data-tab="maklumat">
-            <i class="fa-regular fa-file-lines"></i>
             <span>Maklumat Pelayanan</span>
         </button>
         <button type="button" class="edit-tab-btn {{ $activeTab === 'standar' ? 'active' : '' }}" data-tab="standar">
-            <i class="fa-solid fa-scale-balanced"></i>
             <span>Standar Pelayanan</span>
         </button>
     </div>
@@ -114,32 +126,31 @@
                 </div>
 
                 @if($hasPdf)
-                    <div class="subcard-box" style="margin-top: 1rem;">
-                        <div class="subcard-head">
-                            <div>
-                                <span class="subcard-title">File PDF Aktif: {{ basename($maklumat['pdf_file']) }}</span>
-                                <div style="font-size: 0.76rem; color: var(--cms-text-muted); margin-top: 2px;">
-                                    Path: <code>{{ $maklumat['pdf_file'] }}</code>
-                                </div>
-                            </div>
-                            <div class="edit-actions-top">
-                                <a href="{{ $pdfUrl }}" target="_blank" rel="noopener noreferrer" class="btn-secondary-cms" style="padding: 0.36rem 0.75rem; font-size: 0.78rem;">
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                    <span>Buka PDF</span>
-                                </a>
-                                <button type="submit" form="deleteMaklumatPdfForm" class="btn-danger-outline" style="padding: 0.36rem 0.75rem; font-size: 0.78rem;" onclick="return confirm('Hapus file PDF Maklumat Pelayanan ini?');">
-                                    <i class="fa-regular fa-trash-can"></i>
-                                    <span>Hapus PDF</span>
-                                </button>
+                    <hr class="section-divider">
+                    <div class="subcard-head">
+                        <div>
+                            <span class="subcard-title">File PDF Aktif: {{ basename($maklumat['pdf_file']) }}</span>
+                            <div style="font-size: 0.76rem; color: var(--cms-text-muted); margin-top: 2px;">
+                                Path: <code>{{ $maklumat['pdf_file'] }}</code>
                             </div>
                         </div>
-
-                        <iframe src="{{ $pdfUrl }}#toolbar=1&view=FitH" title="Pratinjau PDF Maklumat Pelayanan" class="pdf-frame"></iframe>
+                        <div class="edit-actions-top">
+                            <a href="{{ $pdfUrl }}" target="_blank" rel="noopener noreferrer" class="btn-secondary-cms" style="padding: 0.36rem 0.75rem; font-size: 0.78rem;">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                <span>Buka PDF</span>
+                            </a>
+                            <button type="submit" form="deleteMaklumatPdfForm" class="btn-danger-outline" style="padding: 0.36rem 0.75rem; font-size: 0.78rem;" onclick="return confirm('Hapus file PDF Maklumat Pelayanan ini?');">
+                                <i class="fa-regular fa-trash-can"></i>
+                                <span>Hapus PDF</span>
+                            </button>
+                        </div>
                     </div>
+
+                    <iframe src="{{ $pdfUrl }}#toolbar=1&view=FitH" title="Pratinjau PDF Maklumat Pelayanan" class="pdf-frame"></iframe>
                 @else
                     <div class="empty-pdf-box">
-                        <i class="fa-regular fa-file-pdf" style="font-size: 1.5rem; color: var(--cms-navy); margin-bottom: 0.45rem;"></i>
-                        <div style="font-weight: 600; font-size: 0.88rem; color: var(--cms-text);">Belum ada file PDF yang diunggah</div>
+                        <i class="fa-regular fa-file-pdf" style="font-size: 1.4rem; color: var(--cms-navy); margin-bottom: 0.4rem;"></i>
+                        <div style="font-weight: 600; font-size: 0.87rem; color: var(--cms-text);">Belum ada file PDF yang diunggah</div>
                         <div style="font-size: 0.8rem; color: var(--cms-text-muted); margin-top: 2px;">
                             Pilih file PDF di atas lalu klik simpan untuk menampilkannya di halaman <code>/maklumat</code>.
                         </div>
@@ -171,7 +182,7 @@
             <div class="editor-card">
                 <div class="editor-card-header">
                     <div>
-                        <h2 class="editor-card-title">1. Header &amp; 4 Sorotan Utama</h2>
+                        <h2 class="editor-card-title">Header &amp; Sorotan Utama</h2>
                         <p class="editor-card-desc">Judul besar, subjudul, dan 4 kartu ringkas di bagian atas halaman <code>/standar</code>.</p>
                     </div>
                 </div>
@@ -185,12 +196,12 @@
                     <textarea id="st_subtitle" name="header[subtitle]" class="form-control" required>{{ old('header.subtitle', $standar['header']['subtitle']) }}</textarea>
                 </div>
 
+                <hr class="section-divider">
+
                 <div class="form-grid-2">
                     @foreach($standar['highlights'] as $hIdx => $hl)
-                        <div class="subcard-box">
-                            <div class="subcard-head">
-                                <span class="subcard-title">Kartu Sorotan {{ $hIdx + 1 }}</span>
-                            </div>
+                        <div>
+                            <h3 class="subsection-title">Kartu Sorotan {{ $hIdx + 1 }}</h3>
                             <div class="form-group">
                                 <label class="form-label" for="hl_t_{{ $hIdx }}">Judul</label>
                                 <input type="text" id="hl_t_{{ $hIdx }}" name="highlights[{{ $hIdx }}][title]" class="form-control" value="{{ old("highlights.$hIdx.title", $hl['title']) }}" required>
@@ -207,8 +218,8 @@
             <div class="editor-card">
                 <div class="editor-card-header">
                     <div>
-                        <h2 class="editor-card-title">2. Banner Fokus K3 &amp; Tautan JDIH</h2>
-                        <p class="editor-card-desc">Banner sorotan di tengah halaman dan kartu unduhan dokumen resmi JDIH di bawah daftar pasal.</p>
+                        <h2 class="editor-card-title">Banner Fokus K3 &amp; Tautan JDIH</h2>
+                        <p class="editor-card-desc">Banner sorotan di tengah halaman dan kartu unduhan dokumen resmi JDIH.</p>
                     </div>
                 </div>
 
@@ -227,35 +238,33 @@
                     <textarea id="fb_desc" name="featured_banner[description]" class="form-control" required>{{ old('featured_banner.description', $standar['featured_banner']['description']) }}</textarea>
                 </div>
 
-                <div class="subcard-box" style="margin-top: 1rem;">
-                    <div class="subcard-head">
-                        <span class="subcard-title">Kartu Unduh Dokumen JDIH</span>
-                    </div>
-                    <div class="form-grid-2">
-                        <div class="form-group">
-                            <label for="dl_title" class="form-label">Judul Kartu</label>
-                            <input type="text" id="dl_title" name="download_card[title]" class="form-control" value="{{ old('download_card.title', $standar['download_card']['title']) }}" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="dl_btn" class="form-label">Teks Tombol</label>
-                            <input type="text" id="dl_btn" name="download_card[button_text]" class="form-control" value="{{ old('download_card.button_text', $standar['download_card']['button_text']) }}" required>
-                        </div>
+                <hr class="section-divider">
+
+                <h3 class="subsection-title">Kartu Unduh Dokumen JDIH</h3>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="dl_title" class="form-label">Judul Kartu</label>
+                        <input type="text" id="dl_title" name="download_card[title]" class="form-control" value="{{ old('download_card.title', $standar['download_card']['title']) }}" required>
                     </div>
                     <div class="form-group">
-                        <label for="dl_desc" class="form-label">Deskripsi</label>
-                        <textarea id="dl_desc" name="download_card[description]" class="form-control" required>{{ old('download_card.description', $standar['download_card']['description']) }}</textarea>
+                        <label for="dl_btn" class="form-label">Teks Tombol</label>
+                        <input type="text" id="dl_btn" name="download_card[button_text]" class="form-control" value="{{ old('download_card.button_text', $standar['download_card']['button_text']) }}" required>
                     </div>
-                    <div class="form-group">
-                        <label for="dl_url" class="form-label">URL Dokumen Resmi</label>
-                        <input type="url" id="dl_url" name="download_card[button_url]" class="form-control" value="{{ old('download_card.button_url', $standar['download_card']['button_url']) }}" required>
-                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="dl_desc" class="form-label">Deskripsi</label>
+                    <textarea id="dl_desc" name="download_card[description]" class="form-control" required>{{ old('download_card.description', $standar['download_card']['description']) }}</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="dl_url" class="form-label">URL Dokumen Resmi</label>
+                    <input type="url" id="dl_url" name="download_card[button_url]" class="form-control" value="{{ old('download_card.button_url', $standar['download_card']['button_url']) }}" required>
                 </div>
             </div>
 
             <div class="editor-card">
                 <div class="editor-card-header">
                     <div>
-                        <h2 class="editor-card-title">3. Daftar Kartu Pasal ({{ count($standar['pasal_items']) }} Item)</h2>
+                        <h2 class="editor-card-title">Daftar Kartu Pasal ({{ count($standar['pasal_items']) }} Item)</h2>
                         <p class="editor-card-desc">Setiap kartu tampil di bawah filter kategori &amp; pencarian cepat di halaman Standar.</p>
                     </div>
                     <button type="button" class="btn-add-cms" id="addPasalBtn">
@@ -271,7 +280,7 @@
                 <div id="pasalItemsContainer">
                     @foreach($pasalItemsList as $pIdx => $pasal)
                         @php $pCat = old("pasal_items.$pIdx.category", $pasal['category'] ?? 'k3'); @endphp
-                        <div class="subcard-box" data-pasal-row>
+                        <div class="pasal-item" data-pasal-row>
                             <div class="subcard-head">
                                 <span class="subcard-title">Pasal #{{ $loop->iteration }} &mdash; {{ old("pasal_items.$pIdx.badge", $pasal['badge'] ?? '') }}</span>
                                 <button type="button" class="btn-sm-del" data-remove-pasal>Hapus</button>
@@ -365,7 +374,7 @@
             addBtn.addEventListener('click', function () {
                 var idx = nextIndex++;
                 var row = document.createElement('div');
-                row.className = 'subcard-box';
+                row.className = 'pasal-item';
                 row.setAttribute('data-pasal-row', '');
                 row.innerHTML =
                     '<div class="subcard-head"><span class="subcard-title">Pasal Baru</span>' +

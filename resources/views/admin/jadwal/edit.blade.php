@@ -35,15 +35,19 @@
         <div class="edit-actions-top">
             <a href="{{ route('jadwal') }}" target="_blank" rel="noopener noreferrer" class="btn-secondary-cms">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                <span>Pratinjau Halaman</span>
+                <span>Pratinjau</span>
             </a>
             <form action="{{ route('admin.jadwal.reset') }}" method="POST" onsubmit="return confirm('Kembalikan jadwal pelayanan ke pengaturan awal?');">
                 @csrf
                 <button type="submit" class="btn-danger-outline">
                     <i class="fa-solid fa-rotate-left"></i>
-                    <span>Reset Bawaan</span>
+                    <span>Reset</span>
                 </button>
             </form>
+            <button type="submit" form="jadwalEditForm" class="btn-primary-cms">
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span>Simpan Perubahan</span>
+            </button>
         </div>
     </div>
 
@@ -65,15 +69,15 @@
         </div>
     @endif
 
-    <form action="{{ route('admin.jadwal.update') }}" method="POST">
+    <form action="{{ route('admin.jadwal.update') }}" method="POST" id="jadwalEditForm">
         @csrf
         @method('PUT')
 
         <div class="editor-card">
             <div class="editor-card-header">
                 <div>
-                    <h2 class="editor-card-title">1. Kop &amp; Judul Kartu Jadwal</h2>
-                    <p class="editor-card-desc">Tampil tepat di bawah baris 3 logo instansi pada halaman jadwal.</p>
+                    <h2 class="editor-card-title">Kop &amp; Judul Kartu Jadwal</h2>
+                    <p class="editor-card-desc">Tampil di bawah baris logo instansi pada halaman jadwal.</p>
                 </div>
             </div>
             <div class="form-grid-2">
@@ -95,8 +99,8 @@
         <div class="editor-card">
             <div class="editor-card-header">
                 <div>
-                    <h2 class="editor-card-title">2. Jam Operasional Senin &ndash; Minggu</h2>
-                    <p class="editor-card-desc">Centang "Hari Libur" untuk menandai hari non-operasional dengan badge merah.</p>
+                    <h2 class="editor-card-title">Jam Operasional Senin &ndash; Minggu</h2>
+                    <p class="editor-card-desc">Centang "Hari Libur" untuk menandai hari non-operasional.</p>
                 </div>
             </div>
 
@@ -134,7 +138,7 @@
         <div class="editor-card">
             <div class="editor-card-header">
                 <div>
-                    <h2 class="editor-card-title">3. Footer Kartu Jadwal</h2>
+                    <h2 class="editor-card-title">Footer Kartu Jadwal</h2>
                     <p class="editor-card-desc">Tempat, tahun, dan keterangan penandatangan di bawah tabel.</p>
                 </div>
             </div>
