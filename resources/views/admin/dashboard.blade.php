@@ -2,340 +2,172 @@
 
 @section('extraHead')
 <style>
-    :root {
-        --tone-navy: #09377D;
-        --tone-navy-soft: #eef4fc;
-        --tone-sky: #0369a1;
-        --tone-sky-soft: #e0f2fe;
-        --tone-teal: #0f766e;
-        --tone-teal-soft: #ccfbf1;
-        --tone-amber: #b45309;
-        --tone-amber-soft: #fef3c7;
-    }
-
-    /* Unified Metric Strip with Clean Colored Top Accents */
-    .metrics-bar {
+    .stats-strip {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         background: var(--cms-surface);
         border: 1px solid var(--cms-border);
         border-radius: var(--cms-radius-lg);
-        box-shadow: var(--cms-shadow-card);
-        margin-bottom: 1.85rem;
+        margin-bottom: 1.5rem;
         overflow: hidden;
     }
 
-    .metric-cell {
-        padding: 1.1rem 1.3rem;
+    .stat-cell {
+        padding: 1.05rem 1.25rem;
         border-right: 1px solid var(--cms-border);
-        border-top: 3px solid var(--tone-navy);
+        text-decoration: none;
+        display: block;
+        transition: background-color 0.12s ease;
     }
 
-    .metric-cell.tone-sky { border-top-color: var(--tone-sky); }
-    .metric-cell.tone-amber { border-top-color: #d97706; }
-    .metric-cell.tone-teal { border-top-color: var(--tone-teal); }
+    .stat-cell:hover {
+        background: #fafbfc;
+    }
 
-    .metric-cell:last-child {
+    .stat-cell:last-child {
         border-right: none;
     }
 
-    .metric-label {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 0.77rem;
-        font-weight: 600;
+    .stat-label {
+        font-size: 0.76rem;
+        font-weight: 500;
         color: var(--cms-text-muted);
-        margin-bottom: 0.28rem;
+        margin-bottom: 0.25rem;
     }
 
-    .metric-label i {
-        font-size: 0.78rem;
-        color: var(--tone-navy);
-    }
-
-    .metric-cell.tone-sky .metric-label i { color: var(--tone-sky); }
-    .metric-cell.tone-amber .metric-label i { color: var(--tone-amber); }
-    .metric-cell.tone-teal .metric-label i { color: var(--tone-teal); }
-
-    .metric-value {
+    .stat-value {
         font-family: var(--cms-font-display);
-        font-size: 1.6rem;
+        font-size: 1.55rem;
         font-weight: 700;
         color: var(--cms-text);
         line-height: 1.15;
         letter-spacing: -0.02em;
     }
 
-    .metric-note {
+    .stat-note {
         font-size: 0.74rem;
-        color: var(--cms-text-muted);
-        margin-top: 0.28rem;
+        color: #94a3b8;
+        margin-top: 0.25rem;
     }
 
-    /* Section Headings */
-    .module-section {
-        margin-bottom: 1.85rem;
-    }
-
-    .module-section:last-child {
-        margin-bottom: 0;
-    }
-
-    .module-section-head {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 0.85rem;
-    }
-
-    .section-num-badge {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 22px;
-        height: 22px;
-        border-radius: 6px;
-        background: var(--tone-navy);
-        color: #ffffff;
-        font-family: var(--cms-font-display);
-        font-size: 0.72rem;
-        font-weight: 700;
-    }
-
-    .module-section.sec-sky .section-num-badge { background: var(--tone-sky); }
-    .module-section.sec-teal .section-num-badge { background: var(--tone-teal); }
-
-    .module-section-title {
-        font-family: var(--cms-font-display);
-        font-size: 0.86rem;
-        font-weight: 700;
-        color: var(--cms-text);
-        letter-spacing: -0.01em;
-    }
-
-    /* Card Grids */
-    .cards-grid-3 {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1rem;
-    }
-
-    .cards-grid-2 {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
-    }
-
-    /* Structured Cards with Compact Inline Icon & Restrained Color Accent */
-    .page-card {
+    .dir-card {
         background: var(--cms-surface);
         border: 1px solid var(--cms-border);
-        border-top: 3px solid var(--tone-navy);
         border-radius: var(--cms-radius-lg);
-        box-shadow: var(--cms-shadow-card);
+        overflow: hidden;
+    }
+
+    .dir-card-head {
+        padding: 1.05rem 1.35rem;
+        border-bottom: 1px solid var(--cms-border);
         display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-    }
-
-    .module-section.sec-sky .page-card { border-top-color: var(--tone-sky); }
-    .module-section.sec-teal .page-card { border-top-color: var(--tone-teal); }
-    .page-card.card-amber { border-top-color: #d97706 !important; }
-
-    .page-card:hover {
-        border-color: var(--cms-border-strong);
-        box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.09);
-        transform: translateY(-1px);
-    }
-
-    .page-card-body {
-        padding: 1.15rem 1.25rem 1rem;
-    }
-
-    .page-card-head {
-        display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 0.65rem;
-        margin-bottom: 0.55rem;
+        gap: 0.75rem;
     }
 
-    .page-card-title-wrap {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        min-width: 0;
-    }
-
-    .card-inline-icon {
-        color: var(--tone-navy);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.94rem;
-        width: 18px;
-        flex-shrink: 0;
-    }
-
-    .module-section.sec-sky .card-inline-icon {
-        color: var(--tone-sky);
-    }
-
-    .module-section.sec-teal .card-inline-icon {
-        color: var(--tone-teal);
-    }
-
-    .page-card.card-amber .card-inline-icon {
-        color: var(--tone-amber);
-    }
-
-    .page-card-title {
+    .dir-card-title {
         font-family: var(--cms-font-display);
         font-size: 0.96rem;
         font-weight: 700;
         color: var(--cms-text);
-        letter-spacing: -0.01em;
-        line-height: 1.25;
     }
 
-    .page-card-count {
-        font-size: 0.72rem;
+    .dir-card-sub {
+        font-size: 0.8rem;
+        color: var(--cms-text-muted);
+    }
+
+    .dir-mod-cell {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .dir-mod-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 7px;
+        background: #f1f5f9;
+        color: var(--cms-navy);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.84rem;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+
+    .dir-mod-name {
         font-weight: 600;
+        color: var(--cms-text);
+        font-size: 0.87rem;
+        line-height: 1.3;
+    }
+
+    .dir-mod-desc {
+        font-size: 0.78rem;
+        color: var(--cms-text-muted);
+        margin-top: 2px;
+    }
+
+    .dir-cat-label {
+        display: inline-block;
+        font-size: 0.74rem;
+        font-weight: 500;
+        color: var(--cms-text-body);
+        background: #f1f5f9;
         padding: 2px 8px;
         border-radius: 5px;
-        background: var(--tone-navy-soft);
-        color: var(--tone-navy);
         white-space: nowrap;
-        flex-shrink: 0;
     }
 
-    .module-section.sec-sky .page-card-count {
-        background: var(--tone-sky-soft);
-        color: var(--tone-sky);
-    }
-
-    .module-section.sec-teal .page-card-count {
-        background: var(--tone-teal-soft);
-        color: var(--tone-teal);
-    }
-
-    .page-card.card-amber .page-card-count {
-        background: var(--tone-amber-soft);
-        color: var(--tone-amber);
-    }
-
-    .page-card-desc {
-        font-size: 0.81rem;
+    .dir-meta-text {
+        font-size: 0.8rem;
         color: var(--cms-text-muted);
-        line-height: 1.5;
+        white-space: nowrap;
     }
 
-    .page-card-sections {
-        margin-top: 0.85rem;
-        padding-top: 0.72rem;
-        border-top: 1px dashed var(--cms-border);
-        font-size: 0.77rem;
-        line-height: 1.7;
-        color: var(--cms-text-muted);
-    }
-
-    .page-card-sections .sec-label {
-        font-weight: 600;
-        color: var(--cms-text-body);
-        margin-right: 4px;
-    }
-
-    .page-card-sections a {
-        color: var(--tone-navy);
-        text-decoration: none;
-        font-weight: 500;
-    }
-
-    .module-section.sec-sky .page-card-sections a { color: var(--tone-sky); }
-    .module-section.sec-teal .page-card-sections a { color: var(--tone-teal); }
-    .page-card.card-amber .page-card-sections a { color: var(--tone-amber); }
-
-    .page-card-sections a:hover {
-        text-decoration: underline;
-    }
-
-    .page-card-foot {
-        padding: 0.72rem 1.25rem;
-        border-top: 1px solid var(--cms-border);
-        background: var(--cms-surface-alt);
-        border-radius: 0 0 var(--cms-radius-lg) var(--cms-radius-lg);
+    .dir-actions {
         display: flex;
         align-items: center;
         justify-content: flex-end;
+        gap: 0.45rem;
     }
 
-    .card-manage-link {
+    .btn-icon-link {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        padding: 0.36rem 0.78rem;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
         border-radius: 6px;
-        border: 1px solid var(--cms-border-strong);
-        background: var(--cms-surface);
-        font-size: 0.79rem;
-        font-weight: 600;
-        color: var(--tone-navy);
+        border: 1px solid var(--cms-border);
+        background: #ffffff;
+        color: var(--cms-text-muted);
         text-decoration: none;
-        transition: all 0.14s ease;
+        font-size: 0.76rem;
+        transition: color 0.12s ease, border-color 0.12s ease;
     }
 
-    .module-section.sec-sky .card-manage-link { color: var(--tone-sky); }
-    .module-section.sec-teal .card-manage-link { color: var(--tone-teal); }
-    .page-card.card-amber .card-manage-link { color: var(--tone-amber); }
-
-    .card-manage-link:hover {
-        background: var(--tone-navy);
-        border-color: var(--tone-navy);
-        color: #ffffff;
-    }
-
-    .module-section.sec-sky .card-manage-link:hover {
-        background: var(--tone-sky);
-        border-color: var(--tone-sky);
-        color: #ffffff;
-    }
-
-    .module-section.sec-teal .card-manage-link:hover {
-        background: var(--tone-teal);
-        border-color: var(--tone-teal);
-        color: #ffffff;
-    }
-
-    .page-card.card-amber .card-manage-link:hover {
-        background: var(--tone-amber);
-        border-color: var(--tone-amber);
-        color: #ffffff;
-    }
-
-    @media (max-width: 1060px) {
-        .cards-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .btn-icon-link:hover {
+        color: var(--cms-navy);
+        border-color: var(--cms-border-strong);
     }
 
     @media (max-width: 820px) {
-        .metrics-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .metric-cell:nth-child(2) { border-right: none; }
-        .metric-cell:nth-child(1),
-        .metric-cell:nth-child(2) { border-bottom: 1px solid var(--cms-border); }
+        .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .stat-cell:nth-child(2) { border-right: none; }
+        .stat-cell:nth-child(1),
+        .stat-cell:nth-child(2) { border-bottom: 1px solid var(--cms-border); }
     }
 
-    @media (max-width: 680px) {
-        .metrics-bar,
-        .cards-grid-3,
-        .cards-grid-2 {
-            grid-template-columns: 1fr;
-        }
-        .metric-cell {
-            border-right: none;
-            border-bottom: 1px solid var(--cms-border);
-        }
-        .metric-cell:last-child { border-bottom: none; }
+    @media (max-width: 640px) {
+        .stats-strip { grid-template-columns: 1fr; }
+        .stat-cell { border-right: none; border-bottom: 1px solid var(--cms-border); }
+        .stat-cell:last-child { border-bottom: none; }
+        .col-hide-sm { display: none; }
     }
 </style>
 @endsection
@@ -344,278 +176,171 @@
     <div class="edit-topbar">
         <div>
             <h1 class="page-title">Selamat Datang, {{ auth()->user()->name }}</h1>
-            <p class="page-subtitle">Pilih halaman atau bagian konten di bawah ini untuk langsung melakukan pembaruan.</p>
+            <p class="page-subtitle">Ringkasan konten dan akses cepat pengelolaan portal Balai K3 Medan.</p>
         </div>
 
         <div class="edit-actions-top">
-            <a href="{{ route('admin.capaian-kinerja.index') }}" class="btn-primary-cms">
-                <i class="fa-regular fa-pen-to-square"></i>
-                <span>Edit Capaian Kerja</span>
+            <a href="{{ route('admin.galeri.create') }}" class="btn-secondary-cms">
+                <i class="fa-solid fa-plus"></i>
+                <span>Tambah Galeri</span>
+            </a>
+            <a href="{{ route('admin.jenis-layanan.create') }}" class="btn-primary-cms">
+                <i class="fa-solid fa-plus"></i>
+                <span>Tambah Layanan</span>
             </a>
         </div>
     </div>
 
-    <!-- UNIFIED METRIC STRIP -->
-    <div class="metrics-bar" aria-label="Statistik Konten Portal">
-        <div class="metric-cell">
-            <div class="metric-label">
-                <i class="fa-solid fa-users"></i>
-                <span>Personil Terdaftar</span>
-            </div>
-            <div class="metric-value">{{ $stats['personil'] ?? 0 }}</div>
-            <div class="metric-note">Pimpinan, fungsional &amp; umum</div>
-        </div>
-        <div class="metric-cell tone-sky">
-            <div class="metric-label">
-                <i class="fa-solid fa-flask"></i>
-                <span>Jenis Layanan K3</span>
-            </div>
-            <div class="metric-value">{{ $stats['layanan'] ?? 0 }}</div>
-            <div class="metric-note">Katalog layanan pengujian</div>
-        </div>
-        <div class="metric-cell tone-amber">
-            <div class="metric-label">
-                <i class="fa-regular fa-images"></i>
-                <span>Galeri Kegiatan</span>
-            </div>
-            <div class="metric-value">{{ $stats['galeri'] ?? 0 }}</div>
-            <div class="metric-note">Dokumentasi tayang</div>
-        </div>
-        <div class="metric-cell tone-teal">
-            <div class="metric-label">
-                <i class="fa-solid fa-chart-column"></i>
-                <span>Laporan Kinerja</span>
-            </div>
-            <div class="metric-value">{{ $stats['laporan'] ?? 0 }}</div>
-            <div class="metric-note">{{ $stats['laporan_bulanan'] ?? 0 }} bulanan, {{ $stats['laporan_tahunan'] ?? 0 }} tahunan</div>
-        </div>
+    <div class="stats-strip" aria-label="Ringkasan Konten">
+        <a href="{{ route('admin.struktur.edit', ['tab' => 'fungsional']) }}" class="stat-cell">
+            <div class="stat-label">Personil Struktur</div>
+            <div class="stat-value">{{ $stats['personil'] ?? 0 }}</div>
+            <div class="stat-note">Pimpinan, fungsional &amp; umum</div>
+        </a>
+        <a href="{{ route('admin.jenis-layanan.index') }}" class="stat-cell">
+            <div class="stat-label">Jenis Layanan K3</div>
+            <div class="stat-value">{{ $stats['layanan'] ?? 0 }}</div>
+            <div class="stat-note">Layanan pengujian aktif</div>
+        </a>
+        <a href="{{ route('admin.galeri.index') }}" class="stat-cell">
+            <div class="stat-label">Galeri Kegiatan</div>
+            <div class="stat-value">{{ $stats['galeri'] ?? 0 }}</div>
+            <div class="stat-note">Dokumentasi terpublikasi</div>
+        </a>
+        <a href="{{ route('admin.capaian-kinerja.index') }}" class="stat-cell">
+            <div class="stat-label">Laporan Kinerja</div>
+            <div class="stat-value">{{ $stats['laporan'] ?? 0 }}</div>
+            <div class="stat-note">{{ $stats['laporan_bulanan'] ?? 0 }} bulanan &middot; {{ $stats['laporan_tahunan'] ?? 0 }} tahunan</div>
+        </a>
     </div>
 
-    <!-- SECTION 1: BERANDA & PROFIL -->
-    <section class="module-section">
-        <div class="module-section-head">
-            <span class="section-num-badge">1</span>
-            <h2 class="module-section-title">Beranda &amp; Profil Kelembagaan</h2>
+    @php
+        $modules = [
+            [
+                'icon' => 'fa-regular fa-image',
+                'name' => 'Beranda Utama',
+                'desc' => 'Hero, slider foto, kartu layanan, profil lembaga, visi misi, wilayah kerja, dan kontak.',
+                'category' => 'Halaman Utama',
+                'meta' => ($stats['slides'] ?? 0) . ' slide aktif',
+                'edit_url' => route('admin.home.edit'),
+                'public_url' => route('home'),
+            ],
+            [
+                'icon' => 'fa-solid fa-list-check',
+                'name' => 'Tugas & Fungsi',
+                'desc' => 'Dasar regulasi, poin tugas pokok, fungsi operasional, dan dokumentasi kegiatan.',
+                'category' => 'Kelembagaan',
+                'meta' => 'Profil & regulasi',
+                'edit_url' => route('admin.tugas-fungsi.edit'),
+                'public_url' => route('tugas-fungsi'),
+            ],
+            [
+                'icon' => 'fa-solid fa-sitemap',
+                'name' => 'Struktur Organisasi',
+                'desc' => 'Master jabatan, pimpinan, personil fungsional & subbagian umum, dan rekap otomatis.',
+                'category' => 'Kelembagaan',
+                'meta' => ($stats['personil'] ?? 0) . ' personil',
+                'edit_url' => route('admin.struktur.edit'),
+                'public_url' => route('struktur'),
+            ],
+            [
+                'icon' => 'fa-regular fa-file-lines',
+                'name' => 'Maklumat & Standar Pelayanan',
+                'desc' => 'Dokumen PDF maklumat pelayanan dan daftar ringkasan pasal standar pelayanan.',
+                'category' => 'Pelayanan',
+                'meta' => (!empty($stats['has_pdf']) ? 'PDF' : 'Tanpa PDF') . ' · ' . ($stats['pasal'] ?? 0) . ' pasal',
+                'edit_url' => route('admin.maklumat-standar.edit'),
+                'public_url' => route('standar'),
+            ],
+            [
+                'icon' => 'fa-regular fa-clock',
+                'name' => 'Jam Pelayanan',
+                'desc' => 'Jadwal operasional Senin hingga Minggu, status hari libur, dan penandatangan.',
+                'category' => 'Pelayanan',
+                'meta' => '7 hari',
+                'edit_url' => route('admin.jadwal.edit'),
+                'public_url' => route('jadwal'),
+            ],
+            [
+                'icon' => 'fa-solid fa-flask',
+                'name' => 'Jenis Layanan K3',
+                'desc' => 'Katalog layanan pengujian & pembinaan, parameter uji, dan nomor WhatsApp resmi.',
+                'category' => 'Pelayanan',
+                'meta' => ($stats['layanan'] ?? 0) . ' layanan',
+                'edit_url' => route('admin.jenis-layanan.index'),
+                'public_url' => route('jenis'),
+            ],
+            [
+                'icon' => 'fa-regular fa-images',
+                'name' => 'Galeri Kegiatan & Aktivitas IG',
+                'desc' => 'Foto kegiatan Balai K3 Medan untuk halaman galeri dan carousel beranda.',
+                'category' => 'Publikasi',
+                'meta' => ($stats['galeri'] ?? 0) . ' foto',
+                'edit_url' => route('admin.galeri.index'),
+                'public_url' => route('galeri'),
+            ],
+            [
+                'icon' => 'fa-solid fa-chart-column',
+                'name' => 'Capaian Kinerja & Mitra',
+                'desc' => 'Laporan realisasi PNBP bulanan/tahunan, sasaran strategis, peserta, dan mitra.',
+                'category' => 'Kinerja',
+                'meta' => ($stats['laporan'] ?? 0) . ' laporan',
+                'edit_url' => route('admin.capaian-kinerja.index'),
+                'public_url' => route('capaian-kinerja'),
+            ],
+        ];
+    @endphp
+
+    <div class="dir-card">
+        <div class="dir-card-head">
+            <div>
+                <h2 class="dir-card-title">Daftar Halaman &amp; Konten</h2>
+                <p class="dir-card-sub">Pilih halaman yang ingin diperbarui atau buka pratinjau situs publik.</p>
+            </div>
         </div>
 
-        <div class="cards-grid-3">
-            <article class="page-card">
-                <div class="page-card-body">
-                    <div class="page-card-head">
-                        <div class="page-card-title-wrap">
-                            <span class="card-inline-icon"><i class="fa-regular fa-window-maximize"></i></span>
-                            <h3 class="page-card-title">Beranda Utama</h3>
-                        </div>
-                        <span class="page-card-count">{{ $stats['slides'] ?? 0 }} slide</span>
-                    </div>
-                    <p class="page-card-desc">Kelola seluruh blok konten yang tampil di halaman depan portal.</p>
-                    <div class="page-card-sections">
-                        <span class="sec-label">Bagian:</span>
-                        <a href="{{ route('admin.home.edit', ['tab' => 'hero']) }}">Hero &amp; Slider</a> &middot;
-                        <a href="{{ route('admin.home.edit', ['tab' => 'layanan']) }}">Kartu Layanan</a> &middot;
-                        <a href="{{ route('admin.home.edit', ['tab' => 'profil']) }}">Profil</a> &middot;
-                        <a href="{{ route('admin.home.edit', ['tab' => 'visimisi']) }}">Visi &amp; Misi</a> &middot;
-                        <a href="{{ route('admin.home.edit', ['tab' => 'wilayah']) }}">Wilayah</a> &middot;
-                        <a href="{{ route('admin.home.edit', ['tab' => 'kontak']) }}">Kontak</a>
-                    </div>
-                </div>
-                <div class="page-card-foot">
-                    <a href="{{ route('admin.home.edit') }}" class="card-manage-link">
-                        <span>Kelola Beranda</span>
-                        <i class="fa-solid fa-arrow-right" style="font-size: 0.72rem;"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="page-card">
-                <div class="page-card-body">
-                    <div class="page-card-head">
-                        <div class="page-card-title-wrap">
-                            <span class="card-inline-icon"><i class="fa-solid fa-list-check"></i></span>
-                            <h3 class="page-card-title">Tugas &amp; Fungsi</h3>
-                        </div>
-                        <span class="page-card-count">Profil</span>
-                    </div>
-                    <p class="page-card-desc">Ubah dasar regulasi, daftar tugas pokok, fungsi operasional, serta foto dokumentasi kegiatan K3.</p>
-                    <div class="page-card-sections">
-                        <span class="sec-label">Bagian:</span>
-                        Judul &amp; Regulasi &middot; Tugas Pokok &amp; Fungsi &middot; 2 Foto Samping &middot; 3 Kartu Kegiatan
-                    </div>
-                </div>
-                <div class="page-card-foot">
-                    <a href="{{ route('admin.tugas-fungsi.edit') }}" class="card-manage-link">
-                        <span>Kelola Tugas &amp; Fungsi</span>
-                        <i class="fa-solid fa-arrow-right" style="font-size: 0.72rem;"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="page-card">
-                <div class="page-card-body">
-                    <div class="page-card-head">
-                        <div class="page-card-title-wrap">
-                            <span class="card-inline-icon"><i class="fa-solid fa-sitemap"></i></span>
-                            <h3 class="page-card-title">Struktur Organisasi</h3>
-                        </div>
-                        <span class="page-card-count">{{ $stats['personil'] ?? 0 }} personil</span>
-                    </div>
-                    <p class="page-card-desc">Atur data pimpinan, personil unit kerja, dan lihat rekapitulasi yang dihitung otomatis.</p>
-                    <div class="page-card-sections">
-                        <span class="sec-label">Bagian:</span>
-                        <a href="{{ route('admin.struktur.edit', ['tab' => 'pilihan']) }}">Master Pilihan</a> &middot;
-                        <a href="{{ route('admin.struktur.edit', ['tab' => 'pimpinan']) }}">Pimpinan</a> &middot;
-                        <a href="{{ route('admin.struktur.edit', ['tab' => 'fungsional']) }}">Fungsional</a> &middot;
-                        <a href="{{ route('admin.struktur.edit', ['tab' => 'umum']) }}">Subbagian Umum</a> &middot;
-                        <a href="{{ route('admin.struktur.edit', ['tab' => 'rekap']) }}">Tabel Rekap</a>
-                    </div>
-                </div>
-                <div class="page-card-foot">
-                    <a href="{{ route('admin.struktur.edit') }}" class="card-manage-link">
-                        <span>Kelola Struktur</span>
-                        <i class="fa-solid fa-arrow-right" style="font-size: 0.72rem;"></i>
-                    </a>
-                </div>
-            </article>
+        <div class="cms-table-wrap">
+            <table class="cms-table">
+                <thead>
+                    <tr>
+                        <th>Halaman</th>
+                        <th class="col-hide-sm" style="width: 140px;">Bagian</th>
+                        <th class="col-hide-sm" style="width: 150px;">Isi Saat Ini</th>
+                        <th style="width: 130px; text-align: right;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($modules as $mod)
+                        <tr>
+                            <td>
+                                <div class="dir-mod-cell">
+                                    <span class="dir-mod-icon" aria-hidden="true">
+                                        <i class="{{ $mod['icon'] }}"></i>
+                                    </span>
+                                    <div>
+                                        <div class="dir-mod-name">{{ $mod['name'] }}</div>
+                                        <div class="dir-mod-desc">{{ $mod['desc'] }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="col-hide-sm">
+                                <span class="dir-cat-label">{{ $mod['category'] }}</span>
+                            </td>
+                            <td class="col-hide-sm">
+                                <span class="dir-meta-text">{{ $mod['meta'] }}</span>
+                            </td>
+                            <td>
+                                <div class="dir-actions">
+                                    <a href="{{ $mod['public_url'] }}" target="_blank" rel="noopener noreferrer" class="btn-icon-link" title="Lihat halaman publik">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </a>
+                                    <a href="{{ $mod['edit_url'] }}" class="btn-sm-edit">Kelola</a>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         </div>
-    </section>
-
-    <!-- SECTION 2: PELAYANAN PUBLIK -->
-    <section class="module-section sec-sky">
-        <div class="module-section-head">
-            <span class="section-num-badge">2</span>
-            <h2 class="module-section-title">Pelayanan Publik</h2>
-        </div>
-
-        <div class="cards-grid-3">
-            <article class="page-card">
-                <div class="page-card-body">
-                    <div class="page-card-head">
-                        <div class="page-card-title-wrap">
-                            <span class="card-inline-icon"><i class="fa-regular fa-file-lines"></i></span>
-                            <h3 class="page-card-title">Maklumat &amp; Standar</h3>
-                        </div>
-                        <span class="page-card-count">{{ !empty($stats['has_pdf']) ? 'PDF' : 'Teks' }} &middot; {{ $stats['pasal'] ?? 0 }} pasal</span>
-                    </div>
-                    <p class="page-card-desc">Unggah dokumen PDF maklumat resmi dan kelola ringkasan pasal standar pelayanan.</p>
-                    <div class="page-card-sections">
-                        <span class="sec-label">Bagian:</span>
-                        <a href="{{ route('admin.maklumat-standar.edit', ['tab' => 'maklumat']) }}">Maklumat Pelayanan (PDF)</a> &middot;
-                        <a href="{{ route('admin.maklumat-standar.edit', ['tab' => 'standar']) }}">Standar Pelayanan (Pasal)</a>
-                    </div>
-                </div>
-                <div class="page-card-foot">
-                    <a href="{{ route('admin.maklumat-standar.edit') }}" class="card-manage-link">
-                        <span>Kelola Maklumat &amp; Standar</span>
-                        <i class="fa-solid fa-arrow-right" style="font-size: 0.72rem;"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="page-card">
-                <div class="page-card-body">
-                    <div class="page-card-head">
-                        <div class="page-card-title-wrap">
-                            <span class="card-inline-icon"><i class="fa-regular fa-clock"></i></span>
-                            <h3 class="page-card-title">Jam Pelayanan</h3>
-                        </div>
-                        <span class="page-card-count">7 hari</span>
-                    </div>
-                    <p class="page-card-desc">Perbarui jam operasional Senin hingga Minggu, status hari libur, serta keterangan penandatangan.</p>
-                    <div class="page-card-sections">
-                        <span class="sec-label">Bagian:</span>
-                        Kop &amp; Judul Kartu &middot; Jadwal Senin&ndash;Minggu &middot; Tempat &amp; Penandatangan
-                    </div>
-                </div>
-                <div class="page-card-foot">
-                    <a href="{{ route('admin.jadwal.edit') }}" class="card-manage-link">
-                        <span>Kelola Jam Pelayanan</span>
-                        <i class="fa-solid fa-arrow-right" style="font-size: 0.72rem;"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="page-card">
-                <div class="page-card-body">
-                    <div class="page-card-head">
-                        <div class="page-card-title-wrap">
-                            <span class="card-inline-icon"><i class="fa-solid fa-flask"></i></span>
-                            <h3 class="page-card-title">Jenis Layanan K3</h3>
-                        </div>
-                        <span class="page-card-count">{{ $stats['layanan'] ?? 0 }} layanan</span>
-                    </div>
-                    <p class="page-card-desc">Kelola katalog layanan pengujian dan pembinaan K3, parameter uji, serta nomor WhatsApp resmi.</p>
-                    <div class="page-card-sections">
-                        <span class="sec-label">Aksi:</span>
-                        <a href="{{ route('admin.jenis-layanan.index') }}">Daftar Layanan &amp; Info WA</a> &middot;
-                        <a href="{{ route('admin.jenis-layanan.create') }}">+ Tambah Layanan</a>
-                    </div>
-                </div>
-                <div class="page-card-foot">
-                    <a href="{{ route('admin.jenis-layanan.index') }}" class="card-manage-link">
-                        <span>Kelola Jenis Layanan</span>
-                        <i class="fa-solid fa-arrow-right" style="font-size: 0.72rem;"></i>
-                    </a>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <!-- SECTION 3: PUBLIKASI & CAPAIAN KINERJA -->
-    <section class="module-section sec-teal">
-        <div class="module-section-head">
-            <span class="section-num-badge">3</span>
-            <h2 class="module-section-title">Publikasi &amp; Capaian Kinerja</h2>
-        </div>
-
-        <div class="cards-grid-2">
-            <article class="page-card card-amber">
-                <div class="page-card-body">
-                    <div class="page-card-head">
-                        <div class="page-card-title-wrap">
-                            <span class="card-inline-icon"><i class="fa-regular fa-images"></i></span>
-                            <h3 class="page-card-title">Galeri Kegiatan &amp; Aktivitas IG</h3>
-                        </div>
-                        <span class="page-card-count">{{ $stats['galeri'] ?? 0 }} foto</span>
-                    </div>
-                    <p class="page-card-desc">Publikasikan dokumentasi kegiatan terbaru ke halaman galeri dan carousel Aktivitas Terkini di beranda.</p>
-                    <div class="page-card-sections">
-                        <span class="sec-label">Aksi:</span>
-                        <a href="{{ route('admin.galeri.index') }}">Daftar Foto Kegiatan</a> &middot;
-                        <a href="{{ route('admin.galeri.create') }}">+ Tambah Kegiatan Baru</a>
-                    </div>
-                </div>
-                <div class="page-card-foot">
-                    <a href="{{ route('admin.galeri.index') }}" class="card-manage-link">
-                        <span>Kelola Galeri Kegiatan</span>
-                        <i class="fa-solid fa-arrow-right" style="font-size: 0.72rem;"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="page-card">
-                <div class="page-card-body">
-                    <div class="page-card-head">
-                        <div class="page-card-title-wrap">
-                            <span class="card-inline-icon"><i class="fa-solid fa-chart-column"></i></span>
-                            <h3 class="page-card-title">Capaian Kinerja &amp; Mitra</h3>
-                        </div>
-                        <span class="page-card-count">{{ $stats['laporan_bulanan'] ?? 0 }} bulanan &middot; {{ $stats['laporan_tahunan'] ?? 0 }} tahunan</span>
-                    </div>
-                    <p class="page-card-desc">Kelola laporan realisasi PNBP, matriks sasaran strategis, sebaran peserta webinar, dan mitra terlayani.</p>
-                    <div class="page-card-sections">
-                        <span class="sec-label">Aksi:</span>
-                        <a href="{{ route('admin.capaian-kinerja.index') }}">Daftar Laporan &amp; Metadata</a> &middot;
-                        <a href="{{ route('admin.capaian-kinerja.create', ['tipe' => 'bulanan']) }}">+ Laporan Bulanan</a> &middot;
-                        <a href="{{ route('admin.capaian-kinerja.create', ['tipe' => 'tahunan']) }}">+ Laporan Tahunan</a>
-                    </div>
-                </div>
-                <div class="page-card-foot">
-                    <a href="{{ route('admin.capaian-kinerja.index') }}" class="card-manage-link">
-                        <span>Kelola Capaian Kinerja</span>
-                        <i class="fa-solid fa-arrow-right" style="font-size: 0.72rem;"></i>
-                    </a>
-                </div>
-            </article>
-        </div>
-    </section>
+    </div>
 @endsection
