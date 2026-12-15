@@ -725,7 +725,7 @@ $profile = $igProfile ?? [
 </div>
 
 <!-- LIGHTBOX BER-KEYBOARD -->
-<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="galleryLbTitle">
+<div class="gallery-lightbox" id="galleryLightbox" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="galleryLbTitle">
     <div class="gallery-lightbox-dialog">
         <div class="gallery-lightbox-media">
             <img src="" alt="" id="galleryLbImg">

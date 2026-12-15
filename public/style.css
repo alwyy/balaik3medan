@@ -122,9 +122,15 @@ body.home-body {
 }
 
 body.subpage-body {
-    padding-top: 104px;
+    padding-top: 0;
     background: var(--color-bg);
     color: var(--color-text-body);
+    overflow-x: hidden;
+}
+
+body.subpage-body #main-content > div:first-of-type,
+body.subpage-body #main-content > section:first-of-type {
+    padding-top: 128px !important;
 }
 
 main, #main-content {
@@ -2186,7 +2192,12 @@ a {
     }
 
     body.subpage-body {
-        padding-top: 76px;
+        padding-top: 0;
+    }
+
+    body.subpage-body #main-content > div:first-of-type,
+    body.subpage-body #main-content > section:first-of-type {
+        padding-top: 96px !important;
     }
 
     html {
@@ -2839,63 +2850,160 @@ a {
     align-items: start;
 }
 
-.maklumat-home-card {
+.maklumat-home-outer {
+    width: 100%;
+    max-width: 440px;          /* UBAH DI SINI untuk besar/kecil kartu */
+    margin: 0 auto;
     background: #ffffff;
-    border-radius: 20px;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    padding: 2rem;
-    text-align: center;
+    border-radius: 18px;
+    padding: clamp(8px, 1.5vw, 12px);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.10), 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+    container-type: inline-size;
     transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
 }
 
-.maklumat-home-card:hover {
+.maklumat-home-outer:hover {
     transform: translateY(-6px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.14);
 }
 
-.maklumat-home-logo {
-    width: 48px;
-    height: auto;
-    margin: 0 auto 0.85rem;
-    display: block;
+.maklumat-home-frame {
+    position: relative;
+    background: #ffffff;
+    width: 100%;
+    padding: 3.4cqw 5.2cqw 5cqw;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-align: center;
+    border-style: solid;
+    border-width: 5.8cqw;
+    border-image-source: url("assets/gold_frame.png");
+    border-image-slice: 81 80 80 80;
+    border-image-repeat: stretch;
+    background-clip: padding-box;
+}
+
+.maklumat-home-frame--img {
+    padding: 0;
+    border-width: 4.2cqw;
+    line-height: 0;
+}
+.maklumat-home-img { display: block; width: 100%; height: auto; }
+
+.maklumat-home-watermark {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 54cqw;
+    max-width: 72%;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    opacity: 0.08;
+}
+
+.maklumat-home-watermark img { width: 100%; height: auto; display: block; }
+
+.maklumat-home-inner { position: relative; z-index: 2; }
+
+.maklumat-home-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4.2cqw;
+    margin: 0 auto 2cqw;
+}
+
+.maklumat-home-logos img { height: 7cqw; width: auto; object-fit: contain; }
+.maklumat-home-logos img.logo-center-kemnaker { height: 13cqw; }
+
+.maklumat-home-kop {
+    font-size: 2.3cqw;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.35;
+    margin: 0 0 0.6cqw;
+}
+
+.maklumat-home-brand {
+    font-size: 2.4cqw;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 2.6cqw;
 }
 
 .maklumat-home-title {
-    font-size: 1.35rem;
+    font-size: 4.8cqw;
     font-weight: 800;
     color: var(--color-primary);
-    letter-spacing: 0.02em;
-    margin: 0 0 1rem;
+    letter-spacing: 0.05em;
+    margin: 0 0 2.4cqw;
     text-transform: uppercase;
 }
 
+.maklumat-home-title::after {
+    content: '';
+    display: block;
+    width: 8cqw;
+    height: 2px;
+    background: var(--color-primary);
+    margin: 1.4cqw auto 0;
+    border-radius: 2px;
+}
+
 .maklumat-home-intro {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #475569;
-    line-height: 1.5;
-    margin: 0 0 1rem;
+    font-size: 2.4cqw;
+    font-weight: 500;
+    color: #334155;
+    line-height: 1.6;
+    margin: 0 0 2.4cqw;
 }
 
 .maklumat-home-quote {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-left: 3px solid var(--color-primary);
-    border-radius: 12px;
-    padding: 1.1rem 1.25rem;
-    font-size: 0.92rem;
+    font-size: 2.6cqw;
     font-weight: 700;
     color: #0f172a;
-    line-height: 1.6;
-    margin: 0 0 1.25rem;
+    line-height: 1.65;
+    margin: 0 auto 2.6cqw;
+    max-width: 90%;
 }
 
 .maklumat-home-sign {
-    font-size: 0.88rem;
+    font-size: 2.4cqw;
     font-weight: 700;
-    color: var(--color-primary);
-    margin: 0 0 1.25rem;
+    color: #0f172a;
+    letter-spacing: 0.03em;
+    margin: 0 0 1.6cqw;
+}
+
+.maklumat-home-date {
+    font-size: 2.1cqw;
+    color: #475569;
+    margin: 0 0 1.6cqw;
+}
+
+.maklumat-home-qr {
+    display: block;
+    width: 16cqw;
+    height: 16cqw;
+    margin: 0 auto 1.4cqw;
+}
+
+.maklumat-home-qr img { width: 100%; height: 100%; object-fit: contain; }
+
+.maklumat-home-name {
+    font-size: 2.3cqw;
+    line-height: 1.5;
+    color: #334155;
+    margin: 0;
+}
+
+.maklumat-home-cta {
+    margin-top: 1.25rem;
+    text-align: center;
 }
 
 @media (max-width: 900px) {

@@ -686,6 +686,41 @@
         transform: rotate(180deg);
     }
 }
+.table-scroll-card {
+    border-radius: 14px;
+    border: 1px solid var(--color-border, #e2e8f0);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    background: #ffffff;
+    overflow: hidden;
+}
+.table-scroll-card .data-table {
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    table-layout: fixed;
+    width: 100%;
+    margin: 0;
+}
+.table-body-scroll {
+    max-height: 300px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(9, 55, 125, 0.35) #f1f5f9;
+}
+.table-body-scroll::-webkit-scrollbar {
+    width: 5px;
+}
+.table-body-scroll::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+.table-body-scroll::-webkit-scrollbar-thumb {
+    background: rgba(9, 55, 125, 0.32);
+    border-radius: 9999px;
+}
+.table-body-scroll::-webkit-scrollbar-thumb:hover {
+    background: #09377D;
+}
 </style>
 
 <div class="subpage-decor-wrapper">
@@ -831,65 +866,49 @@
                 </table>
             </div>
 
-            <!-- TABEL 2: OTOMATIS PER JABATAN -->
+            <!-- TABEL 2: OTOMATIS PER JABATAN (SCROLLABLE) -->
             <div>
                 <h2 class="table-title">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                     <span>Rekap Otomatis per Jabatan</span>
                 </h2>
-                <table class="data-table">
-                    <thead>
-                        <tr><th>No</th><th>Jabatan</th><th>Jumlah</th></tr>
-                    </thead>
-                    <tbody>
-                        @php $jNo = 1; @endphp
-                        @foreach (($rekapData['by_jabatan'] ?? []) as $jab => $cnt)
-                            <tr><td>{{ $jNo++ }}</td><td>{{ $jab }}</td><td>{{ $cnt }} orang</td></tr>
-                        @endforeach
-                    </tbody>
-                    <tfoot>
-                        <tr><td colspan="2">Total</td><td>{{ $rekapData['total'] ?? 0 }} orang</td></tr>
-                    </tfoot>
-                </table>
-            </div>
-
-            <!-- TABEL 3: GOLONGAN -->
-            <div>
-                <h2 class="table-title">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                    <span>Menurut Golongan / Pangkat</span>
-                </h2>
-                <table class="data-table">
-                    <thead>
-                        <tr><th>No</th><th>Pangkat / Golongan</th><th>Jumlah</th></tr>
-                    </thead>
-                    <tbody>
-                        @foreach (($demografi['golongan'] ?? []) as $gIdx => $gItem)
-                            <tr><td>{{ $gIdx + 1 }}</td><td>{{ $gItem['label'] ?? '' }}</td><td>{{ $gItem['jumlah'] ?? 0 }} orang</td></tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- TABEL 4: PENDIDIKAN & GENDER -->
-            <div>
-                <h2 class="table-title">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
-                    <span>Pendidikan &amp; Komposisi Gender</span>
-                </h2>
-                <table class="data-table">
-                    <thead>
-                        <tr><th>Kategori</th><th>Rincian</th><th>Jumlah</th></tr>
-                    </thead>
-                    <tbody>
-                        @foreach (($demografi['pendidikan'] ?? []) as $pItem)
-                            <tr><td>Pendidikan</td><td>{{ $pItem['label'] ?? '' }}</td><td>{{ $pItem['jumlah'] ?? 0 }} orang</td></tr>
-                        @endforeach
-                        @foreach (($demografi['gender'] ?? []) as $genItem)
-                            <tr><td>Gender</td><td>{{ $genItem['label'] ?? '' }}</td><td>{{ $genItem['jumlah'] ?? 0 }} orang</td></tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                <div class="table-scroll-card">
+                    <table class="data-table">
+                        <colgroup>
+                            <col style="width: 54px;">
+                            <col>
+                            <col style="width: 96px;">
+                        </colgroup>
+                        <thead>
+                            <tr><th>No</th><th>Jabatan</th><th>Jumlah</th></tr>
+                        </thead>
+                    </table>
+                    <div class="table-body-scroll" data-lenis-prevent>
+                        <table class="data-table">
+                            <colgroup>
+                                <col style="width: 54px;">
+                                <col>
+                                <col style="width: 96px;">
+                            </colgroup>
+                            <tbody>
+                                @php $jNo = 1; @endphp
+                                @foreach (($rekapData['by_jabatan'] ?? []) as $jab => $cnt)
+                                    <tr><td>{{ $jNo++ }}</td><td>{{ $jab }}</td><td>{{ $cnt }} orang</td></tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                    <table class="data-table">
+                        <colgroup>
+                            <col style="width: 54px;">
+                            <col>
+                            <col style="width: 96px;">
+                        </colgroup>
+                        <tfoot>
+                            <tr><td colspan="2">Total</td><td>{{ $rekapData['total'] ?? 0 }} orang</td></tr>
+                        </tfoot>
+                    </table>
+                </div>
             </div>
         </div>
 

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\JadwalContentModel;
 
 class JadwalController extends Controller
 {
@@ -11,7 +11,8 @@ class JadwalController extends Controller
         return view('public.jadwal', [
             'title' => 'Jam & Jadwal Pelayanan – Balai Keselamatan dan Kesehatan Kerja Medan',
             'activePage' => 'jadwal',
-            'isHome' => false
+            'isHome' => false,
+            'jadwal' => JadwalContentModel::getData(),
         ]);
     }
 }

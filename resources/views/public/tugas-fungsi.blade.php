@@ -392,10 +392,19 @@
     <!-- ==========================================================================
          BAGIAN ATAS: TUGAS DAN FUNGSI UTAMA
          ========================================================================== -->
+    @php
+        $tfCms = $tfContent ?? \App\Models\TugasFungsiContentModel::getData();
+        $tfLegacy = $tugasFungsi ?? \App\Models\TugasFungsiModel::getData();
+        $tfHeader = $tfCms['header'] ?? [];
+        $tfGallery = $tfCms['gallery_images'] ?? ['assets/kegiatan k3.jpeg', 'assets/galeri8.jpeg'];
+        $tfTugas = $tfCms['tugas'] ?? [];
+        $tfFungsi = $tfCms['fungsi'] ?? [];
+        $tfFungsiItems = !empty($tfFungsi['items']) ? $tfFungsi['items'] : ($tfLegacy['fungsi'] ?? []);
+    @endphp
     <div class="tugas-header-area">
-        <h1>Tugas dan Fungsi Balai K3 Medan</h1>
+        <h1>{{ $tfHeader['title'] ?? 'Tugas dan Fungsi Balai K3 Medan' }}</h1>
         <p class="tugas-header-subtitle">
-            Berdasarkan Peraturan Menteri Ketenagakerjaan RI Nomor 1 Tahun 2022
+            {{ $tfHeader['subtitle'] ?? 'Berdasarkan Peraturan Menteri Ketenagakerjaan RI Nomor 1 Tahun 2022' }}
         </p>
     </div>
 
@@ -405,58 +414,74 @@
         <!-- FOTO DOKUMENTASI UPT -->
         <div class="image-frame">
             <div class="image-grid">
-                <div class="image-grid-item img-skeleton-wrap">
-                    <img src="<?= asset('assets/kegiatan k3.jpeg') ?>" alt="Pelayanan Laboratorium Balai K3" loading="lazy">
-                </div>
-                <div class="image-grid-item img-skeleton-wrap">
-                    <img src="<?= asset('assets/galeri8.jpeg') ?>" alt="Pemeriksaan Kesehatan Tenaga Kerja" loading="lazy">
-                </div>
+                @foreach (array_slice($tfGallery, 0, 2) as $gImg)
+                    @php
+                        $gImgUrl = str_starts_with((string) $gImg, 'http') ? $gImg : asset((string) $gImg);
+                    @endphp
+                    <div class="image-grid-item img-skeleton-wrap">
+                        <img src="{{ $gImgUrl }}" alt="Dokumentasi Pelayanan Balai K3 Medan" loading="lazy">
+                    </div>
+                @endforeach
             </div>
         </div>
 
-        <!-- URAIAN RESMI TUGAS & FUNGSI (DARI data/tugas_fungsi.json) -->
+        <!-- URAIAN RESMI TUGAS & FUNGSI -->
         <div class="text-content">
-            @php
-                $tf = $tugasFungsi ?? \App\Models\TugasFungsiModel::getData();
-            @endphp
-
             <!-- BLOK TUGAS -->
             <div class="section-block">
                 <div class="block-header">
                     <div class="block-icon">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                     </div>
-                    <h2>Tugas Pokok</h2>
+                    <h2>{{ $tfTugas['title'] ?? 'Tugas Pokok' }}</h2>
                 </div>
                 <p class="block-desc">
-                    <strong>Dasar Hukum:</strong> {{ $tf['dasar_hukum'] ?? 'Permenaker RI No. 1 Tahun 2022' }} ({{ $tf['pasal_rujukan'] ?? 'Pasal 45 – 49' }}).
+                    {{ $tfTugas['description'] ?? (($tfLegacy['dasar_hukum'] ?? 'Permenaker RI No. 1 Tahun 2022') . ' (' . ($tfLegacy['pasal_rujukan'] ?? 'Pasal 45 – 49') . ').') }}
                 </p>
-                <p class="block-desc" style="color:#0f172a;font-weight:600;">
-                    {{ $tf['tugas'] ?? '' }}
-                </p>
+                @if (!empty($tfTugas['items']) && is_array($tfTugas['items']))
+                    <ul class="custom-list">
+                        @foreach ($tfTugas['items'] as $tIdx => $tItem)
+                            <li>
+                                <div style="display:flex;align-items:flex-start;gap:9px;">
+                                    <span style="font-weight:800;color:var(--color-primary,#09377D);min-width:24px;">{{ sprintf('%02d', $tIdx + 1) }}</span>
+                                    <span>{{ is_array($tItem) ? ($tItem['deskripsi'] ?? '') : $tItem }}</span>
+                                </div>
+                            </li>
+                        @endforeach
+                    </ul>
+                @elseif (!empty($tfLegacy['tugas']))
+                    <p class="block-desc" style="color:#0f172a;font-weight:600;">
+                        {{ $tfLegacy['tugas'] }}
+                    </p>
+                @endif
             </div>
 
-            <!-- BLOK FUNGSI (8 FUNGSI RESMI) -->
+            <!-- BLOK FUNGSI -->
             <div class="section-block">
                 <div class="block-header">
                     <div class="block-icon">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                     </div>
-                    <h2>8 Fungsi Operasional</h2>
+                    <h2>{{ $tfFungsi['title'] ?? '8 Fungsi Operasional' }}</h2>
                 </div>
                 <p class="block-desc">
-                    Dalam melaksanakan tugasnya, Balai K3 Medan menyelenggarakan 8 fungsi berikut:
+                    {{ $tfFungsi['description'] ?? 'Dalam melaksanakan tugasnya, Balai K3 Medan menyelenggarakan fungsi berikut:' }}
                 </p>
                 <ul class="custom-list">
-                    @foreach (($tf['fungsi'] ?? []) as $fn)
+                    @foreach ($tfFungsiItems as $fnIdx => $fn)
+                        @php
+                            $fnNum = is_array($fn) ? ($fn['nomor'] ?? sprintf('%02d', $fnIdx + 1)) : sprintf('%02d', $fnIdx + 1);
+                            $fnDesc = is_array($fn) ? ($fn['deskripsi'] ?? '') : (string) $fn;
+                            $fnLinks = is_array($fn) ? ($fn['kategori_links'] ?? []) : [];
+                        @endphp
                         <li style="flex-direction:column;gap:4px;">
                             <div style="display:flex;align-items:flex-start;gap:9px;">
-                                <span style="font-weight:800;color:var(--color-primary,#09377D);min-width:24px;">{{ $fn['nomor'] ?? '' }}</span>
-                                <span>{{ $fn['deskripsi'] ?? '' }}</span>
+                                <span style="font-weight:800;color:var(--color-primary,#09377D);min-width:24px;">{{ $fnNum }}</span>
+                                <span>{{ $fnDesc }}</span>
                             </div>
-                            @if (!empty($fn['kategori_links']))
+                            @if (!empty($fnLinks))
                                 <div style="display:flex;flex-wrap:wrap;gap:6px;padding-left:33px;margin-top:2px;">
-                                    @foreach ($fn['kategori_links'] as $catLink)
+                                    @foreach ($fnLinks as $catLink)
                                         <a href="{{ url('jenis?kategori=' . urlencode($catLink['slug'])) }}" style="font-size:12px;font-weight:600;color:#09377D;background:rgba(9,55,125,0.06);border:1px solid rgba(9,55,125,0.18);padding:2px 10px;border-radius:9999px;text-decoration:none;">
                                             {{ $catLink['label'] }}
                                         </a>

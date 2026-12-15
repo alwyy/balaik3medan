@@ -79,6 +79,14 @@
     background-clip: padding-box;
 }
 
+/* VERSI GAMBAR APA ADANYA (MAKLUMAT_2026.jpg) DI DALAM BINGKAI EMAS */
+.maklumat-frame--img {
+    padding: 0;
+    border-width: 4.2cqw;
+    line-height: 0;
+}
+.maklumat-img { display: block; width: 100%; height: auto; }
+
 /* WATERMARK OPACITY WARNA LOGO KEMNAKER */
 .maklumat-watermark {
     position: absolute;
@@ -173,7 +181,7 @@
 }
 
 .logo-item.logo-center img {
-    height: 10cqw;
+    height: 13cqw;
     width: auto;
     object-fit: contain;
     transition: transform 0.25s ease;
@@ -298,7 +306,79 @@
     height: 100%;
     object-fit: contain;
 }
+
+/* ===== LAYOUT 2 KOLOM: BINGKAI + KARTU INFORMASI (GAYA FAQ) ===== */
+.maklumat-layout {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1120px;
+    display: grid;
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    gap: 2.75rem;
+    align-items: start;
+}
+
+.maklumat-side-header { margin-bottom: 1.5rem; }
+
+.maklumat-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-bottom: 1.4rem;
+}
+
+.maklumat-info-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.25s ease;
+}
+
+.maklumat-info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(9, 55, 125, 0.07);
+    border-color: rgba(9, 55, 125, 0.14);
+}
+
+.maklumat-info-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    margin-bottom: 0.25rem;
+}
+
+.maklumat-info-value {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--color-primary, #09377D);
+    line-height: 1.4;
+}
+
+.maklumat-side .faq-item:hover { transform: translateX(8px) scale(1.01); }
+.maklumat-side .faq-answer a { color: var(--color-primary, #09377D); font-weight: 600; }
+
+@media (max-width: 992px) {
+    .maklumat-layout { grid-template-columns: 1fr; max-width: 640px; gap: 2rem; }
+}
+
+@media (max-width: 480px) {
+    .maklumat-info-grid { grid-template-columns: 1fr; }
+}
 </style>
+
+@php
+    $mk = $maklumat ?? \App\Models\MaklumatContentModel::getData();
+    $tanggalBerlaku = $mk['tanggal_berlaku'] ?? '29 Oktober 2026';
+    $mkPdf = !empty($mk['pdf_file']) ? asset($mk['pdf_file']) : '';
+@endphp
 
 <!-- MAKLUMAT CONTENT -->
 <section class="maklumat-section">
@@ -313,77 +393,85 @@
         <img src="<?= asset('assets/logokemnaker_blue.png') ?>" alt="" class="abstract-line-img">
     </div>
 
+    <div class="maklumat-layout">
+
+    <div class="maklumat-main">
     <div class="maklumat-outer-card">
-    <div class="maklumat-frame">
-
-        <!-- WATERMARK OPACITY WARNA DARI LOGO KEMNAKER -->
-        <div class="maklumat-watermark" aria-hidden="true">
-            <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= file_exists(public_path('assets/kemnaker_mark.png')) ? filemtime(public_path('assets/kemnaker_mark.png')) : time() ?>" alt="" class="maklumat-watermark-img">
-        </div>
-
-        <div class="maklumat-header">
-            <!-- 3 LOGO SEJAJAR HORIZONTAL (SESUAI UKURAN & POSISI ACUAN) -->
-            <div class="maklumat-logos-row">
-                <div class="logo-item logo-left">
-                    <img src="<?= asset('assets/binwasnaker.png') ?>" alt="Binwasnaker">
-                </div>
-                <div class="logo-item logo-center">
-                    <img src="<?= asset('assets/kemnaker_mark.png') ?>?v=<?= file_exists(public_path('assets/kemnaker_mark.png')) ? filemtime(public_path('assets/kemnaker_mark.png')) : time() ?>" alt="Kemnaker">
-                </div>
-                <div class="logo-item logo-right">
-                    <img src="<?= asset('assets/penguji k3.png') ?>" alt="Penguji K3">
-                </div>
-            </div>
-
-            <!-- TEKS KOP SURAT KEMENTERIAN DI BAWAHNYA -->
-            <div class="maklumat-header-text">
-                <h4>KEMENTERIAN KETENAGAKERJAAN</h4>
-                <h4>DIREKTORAT JENDERAL PEMBINAAN PENGAWASAN<br>KETENAGAKERJAAN DAN K3</h4>
-                <div class="maklumat-brand-title">
-                    <span>BALAI KESELAMATAN DAN KESEHATAN KERJA MEDAN</span>
-                </div>
-            </div>
-        </div>
-
-        <h1 class="maklumat-title">MAKLUMAT PELAYANAN</h1>
-
-        <div class="maklumat-content">
-            <p>
-                DENGAN INI KAMI SELURUH PEGAWAI<br>
-                BALAI KESELAMATAN DAN KESEHATAN KERJA MEDAN
-                MENYATAKAN
-            </p>
-
-            <div class="maklumat-isi">
-                "SIAP MENYELENGGARAKAN PELAYANAN SESUAI STANDAR PELAYANAN
-                YANG TELAH DITETAPKAN DAN KAMI SIAP MENERIMA KRITIK,
-                SARAN, DAN SANKSI GUNA PERBAIKAN PELAYANAN"
-            </div>
-
-            <p class="maklumat-jabatan">KEPALA BALAI K3 MEDAN</p>
-
-            <div class="maklumat-ttd">
-                @php
-                    // TODO(konfirmasi): Tanggal penetapan resmi Maklumat Pelayanan
-                    $tanggalBerlaku = null;
-                @endphp
-                <p class="maklumat-valid-date">
-                    <strong>Tanggal Berlaku:</strong>
-                    {{ $tanggalBerlaku ?? 'Belum ditetapkan (menunggu konfirmasi resmi)' }}
-                </p>
-                <a href="https://tte.kemnaker.go.id/qr-code/4a2a73af8179b4e361b31c86929ced62" target="_blank" rel="noopener noreferrer" class="barcode-link" title="Verifikasi Tanda Tangan Elektronik Kemnaker">
-                    <div class="barcode-img-box img-skeleton-wrap">
-                        <img src="<?= asset('assets/barcode.png') ?>" alt="Barcode Tanda Tangan Elektronik" loading="lazy">
-                    </div>
-                </a>
-                <p>
-                    <strong>dr. Muzakir, M.K.M.</strong><br>
-                    NIP. 19740214 200501 1 002
-                </p>
-            </div>
-        </div>
-
+    <div class="maklumat-frame maklumat-frame--img">
+        <a href="<?= asset('assets/maklumat_2026.jpg') ?>" target="_blank" rel="noopener" title="Buka gambar ukuran penuh">
+            <img class="maklumat-img" src="<?= asset('assets/maklumat_2026.jpg') ?>" alt="{{ $mk['title'] ?? 'Maklumat Pelayanan' }} - {{ $mk['description'] ?? 'Balai Keselamatan dan Kesehatan Kerja Medan' }}" width="1440" height="1800">
+        </a>
     </div>
+    @if ($mkPdf !== '')
+        <div style="margin-top:12px;text-align:center;">
+            <a href="{{ $mkPdf }}" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:8px;">
+                <span>Unduh Dokumen Resmi (PDF)</span>
+            </a>
+        </div>
+    @endif
+    </div>
+    </div>
+
+    <!-- KARTU INFORMASI (GAYA FAQ) -->
+    <aside class="maklumat-side">
+        <div class="maklumat-side-header">
+            <span class="section-label">Informasi Dokumen</span>
+            <h2 class="faq-title">{{ $mk['title'] ?? 'Tentang Maklumat Pelayanan' }}</h2>
+            @if (!empty($mk['description']))
+                <p style="margin:8px 0 0;font-size:14px;color:#475569;">{{ $mk['description'] }}</p>
+            @endif
+        </div>
+
+        <div class="maklumat-info-grid">
+            <div class="maklumat-info-card">
+                <span class="maklumat-info-label">Tanggal Ditetapkan</span>
+                <span class="maklumat-info-value">{{ $tanggalBerlaku }}</span>
+            </div>
+            <div class="maklumat-info-card">
+                <span class="maklumat-info-label">Status</span>
+                <span class="maklumat-info-value">Berlaku</span>
+            </div>
+            <div class="maklumat-info-card">
+                <span class="maklumat-info-label">Penandatangan</span>
+                <span class="maklumat-info-value">{{ $mk['nama_pejabat'] ?? 'dr. Santi Yuliandari, M.Kes.' }}<br><small style="font-weight:500;color:#475569;">{{ $mk['jabatan'] ?? 'Kepala Balai K3 Medan' }}</small></span>
+            </div>
+            <div class="maklumat-info-card">
+                <span class="maklumat-info-label">Verifikasi</span>
+                <span class="maklumat-info-value">Kode QR SRIKANDI</span>
+            </div>
+        </div>
+
+        <div class="faq-list" style="max-width:none;">
+            <div class="faq-item is-open">
+                <button class="faq-question" type="button">
+                    <span>Apa itu Maklumat Pelayanan?</span>
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="faq-answer">
+                    Pernyataan tertulis dari penyelenggara pelayanan publik tentang kesanggupan melaksanakan pelayanan sesuai standar pelayanan yang telah ditetapkan, sebagaimana diamanatkan UU No. 25 Tahun 2009 tentang Pelayanan Publik.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button">
+                    <span>Bagaimana memverifikasi keaslian dokumen?</span>
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="faq-answer">
+                    Pindai atau klik kode QR pada dokumen untuk membuka halaman verifikasi dokumen di srikandi.arsip.go.id.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button">
+                    <span>Ke mana menyampaikan kritik dan saran?</span>
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="faq-answer">
+                    Kritik, saran, dan pengaduan dapat disampaikan melalui halaman <a href="<?= url('kontak') ?>">Kontak &amp; Pengaduan</a>.
+                </div>
+            </div>
+        </div>
+    </aside>
+
     </div>
 </section>
 

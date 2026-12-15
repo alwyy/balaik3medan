@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HomeContentModel;
 use App\Models\InstagramModel;
 use App\Models\JenisLayananModel;
 
@@ -13,6 +14,7 @@ class HomeController extends Controller
         $profile = InstagramModel::getProfile();
         $kanStatus = JenisLayananModel::getKanAccreditationStatus();
         $contact = config('layanan.contact', []);
+        $homeContent = HomeContentModel::getData();
 
         return view('public.home', [
             'title' => 'Balai Keselamatan dan Kesehatan Kerja Medan – Kemnaker RI',
@@ -23,6 +25,7 @@ class HomeController extends Controller
             'igProfile' => $profile,
             'kanStatus' => $kanStatus,
             'contact' => $contact,
+            'homeContent' => $homeContent,
         ]);
     }
 }

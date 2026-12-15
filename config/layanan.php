@@ -63,8 +63,8 @@ return [
         'email' => 'tu.balaik3medan@kemnaker.go.id',
         'website' => 'https://balaik3medan.kemnaker.go.id',
         'website_label' => 'balaik3medan.kemnaker.go.id',
-        'phone' => '(061) 6850613',
-        'whatsapp' => (string) env('LAYANAN_WHATSAPP_NUMBER', '6285262229195'),
+        'phone' => '(062) 85151222588 ',
+        'whatsapp' => (string) env('LAYANAN_WHATSAPP_NUMBER', '6285151222588'),
         'motto' => 'Mewujudkan K3 sebagai Budaya Kerja untuk SDM Tangguh dan Generasi Berdaya Saing',
         'pengaduan_url' => 'https://tinyurl.com/FormPengaduanBalaiK3Medan',
         'social' => [

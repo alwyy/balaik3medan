@@ -27,6 +27,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
         window.lenis = lenis;
 
+        // Global scroll lock when any modal / popup / lightbox is open
+        const syncModalScrollLock = () => {
+            const hasOpenModal = Boolean(
+                document.querySelector('[role="dialog"].is-open, .ig-popup-backdrop.is-open, .gallery-lightbox.is-open, .order-modal-backdrop.is-open')
+            );
+            if (hasOpenModal) {
+                document.documentElement.style.overflow = "hidden";
+                document.body.style.overflow = "hidden";
+                if (window.lenis && typeof window.lenis.stop === "function") {
+                    window.lenis.stop();
+                }
+            } else {
+                document.documentElement.style.overflow = "";
+                document.body.style.overflow = "";
+                if (window.lenis && typeof window.lenis.start === "function") {
+                    window.lenis.start();
+                }
+            }
+        };
+
+        const modalObserver = new MutationObserver(syncModalScrollLock);
+        modalObserver.observe(document.body, {
+            attributes: true,
+            attributeFilter: ["class"],
+            subtree: true
+        });
+        syncModalScrollLock();
+
         // Synchronize with GSAP ScrollTrigger if available
         if (typeof ScrollTrigger !== "undefined") {
             lenis.on("scroll", ScrollTrigger.update);

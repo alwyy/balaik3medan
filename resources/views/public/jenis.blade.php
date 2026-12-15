@@ -1884,12 +1884,12 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
 </div>
 
 <!-- MODAL PERMOHONAN LAYANAN: TEMPLATE GMAIL & LINK GOOGLE DRIVE -->
-<div class="order-modal-backdrop" id="serviceOrderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+<div class="order-modal-backdrop" id="serviceOrderModal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
     <div class="order-modal-dialog">
         <div class="order-modal-header">
             <div>
-                <h2 id="orderModalTitle">Permohonan Layanan &amp; Template Gmail TU</h2>
-                <p>Tujuan resmi: <strong>{{ $fallbackEmail }}</strong> | Mendukung pemilihan 1 atau banyak layanan sekaligus</p>
+                <h2 id="orderModalTitle">Permohonan Layanan K3</h2>
+                <p>Tujuan: <strong>{{ $fallbackEmail }}</strong></p>
             </div>
             <button type="button" class="order-modal-close" id="btnCloseOrderModal" aria-label="Tutup dialog">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1906,12 +1906,9 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
                 <div class="service-cart-chips" id="modalSelectedChips" style="margin-bottom:0;"></div>
             </div>
 
-            <!-- Langkah 2: Form & Link Google Drive Download Template Surat Fisik -->
+            <!-- Langkah 2: Template Surat Fisik -->
             <div class="order-step-box gdrive-box">
-                <h3 class="order-step-title">2. Form Unduh Template Surat Permohonan Fisik (Google Drive)</h3>
-                <p class="order-step-desc">
-                    Setiap pemohon wajib mengisi dan melampirkan surat permohonan fisik resmi saat mengirim email ke TU Balai K3 Medan. Unduh template melalui Google Drive di bawah ini, isi dengan kop surat &amp; tanda tangan instansi, lalu lampirkan pada Gmail.
-                </p>
+                <h3 class="order-step-title">2. Template Surat Permohonan</h3>
                 <div class="gdrive-actions-row">
                     @if ($gdriveTemplateUrl !== '')
                         <a href="{{ $gdriveTemplateUrl }}" target="_blank" rel="noopener noreferrer" class="btn-gdrive-link" id="btnGdriveDownload">
@@ -1920,7 +1917,7 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
                                 <polyline points="7 10 12 15 17 10"/>
                                 <line x1="12" y1="15" x2="12" y2="3"/>
                             </svg>
-                            <span>Download Template Surat Fisik (Google Drive)</span>
+                            <span>Template Surat</span>
                         </a>
                     @else
                         <button type="button" class="btn-gdrive-link" id="btnGdriveNotice">
@@ -1929,22 +1926,13 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
                                 <polyline points="7 10 12 15 17 10"/>
                                 <line x1="12" y1="15" x2="12" y2="3"/>
                             </svg>
-                            <span>Link Google Drive Template Surat</span>
+                            <span>Template Surat</span>
                         </button>
                     @endif
                     <button type="button" class="btn-draft-doc" id="btnDownloadDraftDoc">
-                        Unduh Draft Surat Terisi (.doc)
+                        Unduh Draft (.doc)
                     </button>
                 </div>
-                @if ($gdriveTemplateUrl === '')
-                    <div class="gdrive-note" id="gdriveNoticeMsg">
-                        Catatan admin: Isi <code>LAYANAN_TEMPLATE_SURAT_GDRIVE_URL</code> di file <code>.env</code> untuk menautkan folder/file Google Drive resmi. Sementara ini Anda tetap dapat langsung mengunduh draft surat fisik (.doc) yang sudah terisi daftar layanan di atas.
-                    </div>
-                @else
-                    <div class="gdrive-note">
-                        Tautan Google Drive resmi tersedia. Anda juga dapat mengunduh draft <code>.doc</code> yang sudah terisi otomatis sebagai acuan pengisian.
-                    </div>
-                @endif
             </div>
 
             <!-- Langkah 3: Data Pemohon & Template Gmail -->
@@ -1988,18 +1976,18 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
         </div>
 
         <div class="order-modal-footer">
-            <button type="button" class="btn-reset-filter" id="btnAddMoreServices">Pilih Layanan Lain</button>
+            <button type="button" class="btn-reset-filter" id="btnAddMoreServices">Pilih Lain</button>
             <div class="order-send-actions">
-                <button type="button" class="btn-copy-template" id="btnCopyGmailTemplate">Salin Template</button>
+                <button type="button" class="btn-copy-template" id="btnCopyGmailTemplate">Salin</button>
                 <a href="{{ $mailtoGeneral }}" id="cartMailtoBtn" class="btn-copy-template" style="text-decoration:none;" target="_blank" rel="noopener noreferrer">
-                    Aplikasi Email
+                    Email
                 </a>
                 <a href="{{ $gmailGeneral }}" id="btnSendGmail" class="btn-gmail-send" target="_blank" rel="noopener noreferrer">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect width="20" height="16" x="2" y="4" rx="2"/>
                         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                     </svg>
-                    <span>Kirim via Gmail TU</span>
+                    <span>Kirim Gmail</span>
                 </a>
             </div>
         </div>

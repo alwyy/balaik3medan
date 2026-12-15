@@ -14,12 +14,25 @@ use DateTimeZone;
 class JenisLayananModel
 {
     private const DATA_FILE = 'jenis_layanan.json';
+    private static ?string $customDataFile = null;
+
+    public static function setDataFile(?string $path): void
+    {
+        self::$customDataFile = $path;
+    }
 
     /**
      * Membaca seluruh data layanan dari penyimpanan CMS / JSON.
      */
     public static function getData(): array
     {
+        if (self::$customDataFile !== null) {
+            if (!file_exists(self::$customDataFile)) {
+                return [];
+            }
+            $decoded = json_decode((string) file_get_contents(self::$customDataFile), true);
+            return is_array($decoded) ? $decoded : [];
+        }
         return JsonDataStore::read(self::DATA_FILE, []);
     }
 
@@ -424,6 +437,17 @@ class JenisLayananModel
      */
     public static function saveData(array $data): bool
     {
+        if (self::$customDataFile !== null) {
+            $dir = dirname(self::$customDataFile);
+            if (!is_dir($dir)) {
+                @mkdir($dir, 0755, true);
+            }
+            return @file_put_contents(
+                self::$customDataFile,
+                json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                LOCK_EX
+            ) !== false;
+        }
         return JsonDataStore::write(self::DATA_FILE, $data);
     }
 

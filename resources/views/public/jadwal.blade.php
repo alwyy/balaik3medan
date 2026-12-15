@@ -241,6 +241,11 @@
     </div>
 
     <!-- KARTU JADWAL -->
+    @php
+        $jw = $jadwal ?? \App\Models\JadwalContentModel::getData();
+        $jwDays = $jw['days'] ?? [];
+        $catatanLibur = $jw['catatan_libur'] ?? 'Hari Libur Nasional dan Cuti Bersama mengikuti ketentuan Pemerintah.';
+    @endphp
     <div class="jadwal-frame">
 
         <div class="logo-container">
@@ -249,12 +254,12 @@
             <img src="<?= asset('assets/penguji k3.png') ?>" alt="Penguji K3">
         </div>
 
-        <div class="header-title">KEMENTERIAN KETENAGAKERJAAN</div>
+        <div class="header-title">{{ $jw['header_title'] ?? 'KEMENTERIAN KETENAGAKERJAAN' }}</div>
         <div class="sub-title">
-            <span>BALAI KESELAMATAN DAN KESEHATAN KERJA MEDAN</span>
+            <span>{{ $jw['sub_title'] ?? 'BALAI KESELAMATAN DAN KESEHATAN KERJA MEDAN' }}</span>
         </div>
 
-        <div class="main-title">JADWAL PELAYANAN</div>
+        <div class="main-title">{{ $jw['main_title'] ?? 'JADWAL PELAYANAN' }}</div>
 
         <table class="jadwal-table">
             <thead>
@@ -264,26 +269,28 @@
                 </tr>
             </thead>
             <tbody>
-                <tr><td>Senin</td><td>07.30 - 16.00 WIB</td></tr>
-                <tr><td>Selasa</td><td>07.30 - 16.00 WIB</td></tr>
-                <tr><td>Rabu</td><td>07.30 - 16.00 WIB</td></tr>
-                <tr><td>Kamis</td><td>07.30 - 16.00 WIB</td></tr>
-                <tr><td>Jumat</td><td>07.30 - 16.30 WIB</td></tr>
-                <tr><td>Sabtu</td><td><span class="badge-libur">Libur</span></td></tr>
-                <tr><td>Minggu</td><td><span class="badge-libur">Libur</span></td></tr>
+                @foreach ($jwDays as $day)
+                    <tr>
+                        <td>{{ $day['hari'] ?? '' }}</td>
+                        <td>
+                            @if (!empty($day['is_libur']))
+                                <span class="badge-libur">{{ $day['jam'] ?? 'Libur' }}</span>
+                            @else
+                                {{ $day['jam'] ?? '' }}
+                            @endif
+                        </td>
+                    </tr>
+                @endforeach
             </tbody>
         </table>
 
-        @php
-            $catatanLibur = 'Hari Libur Nasional dan Cuti Bersama mengikuti ketentuan Pemerintah.';
-        @endphp
         <div style="margin-top:16px;padding:12px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:13px;color:#475569;text-align:left;">
             <strong>Catatan Hari Libur:</strong> {{ $catatanLibur }}
         </div>
 
         <div class="jadwal-footer">
-            Medan, 2026<br>
-            <strong>Kepala Balai K3 Medan</strong>
+            {{ $jw['footer_location'] ?? 'Medan, 2026' }}<br>
+            <strong>{{ $jw['footer_signatory'] ?? 'Kepala Balai K3 Medan' }}</strong>
         </div>
 
     </div>

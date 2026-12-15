@@ -13,6 +13,12 @@ use App\Support\JsonDataStore;
 class CapaianKinerjaModel
 {
     private const DATA_FILE = 'capaian_kinerja.json';
+    private static ?string $customDataFile = null;
+
+    public static function setDataFile(?string $path): void
+    {
+        self::$customDataFile = $path;
+    }
 
     private static $namaBulan = [
         '01' => 'Januari',
@@ -30,10 +36,25 @@ class CapaianKinerjaModel
     ];
 
     /**
+     * Daftar nama bulan dalam Bahasa Indonesia.
+     */
+    public static function getMonthNames(): array
+    {
+        return self::$namaBulan;
+    }
+
+    /**
      * Membaca file data riil dari storage/app/data/ (dengan seed data/)
      */
     public static function getData()
     {
+        if (self::$customDataFile !== null) {
+            if (!file_exists(self::$customDataFile)) {
+                return [];
+            }
+            $decoded = json_decode((string) file_get_contents(self::$customDataFile), true);
+            return is_array($decoded) ? $decoded : [];
+        }
         return JsonDataStore::read(self::DATA_FILE, []);
     }
 
@@ -102,8 +123,8 @@ class CapaianKinerjaModel
             'monthly_map' => $monthlyMap,
             'yearly_years' => $yearlyYears,
             'yearly_map' => $yearlyMap,
-            'default_tipe' => !empty($bulanan) ? 'bulanan' : (!empty($tahunan) ? 'tahunan' : 'bulanan'),
-            'default_tahun' => $monthlyYears[0] ?? ($yearlyYears[0] ?? (int)date('Y')),
+            'default_tipe' => !empty($tahunan) ? 'tahunan' : (!empty($bulanan) ? 'bulanan' : 'tahunan'),
+            'default_tahun' => $yearlyYears[0] ?? ($monthlyYears[0] ?? (int)date('Y')),
             'default_bulan' => !empty($monthlyYears) && isset($monthlyMap[$monthlyYears[0]]) ? array_key_first($monthlyMap[$monthlyYears[0]]) : '01'
         ];
     }
@@ -256,6 +277,17 @@ class CapaianKinerjaModel
 
     public static function saveData(array $data)
     {
+        if (self::$customDataFile !== null) {
+            $dir = dirname(self::$customDataFile);
+            if (!is_dir($dir)) {
+                @mkdir($dir, 0755, true);
+            }
+            return @file_put_contents(
+                self::$customDataFile,
+                json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                LOCK_EX
+            ) !== false;
+        }
         return JsonDataStore::write(self::DATA_FILE, $data);
     }
 }

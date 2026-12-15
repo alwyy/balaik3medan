@@ -32,6 +32,7 @@ $summary = $activeReport['ringkasan_eksekutif'] ?? [];
 $kpiList = $activeReport['kpi_utama'] ?? [];
 $sasaranList = $activeReport['sasaran_strategis'] ?? [];
 $sebaran = $activeReport['sebaran_peserta_webinar'] ?? [];
+$tabelKegiatan = $activeReport['tabel_kegiatan'] ?? [];
 $companies = $activeReport['perusahaan_mitra'] ?? [];
 ?>
 
@@ -1597,6 +1598,7 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
                 <!-- ==================================================================
                      SECTION 1: SASARAN STRATEGIS & TARGET VS REALISASI
                      ================================================================== -->
+                @if (!empty($sasaranList))
                 <section class="content-box">
                     <div class="box-title-wrap">
                         <h2 class="box-title">
@@ -1647,16 +1649,22 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
                         @endforeach
                     </div>
                 </section>
+                @endif
 
                 <!-- ==================================================================
-                     SECTION 2: SEBARAN PESERTA EDUKASI & WEBINAR
+                     SECTION 2: REKAPITULASI & SEBARAN KEGIATAN / PESERTA
                      ================================================================== -->
+                @php
+                    $sebaranSatuan = $sebaran['satuan'] ?? 'Peserta';
+                    $sebaranUnitText = ($sebaranSatuan === 'Peserta') ? 'Orang' : $sebaranSatuan;
+                    $hasPesertaCol = !empty($sebaran['kategori']) && collect($sebaran['kategori'])->contains(fn($k) => isset($k['peserta']));
+                @endphp
                 <section class="content-box">
                     <div class="box-title-wrap">
                         <h2 class="box-title" id="sebaranTitle">
-                            {{ $sebaran['judul'] ?? 'Rincian Peserta Webinar Nasional (Toolbox Meeting)' }}
+                            {{ $sebaran['judul'] ?? 'Jumlah Kegiatan Terlaksana' }}
                         </h2>
-                        <span class="box-tag" id="sebaranTotalTag">Total: {{ number_format($sebaran['total'] ?? 0) }} Peserta</span>
+                        <span class="box-tag" id="sebaranTotalTag">Total: {{ number_format($sebaran['total'] ?? 0) }} {{ $sebaranSatuan }}</span>
                     </div>
 
                     <div class="analytics-panel">
@@ -1665,7 +1673,7 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
                             <canvas id="chartSebaranPeserta"></canvas>
                             <div class="chart-center-metric">
                                 <div class="center-num" id="chartCenterNum">{{ number_format($sebaran['total'] ?? 0) }}</div>
-                                <div class="center-lbl">Peserta</div>
+                                <div class="center-lbl">{{ $sebaranSatuan }}</div>
                             </div>
                         </div>
 
@@ -1685,7 +1693,10 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
                                                 <span>{{ $kat['label'] ?? '' }}</span>
                                             </div>
                                             <div class="cat-stat-nums">
-                                                <strong>{{ number_format($kat['jumlah'] ?? 0) }}</strong> Orang 
+                                                <strong>{{ number_format($kat['jumlah'] ?? 0) }}</strong> {{ $sebaranUnitText }}
+                                                @if (isset($kat['peserta']))
+                                                    &middot; {{ number_format($kat['peserta'], 0, ',', '.') }} Peserta
+                                                @endif
                                                 ({{ number_format($kat['persen'] ?? 0, 1) }}%)
                                             </div>
                                         </div>
@@ -1700,11 +1711,14 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
 
                     @if (!empty($sebaran['kategori']))
                         <div style="margin-top:20px;overflow-x:auto;">
-                            <table style="width:100%;border-collapse:collapse;font-size:13px;" aria-label="Tabel data sebaran peserta webinar">
+                            <table style="width:100%;border-collapse:collapse;font-size:13px;" aria-label="Tabel rekapitulasi capaian kegiatan">
                                 <thead>
                                     <tr style="background:#f1f5f9;color:#09377D;text-align:left;">
-                                        <th style="padding:9px 12px;border:1px solid #e2e8f0;">Kategori Peserta</th>
-                                        <th style="padding:9px 12px;border:1px solid #e2e8f0;text-align:right;">Jumlah (Orang)</th>
+                                        <th style="padding:9px 12px;border:1px solid #e2e8f0;">Program / Kategori</th>
+                                        <th style="padding:9px 12px;border:1px solid #e2e8f0;text-align:right;">Jumlah ({{ $sebaranUnitText }})</th>
+                                        @if ($hasPesertaCol)
+                                            <th style="padding:9px 12px;border:1px solid #e2e8f0;text-align:right;">Jumlah Peserta</th>
+                                        @endif
                                         <th style="padding:9px 12px;border:1px solid #e2e8f0;text-align:right;">Persentase</th>
                                     </tr>
                                 </thead>
@@ -1712,7 +1726,10 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
                                     @foreach ($sebaran['kategori'] as $kat)
                                         <tr>
                                             <td style="padding:8px 12px;border:1px solid #e2e8f0;">{{ $kat['label'] ?? '' }}</td>
-                                            <td style="padding:8px 12px;border:1px solid #e2e8f0;text-align:right;">{{ number_format($kat['jumlah'] ?? 0) }}</td>
+                                            <td style="padding:8px 12px;border:1px solid #e2e8f0;text-align:right;">{{ number_format($kat['jumlah'] ?? 0, 0, ',', '.') }}</td>
+                                            @if ($hasPesertaCol)
+                                                <td style="padding:8px 12px;border:1px solid #e2e8f0;text-align:right;">{{ number_format($kat['peserta'] ?? 0, 0, ',', '.') }}</td>
+                                            @endif
                                             <td style="padding:8px 12px;border:1px solid #e2e8f0;text-align:right;">{{ number_format($kat['persen'] ?? 0, 1) }}%</td>
                                         </tr>
                                     @endforeach
@@ -1723,14 +1740,85 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
                 </section>
 
                 <!-- ==================================================================
-                     SECTION 3: PERUSAHAAN MITRA TERLAYANI
+                     SECTION 2B: TABEL RINCIAN KEGIATAN TERLAKSANA
                      ================================================================== -->
+                @if (!empty($tabelKegiatan))
+                    @php
+                        $namaBulanId = [1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April', 5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus', 9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember'];
+                    @endphp
+                    @foreach ($tabelKegiatan as $tblIdx => $tbl)
+                        @php
+                            $rowMonths = $tbl['row_months'] ?? [];
+                            $uniqueMonths = collect($rowMonths)->map(fn($m) => (int)$m)->filter(fn($m) => $m >= 1 && $m <= 12)->unique()->sort()->values()->all();
+                            $pesertaColIdx = isset($tbl['peserta_col_index']) && is_numeric($tbl['peserta_col_index']) ? (int)$tbl['peserta_col_index'] : -1;
+                        @endphp
+                        <section class="content-box activity-table-card"
+                                 data-total-kegiatan="{{ (int)($tbl['total_kegiatan'] ?? 0) }}"
+                                 data-total-peserta="{{ (int)($tbl['total_peserta'] ?? 0) }}"
+                                 data-peserta-col="{{ $pesertaColIdx }}">
+                            <div class="box-title-wrap">
+                                <div>
+                                    <h2 class="box-title">{{ $tbl['judul'] ?? 'Rincian Kegiatan' }}</h2>
+                                    @if (!empty($tbl['catatan']))
+                                        <p style="margin:4px 0 0;font-size:13px;color:#64748b;">{{ $tbl['catatan'] }}</p>
+                                    @endif
+                                </div>
+                                <span class="box-tag activity-box-tag">
+                                    {{ number_format($tbl['total_kegiatan'] ?? 0, 0, ',', '.') }} Kegiatan &middot; {{ number_format($tbl['total_peserta'] ?? 0, 0, ',', '.') }} Peserta
+                                </span>
+                            </div>
+
+                            @if (count($uniqueMonths) > 1)
+                                <div class="activity-month-filter" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+                                    <span class="selector-label" style="margin-right:4px;">Filter Bulan:</span>
+                                    <button type="button" class="period-pill activity-month-pill active" data-month="all">Semua Bulan</button>
+                                    @foreach ($uniqueMonths as $mNum)
+                                        <button type="button" class="period-pill activity-month-pill" data-month="{{ $mNum }}">{{ $namaBulanId[$mNum] ?? ('Bulan ' . $mNum) }}</button>
+                                    @endforeach
+                                </div>
+                            @endif
+
+                            @if (!empty($tbl['rows']))
+                                <div style="overflow-x:auto;">
+                                    <table style="width:100%;border-collapse:collapse;font-size:13px;" aria-label="{{ $tbl['judul'] ?? 'Tabel Kegiatan' }}">
+                                        <thead>
+                                            <tr style="background:#f1f5f9;color:#09377D;text-align:left;">
+                                                <th style="padding:9px 12px;border:1px solid #e2e8f0;width:44px;text-align:center;">No</th>
+                                                @foreach (($tbl['kolom'] ?? []) as $colName)
+                                                    <th style="padding:9px 12px;border:1px solid #e2e8f0;">{{ $colName }}</th>
+                                                @endforeach
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($tbl['rows'] as $rIdx => $row)
+                                                @php
+                                                    $rMonth = isset($rowMonths[$rIdx]) ? (int)$rowMonths[$rIdx] : 0;
+                                                @endphp
+                                                <tr data-month="{{ $rMonth }}">
+                                                    <td class="activity-row-no" style="padding:8px 12px;border:1px solid #e2e8f0;text-align:center;color:#64748b;">{{ $rIdx + 1 }}</td>
+                                                    @foreach ($row as $cIdx => $cell)
+                                                        <td data-col="{{ $cIdx }}" style="padding:8px 12px;border:1px solid #e2e8f0;">{{ $cell }}</td>
+                                                    @endforeach
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            @endif
+                        </section>
+                    @endforeach
+                @endif
+
+                <!-- ==================================================================
+                     SECTION 3: PERUSAHAAN MITRA TERLAYANI (SAMPEL REPRESENTATIF)
+                     ================================================================== -->
+                @if (!empty($companies))
                 <section class="content-box">
                     <div class="box-title-wrap">
                         <h2 class="box-title">
-                            Perusahaan yang Telah Memperoleh Layanan Pengujian K3
+                            Perusahaan &amp; Instansi Mitra (Sampel Representatif)
                         </h2>
-                        <span class="box-tag" id="companiesTotalTag">Total: {{ count($companies) }} Perusahaan</span>
+                        <span class="box-tag" id="companiesTotalTag">Sampel: {{ count($companies) }} Perusahaan/Instansi</span>
                     </div>
 
                     <div class="companies-grid" id="companiesGridContainer">
@@ -1784,6 +1872,7 @@ $companies = $activeReport['perusahaan_mitra'] ?? [];
                         @endforeach
                     </div>
                 </section>
+                @endif
             @else
                 <!-- EMPTY STATE: JIKA BELUM ADA DATA YANG DIPUSH DARI CMS -->
                 <div class="empty-report-card" id="emptyReportState">
@@ -1989,7 +2078,8 @@ document.addEventListener('DOMContentLoaded', function() {
                                 const val = context.raw || 0;
                                 const total = context.dataset.data.reduce((a, b) => a + b, 0);
                                 const percentage = total ? ((val / total) * 100).toFixed(1) : 0;
-                                return ' ' + context.label + ': ' + val.toLocaleString('id-ID') + ' orang (' + percentage + '%)';
+                                const unit = (sebaranData && sebaranData.satuan) ? String(sebaranData.satuan).toLowerCase() : 'orang';
+                                return ' ' + context.label + ': ' + val.toLocaleString('id-ID') + ' ' + unit + ' (' + percentage + '%)';
                             }
                         }
                     }
@@ -2034,69 +2124,77 @@ document.addEventListener('DOMContentLoaded', function() {
             });
             html += `</section>`;
 
-            // SASARAN STRATEGIS
-            html += `
-                <section class="content-box">
-                    <div class="box-title-wrap">
-                        <h2 class="box-title">Sasaran Strategis &amp; Target vs Realisasi</h2>
-                        <span class="box-tag">Perjanjian Kinerja Resmi ${escapeHtml(tahun)}</span>
-                    </div>
-                    <div class="targets-list">
-            `;
-            (dataset.sasaran_strategis || []).forEach(sas => {
-                const targetVal = Number(sas.target || 0);
-                const realVal = Number(sas.realisasi || 0);
-                const persen = Number(sas.persen || 0);
-                const barWidth = Math.min(100, Math.max(0, persen));
-                const badgeClass = (persen >= 100) ? 'badge-success' : ((persen > 0) ? 'badge-running' : 'badge-scheduled');
-                const badgeText = (persen >= 100) ? persen.toFixed(1) + '% (Tercapai)' : ((persen > 0) ? persen.toFixed(2) + '% (Berjalan)' : 'Terjadwal TW-II');
-
+            // SASARAN STRATEGIS (Tampilkan hanya jika ada datanya)
+            const sasaranList = dataset.sasaran_strategis || [];
+            if (sasaranList.length > 0) {
                 html += `
-                    <article class="target-item">
-                        <div class="target-header">
-                            <div>
-                                <div class="target-title">${escapeHtml(sas.sasaran || '')}</div>
-                                <div class="target-indicator"><strong>Indikator:</strong> ${escapeHtml(sas.indikator || '')}</div>
-                            </div>
-                            <span class="target-badge ${badgeClass}">${escapeHtml(badgeText)}</span>
+                    <section class="content-box">
+                        <div class="box-title-wrap">
+                            <h2 class="box-title">Sasaran Strategis &amp; Target vs Realisasi</h2>
+                            <span class="box-tag">Perjanjian Kinerja Resmi ${escapeHtml(tahun)}</span>
                         </div>
-                        <div class="progress-wrap">
-                            <div class="progress-meta">
-                                <span class="progress-target-text">Target: <strong>${targetVal.toLocaleString('id-ID')} ${escapeHtml(sas.satuan || '')}</strong></span>
-                                <span class="progress-realisasi-text">Realisasi: <strong>${realVal.toLocaleString('id-ID')} ${escapeHtml(sas.satuan || '')}</strong></span>
-                            </div>
-                            <div class="progress-bar-bg">
-                                <div class="progress-bar-fill" style="width: ${barWidth}%;"></div>
-                            </div>
-                        </div>
-                        <div class="target-keterangan">${escapeHtml(sas.keterangan || '')}</div>
-                    </article>
+                        <div class="targets-list">
                 `;
-            });
-            html += `</div></section>`;
+                sasaranList.forEach(sas => {
+                    const targetVal = Number(sas.target || 0);
+                    const realVal = Number(sas.realisasi || 0);
+                    const persen = Number(sas.persen || 0);
+                    const barWidth = Math.min(100, Math.max(0, persen));
+                    const badgeClass = (persen >= 100) ? 'badge-success' : ((persen > 0) ? 'badge-running' : 'badge-scheduled');
+                    const badgeText = (persen >= 100) ? persen.toFixed(1) + '% (Tercapai)' : ((persen > 0) ? persen.toFixed(2) + '% (Berjalan)' : 'Terjadwal TW-II');
 
-            // SEBARAN PESERTA WEBINAR
+                    html += `
+                        <article class="target-item">
+                            <div class="target-header">
+                                <div>
+                                    <div class="target-title">${escapeHtml(sas.sasaran || '')}</div>
+                                    <div class="target-indicator"><strong>Indikator:</strong> ${escapeHtml(sas.indikator || '')}</div>
+                                </div>
+                                <span class="target-badge ${badgeClass}">${escapeHtml(badgeText)}</span>
+                            </div>
+                            <div class="progress-wrap">
+                                <div class="progress-meta">
+                                    <span class="progress-target-text">Target: <strong>${targetVal.toLocaleString('id-ID')} ${escapeHtml(sas.satuan || '')}</strong></span>
+                                    <span class="progress-realisasi-text">Realisasi: <strong>${realVal.toLocaleString('id-ID')} ${escapeHtml(sas.satuan || '')}</strong></span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: ${barWidth}%;"></div>
+                                </div>
+                            </div>
+                            <div class="target-keterangan">${escapeHtml(sas.keterangan || '')}</div>
+                        </article>
+                    `;
+                });
+                html += `</div></section>`;
+            }
+
+            // REKAPITULASI & SEBARAN KEGIATAN / PESERTA
             const seb = dataset.sebaran_peserta_webinar || {};
+            const sebSatuan = seb.satuan || 'Peserta';
+            const sebUnitText = (sebSatuan === 'Peserta') ? 'Orang' : sebSatuan;
+            const sebKategori = seb.kategori || [];
+            const hasPesertaCol = sebKategori.some(k => k.peserta != null);
             html += `
                 <section class="content-box">
                     <div class="box-title-wrap">
-                        <h2 class="box-title">${escapeHtml(seb.judul || 'Rincian Peserta Edukasi K3')}</h2>
-                        <span class="box-tag">Total: ${Number(seb.total || 0).toLocaleString('id-ID')} Peserta</span>
+                        <h2 class="box-title">${escapeHtml(seb.judul || 'Jumlah Kegiatan Terlaksana')}</h2>
+                        <span class="box-tag">Total: ${Number(seb.total || 0).toLocaleString('id-ID')} ${escapeHtml(sebSatuan)}</span>
                     </div>
                     <div class="analytics-panel">
                         <div class="chart-doughnut-wrap">
                             <canvas id="chartSebaranPeserta"></canvas>
                             <div class="chart-center-metric">
                                 <div class="center-num" id="chartCenterNum">${Number(seb.total || 0).toLocaleString('id-ID')}</div>
-                                <div class="center-lbl">Peserta</div>
+                                <div class="center-lbl">${escapeHtml(sebSatuan)}</div>
                             </div>
                         </div>
                         <div class="category-breakdown-list">
             `;
-            (seb.kategori || []).forEach(kat => {
+            sebKategori.forEach(kat => {
                 const katPersen = Number(kat.persen || 0);
                 const barW = Math.min(100, Math.max(0, katPersen));
                 const col = safeCssColor(kat.warna);
+                const pesertaInfo = (kat.peserta != null) ? ` &middot; ${Number(kat.peserta).toLocaleString('id-ID')} Peserta` : '';
                 html += `
                     <div class="category-row">
                         <div class="cat-row-top">
@@ -2105,7 +2203,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 <span>${escapeHtml(kat.label || '')}</span>
                             </div>
                             <div class="cat-stat-nums">
-                                <strong>${Number(kat.jumlah || 0).toLocaleString('id-ID')}</strong> Orang (${katPersen.toFixed(1)}%)
+                                <strong>${Number(kat.jumlah || 0).toLocaleString('id-ID')}</strong> ${escapeHtml(sebUnitText)}${pesertaInfo} (${katPersen.toFixed(1)}%)
                             </div>
                         </div>
                         <div class="cat-progress-bg">
@@ -2115,64 +2213,115 @@ document.addEventListener('DOMContentLoaded', function() {
                 `;
             });
             html += `</div></div>`;
-            if ((seb.kategori || []).length > 0) {
-                html += `<div style="margin-top:20px;overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;" aria-label="Tabel data sebaran peserta webinar"><thead><tr style="background:#f1f5f9;color:#09377D;text-align:left;"><th style="padding:9px 12px;border:1px solid #e2e8f0;">Kategori Peserta</th><th style="padding:9px 12px;border:1px solid #e2e8f0;text-align:right;">Jumlah (Orang)</th><th style="padding:9px 12px;border:1px solid #e2e8f0;text-align:right;">Persentase</th></tr></thead><tbody>`;
-                (seb.kategori || []).forEach(kat => {
-                    html += `<tr><td style="padding:8px 12px;border:1px solid #e2e8f0;">${escapeHtml(kat.label || '')}</td><td style="padding:8px 12px;border:1px solid #e2e8f0;text-align:right;">${Number(kat.jumlah || 0).toLocaleString('id-ID')}</td><td style="padding:8px 12px;border:1px solid #e2e8f0;text-align:right;">${Number(kat.persen || 0).toFixed(1)}%</td></tr>`;
+            if (sebKategori.length > 0) {
+                html += `<div style="margin-top:20px;overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;" aria-label="Tabel rekapitulasi capaian kegiatan"><thead><tr style="background:#f1f5f9;color:#09377D;text-align:left;"><th style="padding:9px 12px;border:1px solid #e2e8f0;">Program / Kategori</th><th style="padding:9px 12px;border:1px solid #e2e8f0;text-align:right;">Jumlah (${escapeHtml(sebUnitText)})</th>${hasPesertaCol ? '<th style="padding:9px 12px;border:1px solid #e2e8f0;text-align:right;">Jumlah Peserta</th>' : ''}<th style="padding:9px 12px;border:1px solid #e2e8f0;text-align:right;">Persentase</th></tr></thead><tbody>`;
+                sebKategori.forEach(kat => {
+                    html += `<tr><td style="padding:8px 12px;border:1px solid #e2e8f0;">${escapeHtml(kat.label || '')}</td><td style="padding:8px 12px;border:1px solid #e2e8f0;text-align:right;">${Number(kat.jumlah || 0).toLocaleString('id-ID')}</td>${hasPesertaCol ? `<td style="padding:8px 12px;border:1px solid #e2e8f0;text-align:right;">${Number(kat.peserta || 0).toLocaleString('id-ID')}</td>` : ''}<td style="padding:8px 12px;border:1px solid #e2e8f0;text-align:right;">${Number(kat.persen || 0).toFixed(1)}%</td></tr>`;
                 });
                 html += `</tbody></table></div>`;
             }
             html += `</section>`;
 
-            // PERUSAHAAN MITRA
-            const compList = dataset.perusahaan_mitra || [];
-            html += `
-                <section class="content-box">
-                    <div class="box-title-wrap">
-                        <h2 class="box-title">Perusahaan yang Telah Memperoleh Layanan Pengujian K3</h2>
-                        <span class="box-tag">Total: ${compList.length} Perusahaan</span>
-                    </div>
-                    <div class="companies-grid">
-            `;
-            compList.forEach(comp => {
-                const logo = safeLogoUrl(comp.resolved_logo);
-                const domain = isValidDomain(comp.domain) ? String(comp.domain).trim() : '';
-                const initials = comp.initials || 'K3';
+            // TABEL RINCIAN KEGIATAN TERLAKSANA
+            const namaBulanId = {1:'Januari',2:'Februari',3:'Maret',4:'April',5:'Mei',6:'Juni',7:'Juli',8:'Agustus',9:'September',10:'Oktober',11:'November',12:'Desember'};
+            const tabelList = dataset.tabel_kegiatan || [];
+            tabelList.forEach(tbl => {
+                const cols = tbl.kolom || [];
+                const rows = tbl.rows || [];
+                const rowMonths = Array.isArray(tbl.row_months) ? tbl.row_months : [];
+                const uniqueMonths = Array.from(new Set(rowMonths.map(m => Number(m)).filter(m => m >= 1 && m <= 12))).sort((a, b) => a - b);
+                const pesertaColIdx = (tbl.peserta_col_index !== null && tbl.peserta_col_index !== undefined && !isNaN(Number(tbl.peserta_col_index))) ? Number(tbl.peserta_col_index) : -1;
+
                 html += `
-                    <article class="company-card">
-                        <div class="company-header">
-                            <div class="company-logo-frame" title="${escapeHtml(comp.nama || '')}">
-                                <img src="${escapeHtml(logo || DEFAULT_WEB_LOGO)}" 
-                                     alt="Logo ${escapeHtml(comp.singkatan || comp.nama || '')}" 
-                                     class="company-logo-img${logo ? '' : ' company-logo-fallback-web'}"
-                                     loading="lazy"
-                                     decoding="async"
-                                     ${logo ? `data-domain="${escapeHtml(domain)}"` : 'data-logo-fallback-done="1"'}
-                                     data-initials="${escapeHtml(initials)}">
+                    <section class="content-box activity-table-card"
+                             data-total-kegiatan="${Number(tbl.total_kegiatan || 0)}"
+                             data-total-peserta="${Number(tbl.total_peserta || 0)}"
+                             data-peserta-col="${pesertaColIdx}">
+                        <div class="box-title-wrap">
+                            <div>
+                                <h2 class="box-title">${escapeHtml(tbl.judul || 'Rincian Kegiatan')}</h2>
+                                ${tbl.catatan ? `<p style="margin:4px 0 0;font-size:13px;color:#64748b;">${escapeHtml(tbl.catatan)}</p>` : ''}
                             </div>
-                            <div class="company-title-info">
-                                <h3 class="company-name">${escapeHtml(comp.nama || '')}</h3>
-                                <div class="company-bidang">${escapeHtml(comp.bidang || '')}</div>
-                            </div>
+                            <span class="box-tag activity-box-tag">${Number(tbl.total_kegiatan || 0).toLocaleString('id-ID')} Kegiatan &middot; ${Number(tbl.total_peserta || 0).toLocaleString('id-ID')} Peserta</span>
                         </div>
-                        <div class="company-badges">
-                            <span class="comp-badge-service">${escapeHtml(comp.layanan || 'Pengujian K3')}</span>
-                            <span class="comp-badge-status">${escapeHtml(comp.status || 'Selesai Terverifikasi')}</span>
-                        </div>
-                        <div class="company-details-table">
-                            <div class="comp-detail-row">
-                                <span class="label">Lokasi:</span>
-                                <span class="val">${escapeHtml(comp.lokasi || 'Sumatera Utara')}</span>
-                            </div>
-                            <div class="comp-detail-row">
-                                <span class="label">Periode:</span>
-                                <span class="val">${escapeHtml(comp.periode || dataset.periode_label || '')}</span>
-                            </div>
-                        </div>
-                    </article>
                 `;
+                if (uniqueMonths.length > 1) {
+                    html += `<div class="activity-month-filter" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:14px;"><span class="selector-label" style="margin-right:4px;">Filter Bulan:</span><button type="button" class="period-pill activity-month-pill active" data-month="all">Semua Bulan</button>`;
+                    uniqueMonths.forEach(mNum => {
+                        html += `<button type="button" class="period-pill activity-month-pill" data-month="${mNum}">${escapeHtml(namaBulanId[mNum] || ('Bulan ' + mNum))}</button>`;
+                    });
+                    html += `</div>`;
+                }
+                if (rows.length > 0) {
+                    html += `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;" aria-label="${escapeHtml(tbl.judul || 'Tabel Kegiatan')}"><thead><tr style="background:#f1f5f9;color:#09377D;text-align:left;"><th style="padding:9px 12px;border:1px solid #e2e8f0;width:44px;text-align:center;">No</th>`;
+                    cols.forEach(c => {
+                        html += `<th style="padding:9px 12px;border:1px solid #e2e8f0;">${escapeHtml(c)}</th>`;
+                    });
+                    html += `</tr></thead><tbody>`;
+                    rows.forEach((row, rIdx) => {
+                        const rMonth = Number(rowMonths[rIdx] || 0);
+                        html += `<tr data-month="${rMonth}"><td class="activity-row-no" style="padding:8px 12px;border:1px solid #e2e8f0;text-align:center;color:#64748b;">${rIdx + 1}</td>`;
+                        row.forEach((cell, cIdx) => {
+                            html += `<td data-col="${cIdx}" style="padding:8px 12px;border:1px solid #e2e8f0;">${escapeHtml(cell)}</td>`;
+                        });
+                        html += `</tr>`;
+                    });
+                    html += `</tbody></table></div>`;
+                }
+                html += `</section>`;
             });
-            html += `</div></section>`;
+
+            // PERUSAHAAN MITRA (SAMPEL REPRESENTATIF)
+            const compList = dataset.perusahaan_mitra || [];
+            if (compList.length > 0) {
+                html += `
+                    <section class="content-box">
+                        <div class="box-title-wrap">
+                            <h2 class="box-title">Perusahaan &amp; Instansi Mitra (Sampel Representatif)</h2>
+                            <span class="box-tag">Sampel: ${compList.length} Perusahaan/Instansi</span>
+                        </div>
+                        <div class="companies-grid">
+                `;
+                compList.forEach(comp => {
+                    const logo = safeLogoUrl(comp.resolved_logo);
+                    const domain = isValidDomain(comp.domain) ? String(comp.domain).trim() : '';
+                    const initials = comp.initials || 'K3';
+                    html += `
+                        <article class="company-card">
+                            <div class="company-header">
+                                <div class="company-logo-frame" title="${escapeHtml(comp.nama || '')}">
+                                    <img src="${escapeHtml(logo || DEFAULT_WEB_LOGO)}" 
+                                         alt="Logo ${escapeHtml(comp.singkatan || comp.nama || '')}" 
+                                         class="company-logo-img${logo ? '' : ' company-logo-fallback-web'}"
+                                         loading="lazy"
+                                         decoding="async"
+                                         ${logo ? `data-domain="${escapeHtml(domain)}"` : 'data-logo-fallback-done="1"'}
+                                         data-initials="${escapeHtml(initials)}">
+                                </div>
+                                <div class="company-title-info">
+                                    <h3 class="company-name">${escapeHtml(comp.nama || '')}</h3>
+                                    <div class="company-bidang">${escapeHtml(comp.bidang || '')}</div>
+                                </div>
+                            </div>
+                            <div class="company-badges">
+                                <span class="comp-badge-service">${escapeHtml(comp.layanan || 'Pengujian K3')}</span>
+                                <span class="comp-badge-status">${escapeHtml(comp.status || 'Selesai Terverifikasi')}</span>
+                            </div>
+                            <div class="company-details-table">
+                                <div class="comp-detail-row">
+                                    <span class="label">Lokasi:</span>
+                                    <span class="val">${escapeHtml(comp.lokasi || 'Sumatera Utara')}</span>
+                                </div>
+                                <div class="comp-detail-row">
+                                    <span class="label">Periode:</span>
+                                    <span class="val">${escapeHtml(comp.periode || dataset.periode_label || '')}</span>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                });
+                html += `</div></section>`;
+            }
 
             if (reportContentWrap) {
                 reportContentWrap.innerHTML = html;
@@ -2345,60 +2494,84 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         const sasList = Array.isArray(ds.sasaran_strategis) ? ds.sasaran_strategis : [];
-        const sasSum = sasList.reduce((acc, s) => acc + Number(s.persen || 0), 0);
-        const sasAvg = sasList.length > 0 ? (sasSum / sasList.length) : 0;
-        const sasDone = sasList.filter(s => Number(s.persen || 0) >= 100).length;
-        model.sections.push({
-            title: 'SASARAN STRATEGIS DAN CAPAIAN KINERJA',
-            rows: sasList.map(s => ({
-                col1: (s.no ? s.no + '. ' : '') + (s.indikator || s.sasaran || '-'),
-                sub1: s.sasaran ? ('Sasaran: ' + s.sasaran) : '',
-                col2: Number(s.target || 0).toLocaleString('id-ID') + (s.satuan ? ' ' + s.satuan : ''),
-                col3: Number(s.realisasi || 0).toLocaleString('id-ID') + (s.satuan ? ' ' + s.satuan : ''),
-                col4: Number(s.persen || 0).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + '%'
-            })),
-            summaryLabel: 'Rata-Rata Capaian Sasaran Strategis',
-            summaryCol2: sasList.length + ' Indikator',
-            summaryCol3: sasDone + ' Tercapai Penuh',
-            summaryCol4: sasAvg.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%'
-        });
+        if (sasList.length > 0) {
+            const sasSum = sasList.reduce((acc, s) => acc + Number(s.persen || 0), 0);
+            const sasAvg = sasSum / sasList.length;
+            const sasDone = sasList.filter(s => Number(s.persen || 0) >= 100).length;
+            model.sections.push({
+                title: 'SASARAN STRATEGIS DAN CAPAIAN KINERJA',
+                rows: sasList.map(s => ({
+                    col1: (s.no ? s.no + '. ' : '') + (s.indikator || s.sasaran || '-'),
+                    sub1: s.sasaran ? ('Sasaran: ' + s.sasaran) : '',
+                    col2: Number(s.target || 0).toLocaleString('id-ID') + (s.satuan ? ' ' + s.satuan : ''),
+                    col3: Number(s.realisasi || 0).toLocaleString('id-ID') + (s.satuan ? ' ' + s.satuan : ''),
+                    col4: Number(s.persen || 0).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + '%'
+                })),
+                summaryLabel: 'Rata-Rata Capaian Sasaran Strategis',
+                summaryCol2: sasList.length + ' Indikator',
+                summaryCol3: sasDone + ' Tercapai Penuh',
+                summaryCol4: sasAvg.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%'
+            });
+        }
 
         const seb = ds.sebaran_peserta_webinar || {};
         const sebList = Array.isArray(seb.kategori) ? seb.kategori : [];
-        const totalPeserta = (seb.total != null)
+        const sebSatuan = seb.satuan || 'Orang';
+        const totalSeb = (seb.total != null)
             ? Number(seb.total)
             : sebList.reduce((acc, c) => acc + Number(c.jumlah || 0), 0);
         const totalPct = sebList.reduce((acc, c) => acc + Number(c.persen || 0), 0);
         model.sections.push({
-            title: 'SEBARAN PESERTA EDUKASI K3',
+            title: (seb.judul || 'REKAPITULASI KEGIATAN TERLAKSANA').toUpperCase(),
             rows: sebList.map(c => ({
                 col1: c.label || '-',
                 sub1: '',
-                col2: seb.judul || 'Peserta Edukasi K3',
-                col3: Number(c.jumlah || 0).toLocaleString('id-ID') + ' Orang',
+                col2: (c.peserta != null) ? (Number(c.peserta).toLocaleString('id-ID') + ' Peserta') : (seb.judul || 'Kegiatan K3'),
+                col3: Number(c.jumlah || 0).toLocaleString('id-ID') + ' ' + sebSatuan,
                 col4: Number(c.persen || 0).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '%'
             })),
-            summaryLabel: 'Total Peserta Edukasi K3',
+            summaryLabel: 'Total ' + (seb.judul || 'Kegiatan Terlaksana'),
             summaryCol2: sebList.length + ' Kategori',
-            summaryCol3: totalPeserta.toLocaleString('id-ID') + ' Orang',
+            summaryCol3: totalSeb.toLocaleString('id-ID') + ' ' + sebSatuan,
             summaryCol4: sebList.length > 0 ? totalPct.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '%' : '0%'
         });
 
-        const compList = Array.isArray(ds.perusahaan_mitra) ? ds.perusahaan_mitra : [];
-        model.sections.push({
-            title: 'DAFTAR PERUSAHAAN MITRA LAYANAN K3',
-            rows: compList.map(c => ({
-                col1: c.nama || '-',
-                sub1: c.bidang || '',
-                col2: (c.layanan || 'Pengujian K3') + (c.lokasi ? ' - ' + c.lokasi : ''),
-                col3: c.periode || ds.periode_label || '-',
-                col4: c.status || 'Selesai Terverifikasi'
-            })),
-            summaryLabel: 'Total Perusahaan Mitra Terlayani',
-            summaryCol2: '-',
-            summaryCol3: compList.length + ' Perusahaan',
-            summaryCol4: compList.length > 0 ? 'Terverifikasi' : '-'
+        const tabelList = Array.isArray(ds.tabel_kegiatan) ? ds.tabel_kegiatan : [];
+        tabelList.forEach(tbl => {
+            const rows = Array.isArray(tbl.rows) ? tbl.rows : [];
+            model.sections.push({
+                title: (tbl.judul || 'RINCIAN KEGIATAN').toUpperCase(),
+                rows: rows.map(r => ({
+                    col1: r[1] || r[0] || '-',
+                    sub1: r[2] && r.length >= 3 ? (r[0] || '') : '',
+                    col2: r.length >= 3 ? (r[2] || '-') : (r[0] || '-'),
+                    col3: r.length >= 4 ? (r[2] + ' Peserta') : (r.length === 3 && /^\d+$/.test(String(r[2])) ? (r[2] + ' Peserta') : '-'),
+                    col4: r.length >= 4 ? (r[3] || 'Selesai') : 'Terlaksana'
+                })),
+                summaryLabel: 'Total ' + (tbl.judul || 'Kegiatan'),
+                summaryCol2: (tbl.catatan || '-'),
+                summaryCol3: Number(tbl.total_kegiatan || 0).toLocaleString('id-ID') + ' Kegiatan',
+                summaryCol4: Number(tbl.total_peserta || 0).toLocaleString('id-ID') + ' Peserta'
+            });
         });
+
+        const compList = Array.isArray(ds.perusahaan_mitra) ? ds.perusahaan_mitra : [];
+        if (compList.length > 0) {
+            model.sections.push({
+                title: 'PERUSAHAAN & INSTANSI MITRA (SAMPEL REPRESENTATIF)',
+                rows: compList.map(c => ({
+                    col1: c.nama || '-',
+                    sub1: c.bidang || '',
+                    col2: (c.layanan || 'Layanan K3') + (c.lokasi ? ' - ' + c.lokasi : ''),
+                    col3: c.periode || ds.periode_label || '-',
+                    col4: c.status || 'Selesai'
+                })),
+                summaryLabel: 'Sampel Perusahaan / Instansi Mitra',
+                summaryCol2: '-',
+                summaryCol3: compList.length + ' Sampel',
+                summaryCol4: 'Terverifikasi'
+            });
+        }
 
         return model;
     }
@@ -2746,6 +2919,57 @@ ${bodyRows}
     window.addEventListener('beforeprint', function() {
         const ds = getActiveDataset(currentTipe, currentTahun, currentBulan);
         renderFormalReportSheet(ds, bundle.meta || {});
+    });
+
+    // Filter bulan per jenis kegiatan
+    document.addEventListener('click', function(e) {
+        const pill = e.target.closest('.activity-month-pill');
+        if (!pill) return;
+
+        const card = pill.closest('.activity-table-card');
+        if (!card) return;
+
+        const selectedMonth = String(pill.dataset.month || 'all');
+        card.querySelectorAll('.activity-month-pill').forEach(btn => {
+            btn.classList.toggle('active', btn === pill);
+        });
+
+        const pesertaCol = Number(card.dataset.pesertaCol);
+        const rows = card.querySelectorAll('tbody tr');
+        let visibleCount = 0;
+        let visiblePeserta = 0;
+
+        rows.forEach(tr => {
+            const rowMonth = String(tr.dataset.month || '');
+            const show = (selectedMonth === 'all' || rowMonth === selectedMonth);
+            tr.style.display = show ? '' : 'none';
+            if (show) {
+                visibleCount++;
+                const noCell = tr.querySelector('.activity-row-no');
+                if (noCell) noCell.textContent = String(visibleCount);
+
+                if (pesertaCol >= 0) {
+                    const pCell = tr.querySelector('td[data-col="' + pesertaCol + '"]');
+                    if (pCell) {
+                        const num = parseInt(String(pCell.textContent || '').replace(/[^\d]/g, ''), 10);
+                        if (!isNaN(num)) visiblePeserta += num;
+                    }
+                }
+            }
+        });
+
+        const tag = card.querySelector('.activity-box-tag');
+        if (tag) {
+            if (selectedMonth === 'all') {
+                const totKeg = Number(card.dataset.totalKegiatan || visibleCount);
+                const totPes = Number(card.dataset.totalPeserta || visiblePeserta);
+                tag.textContent = totKeg.toLocaleString('id-ID') + ' Kegiatan \u00b7 ' + totPes.toLocaleString('id-ID') + ' Peserta';
+            } else if (pesertaCol >= 0) {
+                tag.textContent = visibleCount.toLocaleString('id-ID') + ' Kegiatan \u00b7 ' + visiblePeserta.toLocaleString('id-ID') + ' Peserta';
+            } else {
+                tag.textContent = visibleCount.toLocaleString('id-ID') + ' Baris Data';
+            }
+        }
     });
 
     // Initial Chart & Formal Report Sheet render

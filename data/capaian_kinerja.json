@@ -1,8 +1,8 @@
 {
     "meta": {
-        "title": "Sasaran Strategis & Capaian Kinerja Balai K3 Medan",
+        "title": "Capaian Kinerja & Pelaksanaan Kegiatan Balai K3 Medan",
         "tahun_aktif": 2026,
-        "periode_aktif": "Januari 2026",
+        "periode_aktif": "Januari - Juli 2026",
         "regulasi": "Permenaker No. 1/2022",
         "status": "Data Terverifikasi"
     },
@@ -16,167 +16,1215 @@
             "badge_periode": "Laporan Bulanan",
             "ringkasan_eksekutif": {
                 "judul": "Capaian Kinerja Periode Januari 2026",
-                "deskripsi": "Pelaksanaan program keselamatan dan kesehatan kerja, realisasi pelayanan pengujian teknis lingkungan kerja, pembinaan ketenagakerjaan, serta capaian PNBP Balai K3 Medan."
+                "deskripsi": "Rekapitulasi pelaksanaan kegiatan pembinaan, edukasi, dan sosialisasi K3 Balai K3 Medan periode Januari 2026."
             },
             "kpi_utama": [
                 {
-                    "id": "pnbp",
-                    "label": "Realisasi PNBP",
-                    "nilai": 35870000,
-                    "format": "Rp 35.870.000",
-                    "keterangan": "Penerimaan jasa pengujian teknis K3"
+                    "id": "total_kegiatan",
+                    "label": "Total Kegiatan Terlaksana",
+                    "nilai": 1,
+                    "format": "1 Kegiatan",
+                    "keterangan": "Kegiatan terlaksana pada Januari 2026"
                 },
                 {
-                    "id": "perusahaan",
-                    "label": "Perusahaan Terlayani",
-                    "nilai": 4,
-                    "format": "4 Perusahaan",
-                    "keterangan": "Badan usaha terlayani uji lingkungan kerja"
-                },
-                {
-                    "id": "peserta",
-                    "label": "Peserta Edukasi K3",
+                    "id": "total_peserta",
+                    "label": "Total Peserta Edukasi K3",
                     "nilai": 590,
-                    "format": "590 Orang",
-                    "keterangan": "Peserta sosialisasi & webinar K3"
+                    "format": "590 Peserta",
+                    "keterangan": "Akumulasi peserta pada Januari 2026"
                 },
                 {
                     "id": "sosialisasi",
                     "label": "Kegiatan Sosialisasi",
-                    "nilai": 16,
-                    "format": "16 Sesi",
-                    "keterangan": "Sesi pembinaan tatap muka offline"
+                    "nilai": 0,
+                    "format": "0 Kegiatan",
+                    "keterangan": "0 peserta sosialisasi"
+                },
+                {
+                    "id": "edukasi_teknis",
+                    "label": "Toolbox, Webinar & Bimtek",
+                    "nilai": 1,
+                    "format": "1 Kegiatan",
+                    "keterangan": "590 peserta edukasi teknis"
                 }
             ],
-            "sasaran_strategis": [
-                {
-                    "no": 1,
-                    "sasaran": "Terlaksananya Pelayanan Pengujian K3",
-                    "indikator": "Jumlah obyek K3 yang mendapatkan layanan pengujian K3",
-                    "target": 350,
-                    "satuan": "Badan Usaha",
-                    "realisasi": 4,
-                    "persen": 1.14,
-                    "keterangan": "Realisasi bulan Januari mencapai 4 badan usaha dari target 350 badan usaha."
-                },
-                {
-                    "no": 2,
-                    "sasaran": "Terlaksananya Pelayanan Pengujian K3",
-                    "indikator": "Jumlah tenaga kerja yang ditingkatkan kapasitasnya atau memperoleh pembinaan K3",
-                    "target": 300,
-                    "satuan": "Orang",
-                    "realisasi": 590,
-                    "persen": 196.67,
-                    "keterangan": "Realisasi mencapai 590 orang melalui penyelenggaraan Webinar Nasional Toolbox Meeting K3."
-                },
-                {
-                    "no": 3,
-                    "sasaran": "Terlaksananya Pelayanan Pengujian K3",
-                    "indikator": "Jumlah obyek K3 yang mendapatkan pendampingan SMK3",
-                    "target": 20,
-                    "satuan": "Obyek",
-                    "realisasi": 0,
-                    "persen": 0.0,
-                    "keterangan": "Tahapan pendampingan SMK3 dijadwalkan mulai Triwulan II 2026."
-                },
-                {
-                    "no": 4,
-                    "sasaran": "Terlaksananya Dukungan Manajemen Ditjen Binwasnaker dan K3",
-                    "indikator": "Layanan Dukungan Manajemen Internal",
-                    "target": 1,
-                    "satuan": "Layanan",
-                    "realisasi": 1,
-                    "persen": 100.0,
-                    "keterangan": "Dukungan operasional dan tata kelola internal terlaksana 100% optimal."
-                }
-            ],
+            "sasaran_strategis": [],
             "sebaran_peserta_webinar": {
-                "judul": "Rincian Peserta Webinar Nasional (Toolbox Meeting)",
-                "total": 590,
+                "judul": "Jumlah Kegiatan Terlaksana",
+                "satuan": "Kegiatan",
+                "total": 1,
                 "kategori": [
                     {
-                        "label": "Instansi Pemerintah",
-                        "jumlah": 361,
-                        "persen": 61.2,
-                        "warna": "#09377D"
-                    },
-                    {
-                        "label": "Masyarakat Umum",
-                        "jumlah": 117,
-                        "persen": 19.8,
-                        "warna": "#1E40AF"
-                    },
-                    {
-                        "label": "Perusahaan",
-                        "jumlah": 81,
-                        "persen": 13.7,
-                        "warna": "#2563EB"
-                    },
-                    {
-                        "label": "Akademisi",
-                        "jumlah": 20,
-                        "persen": 3.4,
-                        "warna": "#4F46E5"
-                    },
-                    {
-                        "label": "Mahasiswa",
-                        "jumlah": 11,
-                        "persen": 1.9,
-                        "warna": "#93C5FD"
+                        "label": "Toolbox Meeting",
+                        "jumlah": 1,
+                        "peserta": 590,
+                        "persen": 100,
+                        "warna": "#F59E0B"
                     }
                 ]
             },
+            "tabel_kegiatan": [
+                {
+                    "id": "toolbox",
+                    "judul": "Tabel Kegiatan Toolbox Meeting",
+                    "total_kegiatan": 1,
+                    "total_peserta": 590,
+                    "peserta_col_index": 2,
+                    "catatan": "Periode Januari 2026",
+                    "kolom": [
+                        "Tanggal",
+                        "Judul Kegiatan",
+                        "Jumlah Peserta"
+                    ],
+                    "row_months": [
+                        1
+                    ],
+                    "rows": [
+                        [
+                            "23 Jan 2026",
+                            "Optimalisasi Safety Briefing untuk Peningkatan Awareness K3",
+                            "590"
+                        ]
+                    ]
+                }
+            ],
+            "perusahaan_mitra": []
+        },
+        "2026-02": {
+            "id": "2026-02",
+            "tipe": "bulanan",
+            "tahun": 2026,
+            "bulan": "02",
+            "periode_label": "Februari 2026",
+            "badge_periode": "Laporan Bulanan",
+            "ringkasan_eksekutif": {
+                "judul": "Capaian Kinerja Periode Februari 2026",
+                "deskripsi": "Rekapitulasi pelaksanaan kegiatan pembinaan, edukasi, dan sosialisasi K3 Balai K3 Medan periode Februari 2026."
+            },
+            "kpi_utama": [
+                {
+                    "id": "total_kegiatan",
+                    "label": "Total Kegiatan Terlaksana",
+                    "nilai": 8,
+                    "format": "8 Kegiatan",
+                    "keterangan": "Kegiatan terlaksana pada Februari 2026"
+                },
+                {
+                    "id": "total_peserta",
+                    "label": "Total Peserta Edukasi K3",
+                    "nilai": 1388,
+                    "format": "1.388 Peserta",
+                    "keterangan": "Akumulasi peserta pada Februari 2026"
+                },
+                {
+                    "id": "sosialisasi",
+                    "label": "Kegiatan Sosialisasi",
+                    "nilai": 6,
+                    "format": "6 Kegiatan",
+                    "keterangan": "123 peserta sosialisasi"
+                },
+                {
+                    "id": "edukasi_teknis",
+                    "label": "Toolbox, Webinar & Bimtek",
+                    "nilai": 2,
+                    "format": "2 Kegiatan",
+                    "keterangan": "1.265 peserta edukasi teknis"
+                }
+            ],
+            "sasaran_strategis": [],
+            "sebaran_peserta_webinar": {
+                "judul": "Jumlah Kegiatan Terlaksana",
+                "satuan": "Kegiatan",
+                "total": 8,
+                "kategori": [
+                    {
+                        "label": "Toolbox Meeting",
+                        "jumlah": 2,
+                        "peserta": 1265,
+                        "persen": 25,
+                        "warna": "#F59E0B"
+                    },
+                    {
+                        "label": "Sosialisasi",
+                        "jumlah": 6,
+                        "peserta": 123,
+                        "persen": 75,
+                        "warna": "#3B82F6"
+                    }
+                ]
+            },
+            "tabel_kegiatan": [
+                {
+                    "id": "toolbox",
+                    "judul": "Tabel Kegiatan Toolbox Meeting",
+                    "total_kegiatan": 2,
+                    "total_peserta": 1265,
+                    "peserta_col_index": 2,
+                    "catatan": "Periode Februari 2026",
+                    "kolom": [
+                        "Tanggal",
+                        "Judul Kegiatan",
+                        "Jumlah Peserta"
+                    ],
+                    "row_months": [
+                        2,
+                        2
+                    ],
+                    "rows": [
+                        [
+                            "20 Feb 2026",
+                            "Manajemen Penanganan Material Berat",
+                            "543"
+                        ],
+                        [
+                            "06 Feb 2026",
+                            "Identifikasi Unsafe Action dan Unsafe Condition di Tempat Kerja",
+                            "722"
+                        ]
+                    ]
+                },
+                {
+                    "id": "sosialisasi",
+                    "judul": "Tabel Pelaksanaan Sosialisasi",
+                    "total_kegiatan": 6,
+                    "total_peserta": 123,
+                    "peserta_col_index": 2,
+                    "catatan": "Periode Februari 2026",
+                    "kolom": [
+                        "Lokasi / Perusahaan",
+                        "Topik / Judul",
+                        "Peserta",
+                        "Laporan"
+                    ],
+                    "row_months": [
+                        2,
+                        2,
+                        2,
+                        2,
+                        2,
+                        2
+                    ],
+                    "rows": [
+                        [
+                            "PT Victorindo Ferro Nusantara",
+                            "Manajemen Risiko",
+                            "33",
+                            "Selesai"
+                        ],
+                        [
+                            "Pramita Lab HM Yamin",
+                            "Manajemen Risiko",
+                            "13",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Era Karya Jatayumas",
+                            "Manajemen Risiko",
+                            "12",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Gold Coin Indonesia",
+                            "SMK3",
+                            "17",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Dextonindo Persada",
+                            "SMK3",
+                            "21",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Intibumi Alumindotama",
+                            "Manajemen Risiko",
+                            "27",
+                            "Selesai"
+                        ]
+                    ]
+                }
+            ],
+            "perusahaan_mitra": []
+        },
+        "2026-03": {
+            "id": "2026-03",
+            "tipe": "bulanan",
+            "tahun": 2026,
+            "bulan": "03",
+            "periode_label": "Maret 2026",
+            "badge_periode": "Laporan Bulanan",
+            "ringkasan_eksekutif": {
+                "judul": "Capaian Kinerja Periode Maret 2026",
+                "deskripsi": "Rekapitulasi pelaksanaan kegiatan pembinaan, edukasi, dan sosialisasi K3 Balai K3 Medan periode Maret 2026."
+            },
+            "kpi_utama": [
+                {
+                    "id": "total_kegiatan",
+                    "label": "Total Kegiatan Terlaksana",
+                    "nilai": 3,
+                    "format": "3 Kegiatan",
+                    "keterangan": "Kegiatan terlaksana pada Maret 2026"
+                },
+                {
+                    "id": "total_peserta",
+                    "label": "Total Peserta Edukasi K3",
+                    "nilai": 534,
+                    "format": "534 Peserta",
+                    "keterangan": "Akumulasi peserta pada Maret 2026"
+                },
+                {
+                    "id": "sosialisasi",
+                    "label": "Kegiatan Sosialisasi",
+                    "nilai": 2,
+                    "format": "2 Kegiatan",
+                    "keterangan": "60 peserta sosialisasi"
+                },
+                {
+                    "id": "edukasi_teknis",
+                    "label": "Toolbox, Webinar & Bimtek",
+                    "nilai": 1,
+                    "format": "1 Kegiatan",
+                    "keterangan": "474 peserta edukasi teknis"
+                }
+            ],
+            "sasaran_strategis": [],
+            "sebaran_peserta_webinar": {
+                "judul": "Jumlah Kegiatan Terlaksana",
+                "satuan": "Kegiatan",
+                "total": 3,
+                "kategori": [
+                    {
+                        "label": "Toolbox Meeting",
+                        "jumlah": 1,
+                        "peserta": 474,
+                        "persen": 33.3,
+                        "warna": "#F59E0B"
+                    },
+                    {
+                        "label": "Sosialisasi",
+                        "jumlah": 2,
+                        "peserta": 60,
+                        "persen": 66.7,
+                        "warna": "#3B82F6"
+                    }
+                ]
+            },
+            "tabel_kegiatan": [
+                {
+                    "id": "toolbox",
+                    "judul": "Tabel Kegiatan Toolbox Meeting",
+                    "total_kegiatan": 1,
+                    "total_peserta": 474,
+                    "peserta_col_index": 2,
+                    "catatan": "Periode Maret 2026",
+                    "kolom": [
+                        "Tanggal",
+                        "Judul Kegiatan",
+                        "Jumlah Peserta"
+                    ],
+                    "row_months": [
+                        3
+                    ],
+                    "rows": [
+                        [
+                            "13 Mar 2026",
+                            "Penerapan Log Out, Tag Out dan Try Out (LOTOTO) di Tempat Kerja",
+                            "474"
+                        ]
+                    ]
+                },
+                {
+                    "id": "sosialisasi",
+                    "judul": "Tabel Pelaksanaan Sosialisasi",
+                    "total_kegiatan": 2,
+                    "total_peserta": 60,
+                    "peserta_col_index": 2,
+                    "catatan": "Periode Maret 2026",
+                    "kolom": [
+                        "Lokasi / Perusahaan",
+                        "Topik / Judul",
+                        "Peserta",
+                        "Laporan"
+                    ],
+                    "row_months": [
+                        3,
+                        3
+                    ],
+                    "rows": [
+                        [
+                            "LABKESMAS",
+                            "SMK3 & Manajemen Risiko",
+                            "40",
+                            "Selesai"
+                        ],
+                        [
+                            "PT AGRO RAYA MAS",
+                            "SMK3 & P3K",
+                            "20",
+                            "Selesai"
+                        ]
+                    ]
+                }
+            ],
+            "perusahaan_mitra": []
+        },
+        "2026-04": {
+            "id": "2026-04",
+            "tipe": "bulanan",
+            "tahun": 2026,
+            "bulan": "04",
+            "periode_label": "April 2026",
+            "badge_periode": "Laporan Bulanan",
+            "ringkasan_eksekutif": {
+                "judul": "Capaian Kinerja Periode April 2026",
+                "deskripsi": "Rekapitulasi pelaksanaan kegiatan pembinaan, edukasi, dan sosialisasi K3 Balai K3 Medan periode April 2026."
+            },
+            "kpi_utama": [
+                {
+                    "id": "total_kegiatan",
+                    "label": "Total Kegiatan Terlaksana",
+                    "nilai": 6,
+                    "format": "6 Kegiatan",
+                    "keterangan": "Kegiatan terlaksana pada April 2026"
+                },
+                {
+                    "id": "total_peserta",
+                    "label": "Total Peserta Edukasi K3",
+                    "nilai": 568,
+                    "format": "568 Peserta",
+                    "keterangan": "Akumulasi peserta pada April 2026"
+                },
+                {
+                    "id": "sosialisasi",
+                    "label": "Kegiatan Sosialisasi",
+                    "nilai": 5,
+                    "format": "5 Kegiatan",
+                    "keterangan": "130 peserta sosialisasi"
+                },
+                {
+                    "id": "edukasi_teknis",
+                    "label": "Toolbox, Webinar & Bimtek",
+                    "nilai": 1,
+                    "format": "1 Kegiatan",
+                    "keterangan": "438 peserta edukasi teknis"
+                }
+            ],
+            "sasaran_strategis": [],
+            "sebaran_peserta_webinar": {
+                "judul": "Jumlah Kegiatan Terlaksana",
+                "satuan": "Kegiatan",
+                "total": 6,
+                "kategori": [
+                    {
+                        "label": "Toolbox Meeting",
+                        "jumlah": 1,
+                        "peserta": 438,
+                        "persen": 16.7,
+                        "warna": "#F59E0B"
+                    },
+                    {
+                        "label": "Sosialisasi",
+                        "jumlah": 5,
+                        "peserta": 130,
+                        "persen": 83.3,
+                        "warna": "#3B82F6"
+                    }
+                ]
+            },
+            "tabel_kegiatan": [
+                {
+                    "id": "toolbox",
+                    "judul": "Tabel Kegiatan Toolbox Meeting",
+                    "total_kegiatan": 1,
+                    "total_peserta": 438,
+                    "peserta_col_index": 2,
+                    "catatan": "Periode April 2026",
+                    "kolom": [
+                        "Tanggal",
+                        "Judul Kegiatan",
+                        "Jumlah Peserta"
+                    ],
+                    "row_months": [
+                        4
+                    ],
+                    "rows": [
+                        [
+                            "24 Apr 2026",
+                            "Perancangan Tata Letak Fasilitas Kerja Sesuai Aspek K3",
+                            "438"
+                        ]
+                    ]
+                },
+                {
+                    "id": "sosialisasi",
+                    "judul": "Tabel Pelaksanaan Sosialisasi",
+                    "total_kegiatan": 5,
+                    "total_peserta": 130,
+                    "peserta_col_index": 2,
+                    "catatan": "Periode April 2026",
+                    "kolom": [
+                        "Lokasi / Perusahaan",
+                        "Topik / Judul",
+                        "Peserta",
+                        "Laporan"
+                    ],
+                    "row_months": [
+                        4,
+                        4,
+                        4,
+                        4,
+                        4
+                    ],
+                    "rows": [
+                        [
+                            "PT Gea",
+                            "SMK3 & Manajemen Risiko",
+                            "29",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Mabar Feed",
+                            "SMK3 & Manajemen Risiko",
+                            "19",
+                            "Selesai"
+                        ],
+                        [
+                            "PT KAI",
+                            "SMK3 & Manajemen Risiko",
+                            "30",
+                            "Belum"
+                        ],
+                        [
+                            "Hotel Sinabung Hills Berastagi",
+                            "SMK3 & Manajemen Risiko",
+                            "16",
+                            "Selesai"
+                        ],
+                        [
+                            "Hotel Sibayak Internasional Berastagi",
+                            "SMK3 & Manajemen Risiko",
+                            "36",
+                            "Selesai"
+                        ]
+                    ]
+                }
+            ],
+            "perusahaan_mitra": []
+        },
+        "2026-05": {
+            "id": "2026-05",
+            "tipe": "bulanan",
+            "tahun": 2026,
+            "bulan": "05",
+            "periode_label": "Mei 2026",
+            "badge_periode": "Laporan Bulanan",
+            "ringkasan_eksekutif": {
+                "judul": "Capaian Kinerja Periode Mei 2026",
+                "deskripsi": "Rekapitulasi pelaksanaan kegiatan pembinaan, edukasi, dan sosialisasi K3 Balai K3 Medan periode Mei 2026."
+            },
+            "kpi_utama": [
+                {
+                    "id": "total_kegiatan",
+                    "label": "Total Kegiatan Terlaksana",
+                    "nilai": 3,
+                    "format": "3 Kegiatan",
+                    "keterangan": "Kegiatan terlaksana pada Mei 2026"
+                },
+                {
+                    "id": "total_peserta",
+                    "label": "Total Peserta Edukasi K3",
+                    "nilai": 77,
+                    "format": "77 Peserta",
+                    "keterangan": "Akumulasi peserta pada Mei 2026"
+                },
+                {
+                    "id": "sosialisasi",
+                    "label": "Kegiatan Sosialisasi",
+                    "nilai": 2,
+                    "format": "2 Kegiatan",
+                    "keterangan": "47 peserta sosialisasi"
+                },
+                {
+                    "id": "edukasi_teknis",
+                    "label": "Toolbox, Webinar & Bimtek",
+                    "nilai": 1,
+                    "format": "1 Kegiatan",
+                    "keterangan": "30 peserta edukasi teknis"
+                }
+            ],
+            "sasaran_strategis": [],
+            "sebaran_peserta_webinar": {
+                "judul": "Jumlah Kegiatan Terlaksana",
+                "satuan": "Kegiatan",
+                "total": 3,
+                "kategori": [
+                    {
+                        "label": "Sosialisasi",
+                        "jumlah": 2,
+                        "peserta": 47,
+                        "persen": 66.7,
+                        "warna": "#3B82F6"
+                    },
+                    {
+                        "label": "Bimtek",
+                        "jumlah": 1,
+                        "peserta": 30,
+                        "persen": 33.3,
+                        "warna": "#10B981"
+                    }
+                ]
+            },
+            "tabel_kegiatan": [
+                {
+                    "id": "sosialisasi",
+                    "judul": "Tabel Pelaksanaan Sosialisasi",
+                    "total_kegiatan": 2,
+                    "total_peserta": 47,
+                    "peserta_col_index": 2,
+                    "catatan": "Periode Mei 2026",
+                    "kolom": [
+                        "Lokasi / Perusahaan",
+                        "Topik / Judul",
+                        "Peserta",
+                        "Laporan"
+                    ],
+                    "row_months": [
+                        5,
+                        5
+                    ],
+                    "rows": [
+                        [
+                            "PT Invilion Sagita",
+                            "SMK3 & Manajemen Risiko",
+                            "30",
+                            "Selesai"
+                        ],
+                        [
+                            "CV Boga Amanda",
+                            "Kebakaran & P3K",
+                            "17",
+                            "Selesai"
+                        ]
+                    ]
+                },
+                {
+                    "id": "bimtek",
+                    "judul": "Tabel Kegiatan Bimtek (Sebagian Perusahaan Mitra)",
+                    "total_kegiatan": 1,
+                    "total_peserta": 30,
+                    "peserta_col_index": null,
+                    "catatan": "Periode Mei 2026",
+                    "kolom": [
+                        "Periode",
+                        "Judul Kegiatan",
+                        "Nama Perusahaan"
+                    ],
+                    "row_months": [
+                        5,
+                        5,
+                        5,
+                        5,
+                        5,
+                        5
+                    ],
+                    "rows": [
+                        [
+                            "Mei 2026",
+                            "Bimtek Implementasi Manajemen Risiko K3 Berbasis HIRADC di Perusahaan",
+                            "RSU Bina Kasih"
+                        ],
+                        [
+                            "Mei 2026",
+                            "Bimtek Implementasi Manajemen Risiko K3 Berbasis HIRADC di Perusahaan",
+                            "PT Hakaaston Ruas Kutepat"
+                        ],
+                        [
+                            "Mei 2026",
+                            "Bimtek Implementasi Manajemen Risiko K3 Berbasis HIRADC di Perusahaan",
+                            "PT Asia Sakti Wahid Foods Manufacture"
+                        ],
+                        [
+                            "Mei 2026",
+                            "Bimtek Implementasi Manajemen Risiko K3 Berbasis HIRADC di Perusahaan",
+                            "PT Growth Asia Rubber Division"
+                        ],
+                        [
+                            "Mei 2026",
+                            "Bimtek Implementasi Manajemen Risiko K3 Berbasis HIRADC di Perusahaan",
+                            "PT Sinbar Persada Indonesia"
+                        ],
+                        [
+                            "Mei 2026",
+                            "Bimtek Implementasi Manajemen Risiko K3 Berbasis HIRADC di Perusahaan",
+                            "PT Saraswanti Anugerah Makmur, Tbk"
+                        ]
+                    ]
+                }
+            ],
+            "perusahaan_mitra": []
+        },
+        "2026-06": {
+            "id": "2026-06",
+            "tipe": "bulanan",
+            "tahun": 2026,
+            "bulan": "06",
+            "periode_label": "Juni 2026",
+            "badge_periode": "Laporan Bulanan",
+            "ringkasan_eksekutif": {
+                "judul": "Capaian Kinerja Periode Juni 2026",
+                "deskripsi": "Rekapitulasi pelaksanaan kegiatan pembinaan, edukasi, dan sosialisasi K3 Balai K3 Medan periode Juni 2026."
+            },
+            "kpi_utama": [
+                {
+                    "id": "total_kegiatan",
+                    "label": "Total Kegiatan Terlaksana",
+                    "nilai": 5,
+                    "format": "5 Kegiatan",
+                    "keterangan": "Kegiatan terlaksana pada Juni 2026"
+                },
+                {
+                    "id": "total_peserta",
+                    "label": "Total Peserta Edukasi K3",
+                    "nilai": 1670,
+                    "format": "1.670 Peserta",
+                    "keterangan": "Akumulasi peserta pada Juni 2026"
+                },
+                {
+                    "id": "sosialisasi",
+                    "label": "Kegiatan Sosialisasi",
+                    "nilai": 3,
+                    "format": "3 Kegiatan",
+                    "keterangan": "69 peserta sosialisasi"
+                },
+                {
+                    "id": "edukasi_teknis",
+                    "label": "Toolbox, Webinar & Bimtek",
+                    "nilai": 2,
+                    "format": "2 Kegiatan",
+                    "keterangan": "1.601 peserta edukasi teknis"
+                }
+            ],
+            "sasaran_strategis": [],
+            "sebaran_peserta_webinar": {
+                "judul": "Jumlah Kegiatan Terlaksana",
+                "satuan": "Kegiatan",
+                "total": 5,
+                "kategori": [
+                    {
+                        "label": "Webinar",
+                        "jumlah": 2,
+                        "peserta": 1601,
+                        "persen": 40,
+                        "warna": "#EF4444"
+                    },
+                    {
+                        "label": "Sosialisasi",
+                        "jumlah": 3,
+                        "peserta": 69,
+                        "persen": 60,
+                        "warna": "#3B82F6"
+                    }
+                ]
+            },
+            "tabel_kegiatan": [
+                {
+                    "id": "webinar",
+                    "judul": "Tabel Kegiatan Webinar",
+                    "total_kegiatan": 2,
+                    "total_peserta": 1601,
+                    "peserta_col_index": 2,
+                    "catatan": "Periode Juni 2026",
+                    "kolom": [
+                        "Tanggal",
+                        "Judul Kegiatan",
+                        "Jumlah Peserta"
+                    ],
+                    "row_months": [
+                        6,
+                        6
+                    ],
+                    "rows": [
+                        [
+                            "25 Jun 2026",
+                            "Optimalisasi APD sebagai Garis Pertahanan Terakhir Pengendalian Risiko K3",
+                            "603"
+                        ],
+                        [
+                            "03 Jun 2026",
+                            "Penguatan Implementasi SMK3 dalam Mewujudkan Tempat Kerja yang Aman dan Produktif",
+                            "998"
+                        ]
+                    ]
+                },
+                {
+                    "id": "sosialisasi",
+                    "judul": "Tabel Pelaksanaan Sosialisasi",
+                    "total_kegiatan": 3,
+                    "total_peserta": 69,
+                    "peserta_col_index": 2,
+                    "catatan": "Periode Juni 2026",
+                    "kolom": [
+                        "Lokasi / Perusahaan",
+                        "Topik / Judul",
+                        "Peserta",
+                        "Laporan"
+                    ],
+                    "row_months": [
+                        6,
+                        6,
+                        6
+                    ],
+                    "rows": [
+                        [
+                            "PT Merbaujaya Indahraya",
+                            "SMK3 & Manajemen Risiko",
+                            "27",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Rubber Hock Lie",
+                            "SMK3 & Manajemen Risiko",
+                            "22",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Aqua Farm Nusantara",
+                            "SMK3 & Manajemen Risiko",
+                            "20",
+                            "Selesai"
+                        ]
+                    ]
+                }
+            ],
+            "perusahaan_mitra": []
+        }
+    },
+    "laporan_tahunan": {
+        "2026": {
+            "id": "2026",
+            "tipe": "tahunan",
+            "tahun": 2026,
+            "periode_label": "Januari - Juli 2026",
+            "badge_periode": "Rekapitulasi 2026",
+            "ringkasan_eksekutif": {
+                "judul": "Capaian Pelaksanaan Kegiatan K3 Tahun 2026 (Januari - Juli)",
+                "deskripsi": "Rekapitulasi pelaksanaan program pembinaan, edukasi, dan sosialisasi Keselamatan dan Kesehatan Kerja (K3) Balai K3 Medan meliputi Sosialisasi, Toolbox Meeting, Webinar, dan Bimbingan Teknis."
+            },
+            "kpi_utama": [
+                {
+                    "id": "total_kegiatan",
+                    "label": "Total Kegiatan Terlaksana",
+                    "nilai": 29,
+                    "format": "29 Kegiatan",
+                    "keterangan": "Sosialisasi, Toolbox Meeting, Webinar & Bimtek"
+                },
+                {
+                    "id": "total_peserta",
+                    "label": "Total Peserta Edukasi K3",
+                    "nilai": 4909,
+                    "format": "4.909 Peserta",
+                    "keterangan": "Akumulasi peserta seluruh program pembinaan K3"
+                },
+                {
+                    "id": "sosialisasi",
+                    "label": "Kegiatan Sosialisasi",
+                    "nilai": 21,
+                    "format": "21 Kegiatan",
+                    "keterangan": "511 peserta dari perusahaan dan instansi"
+                },
+                {
+                    "id": "edukasi_teknis",
+                    "label": "Toolbox, Webinar & Bimtek",
+                    "nilai": 8,
+                    "format": "8 Kegiatan",
+                    "keterangan": "4.398 peserta (5 Toolbox, 2 Webinar, 1 Bimtek)"
+                }
+            ],
+            "sasaran_strategis": [],
+            "sebaran_peserta_webinar": {
+                "judul": "Jumlah Kegiatan Terlaksana",
+                "satuan": "Kegiatan",
+                "total": 29,
+                "kategori": [
+                    {
+                        "label": "Sosialisasi",
+                        "jumlah": 21,
+                        "peserta": 511,
+                        "persen": 72.4,
+                        "warna": "#3B82F6"
+                    },
+                    {
+                        "label": "Toolbox Meeting",
+                        "jumlah": 5,
+                        "peserta": 2767,
+                        "persen": 17.2,
+                        "warna": "#F59E0B"
+                    },
+                    {
+                        "label": "Webinar",
+                        "jumlah": 2,
+                        "peserta": 1601,
+                        "persen": 6.9,
+                        "warna": "#EF4444"
+                    },
+                    {
+                        "label": "Bimtek",
+                        "jumlah": 1,
+                        "peserta": 30,
+                        "persen": 3.4,
+                        "warna": "#10B981"
+                    }
+                ]
+            },
+            "tabel_kegiatan": [
+                {
+                    "id": "toolbox",
+                    "judul": "Tabel Kegiatan Toolbox Meeting",
+                    "total_kegiatan": 5,
+                    "total_peserta": 2767,
+                    "peserta_col_index": 2,
+                    "catatan": "Periode Januari - April 2026",
+                    "kolom": [
+                        "Tanggal",
+                        "Judul Kegiatan",
+                        "Jumlah Peserta"
+                    ],
+                    "row_months": [
+                        4,
+                        3,
+                        2,
+                        2,
+                        1
+                    ],
+                    "rows": [
+                        [
+                            "24 Apr 2026",
+                            "Perancangan Tata Letak Fasilitas Kerja Sesuai Aspek K3",
+                            "438"
+                        ],
+                        [
+                            "13 Mar 2026",
+                            "Penerapan Log Out, Tag Out dan Try Out (LOTOTO) di Tempat Kerja",
+                            "474"
+                        ],
+                        [
+                            "20 Feb 2026",
+                            "Manajemen Penanganan Material Berat",
+                            "543"
+                        ],
+                        [
+                            "06 Feb 2026",
+                            "Identifikasi Unsafe Action dan Unsafe Condition di Tempat Kerja",
+                            "722"
+                        ],
+                        [
+                            "23 Jan 2026",
+                            "Optimalisasi Safety Briefing untuk Peningkatan Awareness K3",
+                            "590"
+                        ]
+                    ]
+                },
+                {
+                    "id": "webinar",
+                    "judul": "Tabel Kegiatan Webinar",
+                    "total_kegiatan": 2,
+                    "total_peserta": 1601,
+                    "peserta_col_index": 2,
+                    "catatan": "Periode Juni 2026",
+                    "kolom": [
+                        "Tanggal",
+                        "Judul Kegiatan",
+                        "Jumlah Peserta"
+                    ],
+                    "row_months": [
+                        6,
+                        6
+                    ],
+                    "rows": [
+                        [
+                            "25 Jun 2026",
+                            "Optimalisasi APD sebagai Garis Pertahanan Terakhir Pengendalian Risiko K3",
+                            "603"
+                        ],
+                        [
+                            "03 Jun 2026",
+                            "Penguatan Implementasi SMK3 dalam Mewujudkan Tempat Kerja yang Aman dan Produktif",
+                            "998"
+                        ]
+                    ]
+                },
+                {
+                    "id": "sosialisasi",
+                    "judul": "Tabel Pelaksanaan Sosialisasi",
+                    "total_kegiatan": 21,
+                    "total_peserta": 511,
+                    "peserta_col_index": 2,
+                    "catatan": "Rincian kegiatan per bulan (Februari - Juni 2026 dari total 21 kegiatan)",
+                    "kolom": [
+                        "Lokasi / Perusahaan",
+                        "Topik / Judul",
+                        "Peserta",
+                        "Laporan"
+                    ],
+                    "row_months": [
+                        2,
+                        2,
+                        2,
+                        2,
+                        2,
+                        2,
+                        3,
+                        3,
+                        4,
+                        4,
+                        4,
+                        4,
+                        4,
+                        5,
+                        5,
+                        6,
+                        6,
+                        6
+                    ],
+                    "rows": [
+                        [
+                            "PT Victorindo Ferro Nusantara",
+                            "Manajemen Risiko",
+                            "33",
+                            "Selesai"
+                        ],
+                        [
+                            "Pramita Lab HM Yamin",
+                            "Manajemen Risiko",
+                            "13",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Era Karya Jatayumas",
+                            "Manajemen Risiko",
+                            "12",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Gold Coin Indonesia",
+                            "SMK3",
+                            "17",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Dextonindo Persada",
+                            "SMK3",
+                            "21",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Intibumi Alumindotama",
+                            "Manajemen Risiko",
+                            "27",
+                            "Selesai"
+                        ],
+                        [
+                            "LABKESMAS",
+                            "SMK3 & Manajemen Risiko",
+                            "40",
+                            "Selesai"
+                        ],
+                        [
+                            "PT AGRO RAYA MAS",
+                            "SMK3 & P3K",
+                            "20",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Gea",
+                            "SMK3 & Manajemen Risiko",
+                            "29",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Mabar Feed",
+                            "SMK3 & Manajemen Risiko",
+                            "19",
+                            "Selesai"
+                        ],
+                        [
+                            "PT KAI",
+                            "SMK3 & Manajemen Risiko",
+                            "30",
+                            "Belum"
+                        ],
+                        [
+                            "Hotel Sinabung Hills Berastagi",
+                            "SMK3 & Manajemen Risiko",
+                            "16",
+                            "Selesai"
+                        ],
+                        [
+                            "Hotel Sibayak Internasional Berastagi",
+                            "SMK3 & Manajemen Risiko",
+                            "36",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Invilion Sagita",
+                            "SMK3 & Manajemen Risiko",
+                            "30",
+                            "Selesai"
+                        ],
+                        [
+                            "CV Boga Amanda",
+                            "Kebakaran & P3K",
+                            "17",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Merbaujaya Indahraya",
+                            "SMK3 & Manajemen Risiko",
+                            "27",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Rubber Hock Lie",
+                            "SMK3 & Manajemen Risiko",
+                            "22",
+                            "Selesai"
+                        ],
+                        [
+                            "PT Aqua Farm Nusantara",
+                            "SMK3 & Manajemen Risiko",
+                            "20",
+                            "Selesai"
+                        ]
+                    ]
+                },
+                {
+                    "id": "bimtek",
+                    "judul": "Tabel Kegiatan Bimtek (Sebagian Perusahaan Mitra)",
+                    "total_kegiatan": 1,
+                    "total_peserta": 30,
+                    "peserta_col_index": null,
+                    "catatan": "Menampilkan sampel representatif dari 30 peserta (Mei 2026)",
+                    "kolom": [
+                        "Periode",
+                        "Judul Kegiatan",
+                        "Nama Perusahaan"
+                    ],
+                    "row_months": [
+                        5,
+                        5,
+                        5,
+                        5,
+                        5,
+                        5
+                    ],
+                    "rows": [
+                        [
+                            "Mei 2026",
+                            "Bimtek Implementasi Manajemen Risiko K3 Berbasis HIRADC di Perusahaan",
+                            "RSU Bina Kasih"
+                        ],
+                        [
+                            "Mei 2026",
+                            "Bimtek Implementasi Manajemen Risiko K3 Berbasis HIRADC di Perusahaan",
+                            "PT Hakaaston Ruas Kutepat"
+                        ],
+                        [
+                            "Mei 2026",
+                            "Bimtek Implementasi Manajemen Risiko K3 Berbasis HIRADC di Perusahaan",
+                            "PT Asia Sakti Wahid Foods Manufacture"
+                        ],
+                        [
+                            "Mei 2026",
+                            "Bimtek Implementasi Manajemen Risiko K3 Berbasis HIRADC di Perusahaan",
+                            "PT Growth Asia Rubber Division"
+                        ],
+                        [
+                            "Mei 2026",
+                            "Bimtek Implementasi Manajemen Risiko K3 Berbasis HIRADC di Perusahaan",
+                            "PT Sinbar Persada Indonesia"
+                        ],
+                        [
+                            "Mei 2026",
+                            "Bimtek Implementasi Manajemen Risiko K3 Berbasis HIRADC di Perusahaan",
+                            "PT Saraswanti Anugerah Makmur, Tbk"
+                        ]
+                    ]
+                }
+            ],
             "perusahaan_mitra": [
                 {
-                    "id": "pacmedan",
-                    "nama": "PT Pacific Medan Industri",
-                    "singkatan": "Pacific Medan Industri",
-                    "domain": "pacmedan.com",
-                    "logo_custom": "assets/logo_pamin.png",
-                    "bidang": "Pengolahan Minyak Nabati & Kelapa Sawit",
-                    "layanan": "Pengujian Lingkungan Kerja",
-                    "lokasi": "KIM II Mabar, Deli Serdang",
-                    "periode": "Januari 2026",
-                    "status": "Selesai Terverifikasi"
+                    "id": "erakaryajatayumas",
+                    "nama": "PT Era Karya Jatayumas",
+                    "singkatan": "Era Karya Jatayumas",
+                    "domain": "",
+                    "logo_custom": "",
+                    "bidang": "Industri & Manufaktur",
+                    "layanan": "Sosialisasi Manajemen Risiko",
+                    "lokasi": "Sumatera Utara",
+                    "periode": "2026",
+                    "status": "Selesai"
                 },
                 {
-                    "id": "prodia",
-                    "nama": "PT Prodia Widyahusada Tbk",
-                    "singkatan": "Prodia",
-                    "domain": "prodia.co.id",
+                    "id": "dextonindo",
+                    "nama": "PT Dextonindo Persada",
+                    "singkatan": "Dextonindo Persada",
+                    "domain": "",
                     "logo_custom": "",
-                    "bidang": "Layanan Laboratorium Kesehatan",
-                    "layanan": "Pemeriksaan Ergonomi & Faktor Kimia",
+                    "bidang": "Industri & Jasa",
+                    "layanan": "Sosialisasi SMK3",
+                    "lokasi": "Sumatera Utara",
+                    "periode": "2026",
+                    "status": "Selesai"
+                },
+                {
+                    "id": "victorindo",
+                    "nama": "PT Victorindo Ferro Nusantara",
+                    "singkatan": "Victorindo Ferro Nusantara",
+                    "domain": "",
+                    "logo_custom": "",
+                    "bidang": "Industri Logam & Manufaktur",
+                    "layanan": "Sosialisasi Manajemen Risiko",
+                    "lokasi": "Sumatera Utara",
+                    "periode": "2026",
+                    "status": "Selesai"
+                },
+                {
+                    "id": "goldcoin",
+                    "nama": "PT Gold Coin Indonesia",
+                    "singkatan": "Gold Coin Indonesia",
+                    "domain": "goldcoin-group.com",
+                    "logo_custom": "",
+                    "bidang": "Industri Pakan Ternak",
+                    "layanan": "Sosialisasi SMK3",
+                    "lokasi": "Sumatera Utara",
+                    "periode": "2026",
+                    "status": "Selesai"
+                },
+                {
+                    "id": "rsubinakasih",
+                    "nama": "RSU Bina Kasih",
+                    "singkatan": "RSU Bina Kasih",
+                    "domain": "",
+                    "logo_custom": "",
+                    "bidang": "Layanan Kesehatan",
+                    "layanan": "Bimtek HIRADC",
                     "lokasi": "Medan, Sumatera Utara",
-                    "periode": "Januari 2026",
-                    "status": "Selesai Terverifikasi"
-                },
-                {
-                    "id": "soeloenglaoet",
-                    "nama": "PT Soeloeng Laoet",
-                    "singkatan": "Soeloeng Laoet",
-                    "domain": "soeloenglaoet.com",
-                    "logo_custom": "",
-                    "bidang": "Perkebunan & Pengolahan Kelapa Sawit",
-                    "layanan": "Pengujian Faktor Fisika Lingkungan",
-                    "lokasi": "Serdang Bedagai, Sumatera Utara",
-                    "periode": "Januari 2026",
-                    "status": "Selesai Terverifikasi"
+                    "periode": "Mei 2026",
+                    "status": "Selesai"
                 },
                 {
                     "id": "hakaaston",
-                    "nama": "PT Hakaaston",
+                    "nama": "PT Hakaaston Ruas Kutepat",
                     "singkatan": "Hakaaston",
                     "domain": "hakaaston.co.id",
                     "logo_custom": "",
-                    "bidang": "Manufaktur Aspal Beton & Konstruksi Tol",
-                    "layanan": "Pengujian Lingkungan Kerja Lapangan",
-                    "lokasi": "Deli Serdang, Sumatera Utara",
-                    "periode": "Januari 2026",
-                    "status": "Selesai Terverifikasi"
+                    "bidang": "Konstruksi & Infrastruktur Tol",
+                    "layanan": "Bimtek HIRADC",
+                    "lokasi": "Sumatera Utara",
+                    "periode": "Mei 2026",
+                    "status": "Selesai"
                 }
             ]
         }
-    },
-    "laporan_tahunan": {}
+    }
 }

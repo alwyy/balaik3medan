@@ -1,11 +1,24 @@
 @extends('layouts.app')
 
 @section('content')
+@php
+    $hc = $homeContent ?? \App\Models\HomeContentModel::getData();
+    $hcHero = $hc['hero'] ?? [];
+    $hcSlides = !empty($hcHero['slides']) && is_array($hcHero['slides'])
+        ? $hcHero['slides']
+        : ['assets/gambar 4.jpeg', 'assets/kunker_menteri.jpg', 'assets/kunker_sekjen.jpg'];
+    $hcServices = $hc['service_cards'] ?? [];
+    $hcActivity = $hc['activity_section'] ?? [];
+    $hcAbout = $hc['about'] ?? [];
+@endphp
 <section class="home" id="home">
     <div class="slider" id="slider">
-        <div class="slide active" style="background-image:url('<?= asset('assets/gambar 4.jpeg') ?>')"></div>
-        <div class="slide" style="background-image:url('<?= asset('assets/bimbingan teknis.jpg') ?>')"></div>
-        <div class="slide" style="background-image:url('<?= asset('assets/overlay.jpg') ?>')"></div>
+        @foreach ($hcSlides as $sIdx => $slidePath)
+            @php
+                $slideUrl = str_starts_with((string) $slidePath, 'http') ? $slidePath : asset((string) $slidePath);
+            @endphp
+            <div class="slide {{ $sIdx === 0 ? 'active' : '' }}" style="background-image:url('{{ $slideUrl }}')"></div>
+        @endforeach
     </div>
 
     <!-- OVERLAY -->
@@ -13,10 +26,10 @@
 
     <!-- HERO TEXT -->
     <div class="home-text" data-enter>
-        <h1 class="hero-enter-2">KEMENTERIAN KETENAGAKERJAAN RI</h1>
-        <h2 class="hero-enter-2">Balai Keselamatan dan Kesehatan Kerja Medan</h2>
+        <h1 class="hero-enter-2">{{ $hcHero['badge'] ?? 'KEMENTERIAN KETENAGAKERJAAN RI' }}</h1>
+        <h2 class="hero-enter-2">{{ $hcHero['subtitle'] ?? 'Balai Keselamatan dan Kesehatan Kerja Medan' }}</h2>
         @php
-            $mottoText = (string) ($contact['motto'] ?? 'Mewujudkan K3 sebagai Budaya Kerja untuk SDM Tangguh dan Generasi Berdaya Saing');
+            $mottoText = (string) ($hcHero['motto'] ?? ($contact['motto'] ?? 'Mewujudkan K3 sebagai Budaya Kerja untuk SDM Tangguh dan Generasi Berdaya Saing'));
             $mottoHtml = preg_replace('/\bdan\s+/i', 'dan<br>', e($mottoText), 1);
         @endphp
         <p class="hero-motto-text hero-enter-3">{!! $mottoHtml !!}</p>
@@ -47,9 +60,9 @@
                     <path d="m9 12 2 2 4-4"/>
                 </svg>
             </div>
-            <h3>Kegiatan Layanan K3</h3>
-            <a href="<?= url('layanan') ?>" class="service-card-link">
-                <span>Lihat Layanan</span>
+            <h3>{{ $hcServices[0]['title'] ?? 'Kegiatan Layanan K3' }}</h3>
+            <a href="<?= url($hcServices[0]['link_url'] ?? 'layanan') ?>" class="service-card-link">
+                <span>{{ $hcServices[0]['link_text'] ?? 'Lihat Layanan' }}</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12"/>
                     <polyline points="12 5 19 12 12 19"/>
@@ -65,9 +78,9 @@
                     <line x1="6" y1="20" x2="6" y2="14"/>
                 </svg>
             </div>
-            <h3>Capaian Kinerja K3</h3>
-            <a href="<?= url('capaian-kinerja') ?>" class="service-card-link">
-                <span>Lihat Capaian</span>
+            <h3>{{ $hcServices[1]['title'] ?? 'Capaian Kinerja K3' }}</h3>
+            <a href="<?= url($hcServices[1]['link_url'] ?? 'capaian-kinerja') ?>" class="service-card-link">
+                <span>{{ $hcServices[1]['link_text'] ?? 'Lihat Capaian' }}</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12"/>
                     <polyline points="12 5 19 12 12 19"/>
@@ -82,7 +95,7 @@
 <section class="activity-section" id="aktivitas">
     <div class="container activity-header-wrap">
         <span class="section-label">Media Sosial</span>
-        <h2 class="activity-title">Aktivitas Terkini</h2>
+        <h2 class="activity-title">{{ $hcActivity['title'] ?? 'Aktivitas Terkini' }}</h2>
     </div>
 
     <div class="activity-carousel-wrapper" id="activityCarouselWrapper" aria-roledescription="carousel" aria-label="Aktivitas Instagram Balai K3 Medan">
@@ -169,19 +182,26 @@
 <section class="about-modern" id="about">
     <div class="container about-container">
         <!-- FOTO -->
+        @php
+            $aboutImg = (string) ($hcAbout['image'] ?? 'assets/kunker_pakmen.jpg');
+            $aboutImgUrl = str_starts_with($aboutImg, 'http') ? $aboutImg : asset($aboutImg);
+            $aboutParagraphs = !empty($hcAbout['paragraphs']) && is_array($hcAbout['paragraphs'])
+                ? $hcAbout['paragraphs']
+                : [
+                    'Balai Keselamatan dan Kesehatan Kerja (K3) Medan merupakan Unit Pelaksana Teknis (UPT) di bawah Direktorat Jenderal Pembinaan Pengawasan Ketenagakerjaan dan Keselamatan dan Kesehatan Kerja (Ditjen Binwasnaker dan K3), Kementerian Ketenagakerjaan Republik Indonesia, berdasarkan Permenaker RI Nomor 1 Tahun 2022.',
+                    'Wilayah kerja Balai K3 Medan meliputi 9 provinsi: Aceh, Sumatera Utara, Sumatera Barat, Riau, Kepulauan Riau, Jambi, Bangka Belitung, Bengkulu, dan Sumatera Selatan.',
+                ];
+        @endphp
         <div class="about-image img-skeleton-wrap">
-            <img src="<?= asset('assets/galeri77.png') ?>" alt="Tentang Balai K3 Medan" loading="lazy">
+            <img src="{{ $aboutImgUrl }}" alt="{{ $hcAbout['title'] ?? 'Tentang Balai K3 Medan' }}" loading="lazy">
         </div>
         <!-- KETERANGAN -->
         <div class="about-desc">
-            <span class="section-label">Profil Lembaga</span>
-            <h2>Balai Keselamatan dan Kesehatan Kerja Medan</h2>
-            <p>
-                Balai Keselamatan dan Kesehatan Kerja (K3) Medan merupakan Unit Pelaksana Teknis (UPT) di bawah Direktorat Jenderal Pembinaan Pengawasan Ketenagakerjaan dan Keselamatan dan Kesehatan Kerja (Ditjen Binwasnaker dan K3), Kementerian Ketenagakerjaan Republik Indonesia, berdasarkan Permenaker RI Nomor 1 Tahun 2022.
-            </p>
-            <p>
-                Wilayah kerja Balai K3 Medan meliputi 9 provinsi: Aceh, Sumatera Utara, Sumatera Barat, Riau, Kepulauan Riau, Jambi, Bangka Belitung, Bengkulu, dan Sumatera Selatan.
-            </p>
+            <span class="section-label">{{ $hcAbout['badge'] ?? 'Profil Lembaga' }}</span>
+            <h2>{{ $hcAbout['title'] ?? 'Balai Keselamatan dan Kesehatan Kerja Medan' }}</h2>
+            @foreach ($aboutParagraphs as $para)
+                <p>{{ $para }}</p>
+            @endforeach
         </div>
     </div>
 </section>
@@ -355,17 +375,14 @@
                     <h2 class="faq-title">Maklumat Pelayanan</h2>
                 </div>
 
-                <div class="maklumat-home-card">
-                    <img src="<?= asset('assets/logokemnaker_blue.png') ?>" alt="Logo Kementerian Ketenagakerjaan RI" class="maklumat-home-logo" loading="lazy">
-                    <h3 class="maklumat-home-title">MAKLUMAT PELAYANAN</h3>
-                    <p class="maklumat-home-intro">
-                        DENGAN INI KAMI SELURUH PEGAWAI<br>
-                        BALAI KESELAMATAN DAN KESEHATAN KERJA MEDAN MENYATAKAN
-                    </p>
-                    <blockquote class="maklumat-home-quote">
-                        "SIAP MENYELENGGARAKAN PELAYANAN SESUAI STANDAR PELAYANAN YANG TELAH DITETAPKAN DAN KAMI SIAP MENERIMA KRITIK, SARAN, DAN SANKSI GUNA PERBAIKAN PELAYANAN"
-                    </blockquote>
-                    <p class="maklumat-home-sign">KEPALA BALAI K3 MEDAN</p>
+                <div class="maklumat-home-outer">
+                    <div class="maklumat-home-frame maklumat-home-frame--img">
+                        <a href="<?= url('maklumat') ?>">
+                            <img class="maklumat-home-img" src="<?= asset('assets/maklumat_2026.jpg') ?>" alt="Maklumat Pelayanan Balai Keselamatan dan Kesehatan Kerja Medan: dengan ini kami seluruh pegawai menyatakan siap menyelenggarakan pelayanan sesuai standar pelayanan yang telah ditetapkan dan siap menerima kritik, saran, dan sanksi guna perbaikan pelayanan. Medan, 29 Oktober 2026, dr. Santi Yuliandari, M.Kes." width="1440" height="1800" loading="lazy">
+                        </a>
+                    </div>
+                </div>
+                <div class="maklumat-home-cta">
                     <a href="<?= url('maklumat') ?>" class="btn-flow">
                         <span>Lihat Maklumat</span>
                         <span class="icon-flow" aria-hidden="true">
@@ -382,7 +399,7 @@
 </section>
 
 <!-- POP-UP AWAL INSTAGRAM (@balaik3medan) - FEED IG LANGSUNG -->
-<div id="igWelcomePopup" class="ig-popup-backdrop" role="dialog" aria-modal="true" aria-label="Informasi Instagram Balai K3 Medan">
+<div id="igWelcomePopup" class="ig-popup-backdrop" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Informasi Instagram Balai K3 Medan">
     <div class="ig-popup-stage">
         <div class="ig-popup-card">
             <div class="ig-popup-header">

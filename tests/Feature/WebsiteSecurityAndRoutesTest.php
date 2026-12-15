@@ -85,10 +85,22 @@ class WebsiteSecurityAndRoutesTest extends TestCase
 
     public function test_public_routes_do_not_expose_cms_write_methods(): void
     {
+        $adminPrefix = trim((string) config('admin.prefix', 'admin-balaik3medan'), '/');
+
         foreach (Route::getRoutes() as $route) {
             $methods = $route->methods();
             $uri = $route->uri();
             if ($uri === 'storage/{path}') {
+                continue;
+            }
+            if (str_starts_with($uri, $adminPrefix . '/') || $uri === $adminPrefix) {
+                $middlewares = $route->gatherMiddleware();
+                $isGuestLogin = ($uri === $adminPrefix . '/login') && in_array('guest', $middlewares, true);
+                $isProtectedAdmin = in_array('auth', $middlewares, true) && in_array('admin.role:admin', $middlewares, true);
+                $this->assertTrue(
+                    $isGuestLogin || $isProtectedAdmin,
+                    "Admin route {$uri} is missing auth/admin.role middleware"
+                );
                 continue;
             }
             $this->assertSame(['GET', 'HEAD'], $methods, "Unexpected write route exposed: {$uri}");

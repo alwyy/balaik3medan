@@ -11,6 +11,35 @@ use App\Support\JsonDataStore;
  */
 class InstagramModel
 {
+    private static ?string $customDataFile = null;
+
+    public static function setDataFile(?string $path): void
+    {
+        self::$customDataFile = $path;
+    }
+
+    public static function getDataFile(): string
+    {
+        return self::$customDataFile ?? JsonDataStore::storagePath('activities.json');
+    }
+
+    /**
+     * Mengambil semua postingan tanpa pemotongan limit (untuk CMS Admin)
+     */
+    public static function getAllPosts(): array
+    {
+        if (self::$customDataFile !== null) {
+            if (!file_exists(self::$customDataFile)) {
+                return [];
+            }
+            $decoded = json_decode((string) file_get_contents(self::$customDataFile), true);
+            return is_array($decoded) ? self::sanitizePosts($decoded) : [];
+        }
+
+        $data = JsonDataStore::read('activities.json', []);
+        return is_array($data) ? self::sanitizePosts($data) : [];
+    }
+
     /**
      * Mengambil konfigurasi Instagram
      */
@@ -285,6 +314,17 @@ class InstagramModel
      */
     public static function savePosts(array $posts)
     {
+        if (self::$customDataFile !== null) {
+            $dir = dirname(self::$customDataFile);
+            if (!is_dir($dir)) {
+                @mkdir($dir, 0755, true);
+            }
+            return @file_put_contents(
+                self::$customDataFile,
+                json_encode(array_values($posts), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                LOCK_EX
+            ) !== false;
+        }
         return JsonDataStore::write('activities.json', $posts);
     }
 
