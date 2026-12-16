@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Route;
 // Guest Routes (Autentikasi)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:15,1');
 });
 
 // Protected Admin Routes (hanya role admin)

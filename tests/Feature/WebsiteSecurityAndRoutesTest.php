@@ -85,7 +85,7 @@ class WebsiteSecurityAndRoutesTest extends TestCase
 
     public function test_public_routes_do_not_expose_cms_write_methods(): void
     {
-        $adminPrefix = trim((string) config('admin.prefix', 'admin-balaik3medan'), '/');
+        $adminPrefix = trim((string) config('admin.prefix', 'panel-k3'), '/');
 
         foreach (Route::getRoutes() as $route) {
             $methods = $route->methods();

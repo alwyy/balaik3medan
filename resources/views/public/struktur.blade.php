@@ -705,17 +705,15 @@
     max-height: 300px;
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(9, 55, 125, 0.35) #f1f5f9;
 }
 .table-body-scroll::-webkit-scrollbar {
     width: 5px;
 }
 .table-body-scroll::-webkit-scrollbar-track {
-    background: #f1f5f9;
+    background: transparent;
 }
 .table-body-scroll::-webkit-scrollbar-thumb {
-    background: rgba(9, 55, 125, 0.32);
+    background: rgba(9, 55, 125, 0.28);
     border-radius: 9999px;
 }
 .table-body-scroll::-webkit-scrollbar-thumb:hover {

@@ -17,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
         then: function () {
             Route::middleware(['web', 'admin.nostore'])
-                ->prefix(config('admin.prefix', 'admin-balaik3medan'))
+                ->prefix(config('admin.prefix', 'panel-k3'))
                 ->name('admin.')
                 ->group(base_path('routes/admin.php'));
         },

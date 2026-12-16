@@ -116,6 +116,44 @@ body {
     color-scheme: light;
 }
 
+/* Custom Scrollbar: transparent track, slim navy-tinted pill thumb */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(9, 55, 125, 0.24);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(9, 55, 125, 0.52);
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: var(--color-primary, #09377D);
+}
+
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-corner {
+    display: none;
+    width: 0;
+    height: 0;
+    background: transparent;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    html, * {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(9, 55, 125, 0.28) transparent;
+    }
+}
+
 body.home-body {
     padding-top: 0 !important;
     margin: 0 !important;

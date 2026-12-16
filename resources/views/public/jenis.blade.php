@@ -1295,9 +1295,9 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
     min-height: 170px;
     border: none;
     background: transparent;
-    font-family: 'Plus Jakarta Sans', monospace;
-    font-size: 12.5px;
-    line-height: 1.55;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    font-size: 12px;
+    line-height: 1.5;
     color: #1e293b;
     resize: vertical;
 }
@@ -1440,6 +1440,11 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
     border-left: 4px solid var(--color-primary, #09377D);
 }
 
+.services-cta-text {
+    flex: 1;
+    min-width: 0;
+}
+
 .services-cta-text h3 {
     font-size: 20px;
     font-weight: 700;
@@ -1468,6 +1473,18 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
     text-decoration: none;
     white-space: nowrap;
     transition: all 0.2s ease;
+}
+
+.services-cta-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.services-cta-actions .btn-draft-doc {
+    white-space: nowrap;
 }
 
 .services-cta-btn:hover {
@@ -1529,10 +1546,17 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
         gap: 18px;
     }
 
+    .services-cta-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .services-cta-actions .btn-draft-doc,
     .services-cta-btn {
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
+    }
         padding: 11px 12px;
         font-size: 12px;
         white-space: normal;
@@ -1851,7 +1875,7 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
                     Pilih satu atau beberapa layanan di atas untuk membuat template email otomatis ke <strong>{{ $fallbackEmail }}</strong> dan mengunduh template surat permohonan fisik.
                 </p>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <div class="services-cta-actions">
                 @if ($gdriveTemplateUrl !== '')
                     <a href="{{ $gdriveTemplateUrl }}" target="_blank" rel="noopener noreferrer" class="btn-draft-doc" style="text-decoration:none;">
                         Template Surat Fisik (GDrive)
@@ -1859,9 +1883,6 @@ $waNumber = preg_replace('/[^0-9]/', '', $meta['whatsapp_nomor'] ?? '62852622291
                 @endif
                 <a href="{{ $gmailGeneral }}" target="_blank" rel="noopener noreferrer" class="services-cta-btn">
                     Kirim via Gmail TU
-                </a>
-                <a href="{{ $mailtoGeneral }}" target="_blank" rel="noopener noreferrer" class="btn-draft-doc" style="text-decoration:none;">
-                    Aplikasi Email
                 </a>
             </div>
         </section>
@@ -2123,16 +2144,37 @@ document.addEventListener('DOMContentLoaded', function() {
         };
     }
 
+    function padCell(text, width) {
+        const str = String(text ?? '');
+        return str.length >= width ? str : str + ' '.repeat(width - str.length);
+    }
+
+    function buildServicesAsciiTable(items) {
+        const rows = items.length > 0
+            ? items.map((slug, idx) => ({
+                no: String(idx + 1),
+                name: String(catalogIndex[slug] || slug),
+                cat: String(catalogCategoryIndex[slug] || '-')
+            }))
+            : [{ no: '1', name: '[Pilih minimal 1 jenis layanan K3]', cat: '-' }];
+
+        const noWidth = Math.max(2, ...rows.map(r => r.no.length));
+        const nameWidth = Math.max(25, ...rows.map(r => r.name.length));
+        const catWidth = Math.max(12, ...rows.map(r => r.cat.length));
+
+        const sep = '+-' + '-'.repeat(noWidth) + '-+-' + '-'.repeat(nameWidth) + '-+-' + '-'.repeat(catWidth) + '-+';
+        const header = '| ' + padCell('No', noWidth) + ' | ' + padCell('Jenis Layanan / Parameter', nameWidth) + ' | ' + padCell('Kategori', catWidth) + ' |';
+        const bodyRows = rows.map(r =>
+            '| ' + padCell(r.no, noWidth) + ' | ' + padCell(r.name, nameWidth) + ' | ' + padCell(r.cat, catWidth) + ' |'
+        );
+
+        return [sep, header, sep, ...bodyRows, sep];
+    }
+
     function buildEmailPayload(items) {
         const data = getApplicantData();
         const count = items.length;
-        const serviceLines = count > 0
-            ? items.map((slug, idx) => {
-                const name = catalogIndex[slug] || slug;
-                const cat = catalogCategoryIndex[slug] || '';
-                return (idx + 1) + '. ' + name + (cat ? ' (' + cat + ')' : '');
-            })
-            : ['1. [Pilih minimal 1 jenis layanan K3]'];
+        const serviceTableLines = buildServicesAsciiTable(items);
 
         const subject = count > 0
             ? 'Permohonan Layanan K3 (' + count + ' Layanan) – ' + data.company
@@ -2159,8 +2201,8 @@ document.addEventListener('DOMContentLoaded', function() {
             '- No. Telepon / WhatsApp   : ' + data.phone,
             '- Alamat Lokasi            : ' + data.address,
             '',
-            'B. JENIS LAYANAN YANG DIPILIH (' + count + ' Layanan)',
-            ...serviceLines,
+            'B. JENIS LAYANAN / PARAMETER YANG DIPILIH (' + count + ' Layanan)',
+            ...serviceTableLines,
             '',
             'C. RENCANA JADWAL / KETERANGAN TAMBAHAN',
             data.notes,
@@ -2175,7 +2217,51 @@ document.addEventListener('DOMContentLoaded', function() {
             data.company
         ].join("\n");
 
-        return { subject, body };
+        const htmlRows = (count > 0
+            ? items.map((slug, idx) => ({
+                no: idx + 1,
+                name: catalogIndex[slug] || slug,
+                cat: catalogCategoryIndex[slug] || '-'
+            }))
+            : [{ no: 1, name: '[Pilih minimal 1 jenis layanan K3]', cat: '-' }]
+        ).map(r =>
+            '<tr>'
+            + '<td style="border:1px solid #cbd5e1;padding:6px 10px;text-align:center;">' + escapeDocHtml(r.no) + '</td>'
+            + '<td style="border:1px solid #cbd5e1;padding:6px 10px;">' + escapeDocHtml(r.name) + '</td>'
+            + '<td style="border:1px solid #cbd5e1;padding:6px 10px;">' + escapeDocHtml(r.cat) + '</td>'
+            + '</tr>'
+        ).join('');
+
+        const htmlBody = [
+            '<div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#0f172a;line-height:1.55;">',
+            '<p>Kepada Yth.<br>Kepala Balai Keselamatan dan Kesehatan Kerja Medan<br>c.q. Subbagian Tata Usaha (' + escapeDocHtml(fallbackEmail) + ')<br>Jl. Medan-Belawan Km. 11,5 No. 64 Medan 20244</p>',
+            '<p>Dengan hormat,</p>',
+            '<p>Bersama ini kami mengajukan permohonan layanan K3 pada Balai Keselamatan dan Kesehatan Kerja Medan dengan rincian sebagai berikut:</p>',
+            '<p><strong>A. DATA PEMOHON / INSTANSI</strong></p>',
+            '<table style="border-collapse:collapse;margin-bottom:12px;font-size:13px;">',
+            '<tr><td style="padding:3px 10px 3px 0;">Nama Perusahaan/Instansi</td><td style="padding:3px 6px;">:</td><td style="padding:3px 0;">' + escapeDocHtml(data.company) + '</td></tr>',
+            '<tr><td style="padding:3px 10px 3px 0;">Nama Pemohon / PIC</td><td style="padding:3px 6px;">:</td><td style="padding:3px 0;">' + escapeDocHtml(data.pic) + '</td></tr>',
+            '<tr><td style="padding:3px 10px 3px 0;">Jabatan</td><td style="padding:3px 6px;">:</td><td style="padding:3px 0;">' + escapeDocHtml(data.jabatan) + '</td></tr>',
+            '<tr><td style="padding:3px 10px 3px 0;">No. Telepon / WhatsApp</td><td style="padding:3px 6px;">:</td><td style="padding:3px 0;">' + escapeDocHtml(data.phone) + '</td></tr>',
+            '<tr><td style="padding:3px 10px 3px 0;">Alamat Lokasi</td><td style="padding:3px 6px;">:</td><td style="padding:3px 0;">' + escapeDocHtml(data.address) + '</td></tr>',
+            '</table>',
+            '<p><strong>B. JENIS LAYANAN / PARAMETER YANG DIPILIH (' + escapeDocHtml(count) + ' Layanan)</strong></p>',
+            '<table style="border-collapse:collapse;width:100%;max-width:680px;margin-bottom:12px;font-size:13px;">',
+            '<thead><tr style="background:#09377D;color:#ffffff;">',
+            '<th style="border:1px solid #09377D;padding:7px 10px;text-align:center;width:44px;">No</th>',
+            '<th style="border:1px solid #09377D;padding:7px 10px;text-align:left;">Jenis Layanan / Parameter</th>',
+            '<th style="border:1px solid #09377D;padding:7px 10px;text-align:left;">Kategori</th>',
+            '</tr></thead>',
+            '<tbody>' + htmlRows + '</tbody>',
+            '</table>',
+            '<p><strong>C. RENCANA JADWAL / KETERANGAN TAMBAHAN</strong><br>' + escapeDocHtml(data.notes) + '</p>',
+            '<p>Sebagai kelengkapan administrasi, bersama email ini turut kami lampirkan Surat Permohonan Fisik yang telah diisi dan ditandatangani.<br>' + escapeDocHtml(gdriveLine) + '</p>',
+            '<p>Demikian permohonan ini kami sampaikan. Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.</p>',
+            '<p>Hormat kami,<br><strong>' + escapeDocHtml(data.pic) + '</strong><br>' + escapeDocHtml(data.company) + '</p>',
+            '</div>'
+        ].join('');
+
+        return { subject, body, htmlBody };
     }
 
     function updateEmailTemplates(items) {
@@ -2727,15 +2813,26 @@ document.addEventListener('DOMContentLoaded', function() {
         btnCopyGmailTemplate.addEventListener('click', function() {
             const payload = buildEmailPayload(loadCart());
             const fullText = 'Subjek: ' + payload.subject + "\n\n" + payload.body;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(fullText).then(() => {
-                    const orig = btnCopyGmailTemplate.textContent;
-                    btnCopyGmailTemplate.textContent = 'Tersalin';
-                    setTimeout(() => { btnCopyGmailTemplate.textContent = orig; }, 2000);
-                }).catch(() => {});
+            const markCopied = () => {
+                const orig = btnCopyGmailTemplate.textContent;
+                btnCopyGmailTemplate.textContent = 'Tersalin';
+                setTimeout(() => { btnCopyGmailTemplate.textContent = orig; }, 2000);
+            };
+
+            if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
+                const item = new ClipboardItem({
+                    'text/html': new Blob([payload.htmlBody], { type: 'text/html' }),
+                    'text/plain': new Blob([fullText], { type: 'text/plain' })
+                });
+                navigator.clipboard.write([item]).then(markCopied).catch(() => {
+                    navigator.clipboard.writeText(fullText).then(markCopied).catch(() => {});
+                });
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(fullText).then(markCopied).catch(() => {});
             } else if (gmailTemplatePreview) {
                 gmailTemplatePreview.select();
                 document.execCommand('copy');
+                markCopied();
             }
         });
     }

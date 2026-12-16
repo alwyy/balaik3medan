@@ -35,7 +35,10 @@ return [
     |--------------------------------------------------------------------------
     */
     'templates' => [
-        'surat_permohonan_gdrive_url' => (string) env('LAYANAN_TEMPLATE_SURAT_GDRIVE_URL', ''),
+        'surat_permohonan_gdrive_url' => (string) env(
+            'LAYANAN_TEMPLATE_SURAT_GDRIVE_URL',
+            'https://docs.google.com/document/d/1_V4L8X6ZjvTPYYidjli7kJ-IgIlO_IcvzSwGvLPyi_c/export?format=docx'
+        ),
         'surat_permohonan_label' => 'Download Template Surat Fisik (Google Drive)',
     ],
 

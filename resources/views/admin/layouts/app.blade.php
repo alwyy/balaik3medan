@@ -38,12 +38,13 @@
     <style nonce="{{ $cspNonce ?? '' }}">
         :root {
             --cms-navy: #09377D;
+            --cms-navy-rail: #1451ab;
             --cms-navy-hover: #06285c;
             --cms-navy-soft: #eff6ff;
-            --cms-bg: #f8fafc;
+            --cms-bg: #f5f7fb;
             --cms-surface: #ffffff;
             --cms-surface-alt: #f8fafc;
-            --cms-border: #e2e8f0;
+            --cms-border: #e6ecf5;
             --cms-border-strong: #cbd5e1;
             --cms-text: #0f172a;
             --cms-text-body: #334155;
@@ -55,8 +56,8 @@
             --cms-danger-bg: #fef2f2;
             --cms-danger-border: #fecaca;
             --cms-danger-text: #991b1b;
-            --cms-radius: 8px;
-            --cms-radius-lg: 10px;
+            --cms-radius: 10px;
+            --cms-radius-lg: 16px;
             --cms-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --cms-font-display: 'Plus Jakarta Sans', -apple-system, sans-serif;
         }
@@ -89,11 +90,10 @@
             border: 1px solid #e2e8f0;
         }
 
-        /* Clean Light Sidebar */
+        /* Modern Minimalist Two-Tone Navy Sidebar */
         .admin-sidebar {
-            width: 244px;
-            background: var(--cms-surface);
-            border-right: 1px solid var(--cms-border);
+            width: 252px;
+            background: var(--cms-navy);
             flex-shrink: 0;
             display: flex;
             flex-direction: column;
@@ -101,33 +101,49 @@
             top: 0;
             height: 100vh;
             z-index: 900;
+            overflow: hidden;
+        }
+
+        .admin-sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 44px;
+            background: var(--cms-navy-rail);
+            border-radius: 0 18px 18px 0;
+            z-index: 0;
+            pointer-events: none;
         }
 
         .sidebar-brand {
-            height: 60px;
-            padding: 0 1.15rem;
+            position: relative;
+            z-index: 1;
+            height: 62px;
+            padding: 0 1rem 0 56px;
             display: flex;
             align-items: center;
             gap: 0.7rem;
             text-decoration: none;
-            border-bottom: 1px solid var(--cms-border);
             flex-shrink: 0;
         }
 
         .sidebar-brand-emblem {
-            width: 32px;
-            height: 32px;
-            border-radius: 7px;
-            background: var(--cms-navy-soft);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(4, 20, 48, 0.22);
         }
 
         .sidebar-brand-emblem img {
-            width: 22px;
-            height: 22px;
+            width: 26px;
+            height: 26px;
             object-fit: contain;
         }
 
@@ -139,10 +155,10 @@
 
         .brand-title {
             font-family: var(--cms-font-display);
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 700;
-            color: var(--cms-text);
-            letter-spacing: -0.01em;
+            color: #ffffff;
+            letter-spacing: -0.015em;
             line-height: 1.2;
             white-space: nowrap;
             overflow: hidden;
@@ -150,76 +166,217 @@
         }
 
         .brand-subtitle {
-            font-size: 0.7rem;
-            color: var(--cms-text-muted);
+            font-size: 0.68rem;
+            color: rgba(179, 221, 253, 0.85);
             font-weight: 500;
             line-height: 1.25;
         }
 
         .sidebar-scroll {
+            position: relative;
+            z-index: 1;
             flex: 1;
             overflow-y: auto;
-            padding: 1rem 0.75rem;
+            overflow-x: hidden;
+            padding: 0.55rem 0 1.15rem;
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
+            gap: 0.85rem;
+        }
+
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: rgba(179, 221, 253, 0.22);
+            border-radius: 999px;
         }
 
         .nav-section-title {
-            padding: 0 0.65rem 0.35rem;
-            font-size: 0.68rem;
+            padding: 0 0.9rem 0.28rem 58px;
+            font-size: 0.63rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #94a3b8;
+            letter-spacing: 0.08em;
+            color: rgba(179, 221, 253, 0.62);
         }
 
         .sidebar-nav {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 4px;
+        }
+
+        @keyframes sidebarPillIn {
+            0% {
+                opacity: 0;
+                transform: translateX(10px) scaleX(0.94);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scaleX(1);
+            }
         }
 
         .sidebar-link {
+            position: relative;
+            isolation: isolate;
             display: flex;
             align-items: center;
-            gap: 9px;
-            padding: 0.5rem 0.7rem;
-            color: var(--cms-text-body);
+            min-height: 37px;
+            padding: 0.4rem 0.9rem 0.4rem 0;
+            color: rgba(255, 255, 255, 0.85);
             text-decoration: none;
-            font-size: 0.84rem;
+            font-size: 0.825rem;
             font-weight: 500;
-            border-radius: 7px;
-            transition: background-color 0.12s ease, color 0.12s ease;
+            transition: color 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .sidebar-link i {
-            width: 16px;
+            width: 44px;
             text-align: center;
             font-size: 0.84rem;
-            color: #94a3b8;
+            color: rgba(255, 255, 255, 0.86);
             flex-shrink: 0;
-            transition: color 0.12s ease;
+            transition: color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .sidebar-link span {
+            padding-left: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .sidebar-link:hover {
-            background: #f1f5f9;
-            color: var(--cms-text);
+            color: #ffffff;
         }
 
         .sidebar-link:hover i {
-            color: var(--cms-text-body);
+            color: #ffffff;
+            transform: scale(1.08);
+        }
+
+        .sidebar-link:not(.active):hover span {
+            transform: translateX(3px);
+        }
+
+        .sidebar-link:active {
+            transform: scale(0.975);
         }
 
         .sidebar-link.active {
-            background: var(--cms-navy-soft);
             color: var(--cms-navy);
             font-weight: 600;
         }
 
         .sidebar-link.active i {
-            color: var(--cms-navy);
+            color: #ffffff;
+            transform: scale(1.06);
+        }
+
+        .sidebar-link.active::before {
+            content: '';
+            position: absolute;
+            left: 44px;
+            right: -1px;
+            top: 0;
+            bottom: 0;
+            background: var(--cms-bg);
+            border-radius: 20px 0 0 20px;
+            z-index: -1;
+            transform-origin: right center;
+            animation: sidebarPillIn 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .sidebar-link.active span::before,
+        .sidebar-link.active span::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            width: 12px;
+            height: 12px;
+            background: transparent;
+            pointer-events: none;
+            z-index: -1;
+            animation: sidebarPillIn 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .sidebar-link.active span::before {
+            top: -12px;
+            border-bottom-right-radius: 12px;
+            box-shadow: 4px 4px 0 4px var(--cms-bg);
+        }
+
+        .sidebar-link.active span::after {
+            bottom: -12px;
+            border-top-right-radius: 12px;
+            box-shadow: 4px -4px 0 4px var(--cms-bg);
+        }
+
+        .sidebar-footer {
+            position: relative;
+            z-index: 1;
+            padding: 0.45rem 0 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-logout-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            min-height: 37px;
+            padding: 0.38rem 0.9rem 0.38rem 0;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.82);
+            font-family: inherit;
+            font-size: 0.825rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            transition: color 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .sidebar-logout-btn i {
+            width: 44px;
+            text-align: center;
+            font-size: 0.84rem;
+            color: rgba(255, 255, 255, 0.82);
+            flex-shrink: 0;
+            transition: color 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .sidebar-logout-btn span {
+            padding-left: 14px;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .sidebar-logout-btn:hover i {
+            transform: translateX(-2px);
+        }
+
+        .sidebar-logout-btn:hover span {
+            transform: translateX(3px);
+        }
+
+        .sidebar-logout-btn:active {
+            transform: scale(0.975);
+        }
+
+        .sidebar-logout-btn:hover {
+            color: #ffffff;
+        }
+
+        .sidebar-logout-btn:hover i {
+            color: #ffffff;
         }
 
         /* Main Shell */
@@ -232,8 +389,10 @@
         }
 
         .admin-header {
-            background: var(--cms-surface);
-            height: 60px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            height: 64px;
             padding: 0 2rem;
             display: flex;
             align-items: center;
@@ -294,11 +453,11 @@
             align-items: center;
             gap: 6px;
             color: var(--cms-text-body);
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             font-weight: 500;
             text-decoration: none;
-            padding: 0.38rem 0.75rem;
-            border-radius: 7px;
+            padding: 0.4rem 0.85rem;
+            border-radius: 9999px;
             border: 1px solid var(--cms-border);
             background: var(--cms-surface);
             transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
@@ -359,6 +518,23 @@
             border-color: var(--cms-danger-border);
         }
 
+        @view-transition {
+            navigation: auto;
+        }
+
+        @keyframes cmsBlurScrollIn {
+            from {
+                opacity: 0.78;
+                filter: blur(6px);
+                transform: translateY(var(--cms-enter-y, 14px));
+            }
+            to {
+                opacity: 1;
+                filter: blur(0);
+                transform: translateY(0);
+            }
+        }
+
         /* Main Canvas */
         .admin-main {
             flex: 1;
@@ -367,6 +543,13 @@
             margin: 0 auto;
             padding: 1.75rem 2rem 3rem;
             min-width: 0;
+            animation: cmsBlurScrollIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .admin-main {
+                animation: none;
+            }
         }
 
         /* Page Header */
@@ -615,14 +798,15 @@
         .tab-panel { display: none; }
         .tab-panel.active { display: block; }
 
-        /* Flat Editorial Panels */
+        /* Modern Minimalist Cards */
         .editor-card,
         .content-card {
             background: var(--cms-surface);
             border: 1px solid var(--cms-border);
             border-radius: var(--cms-radius-lg);
-            padding: 1.4rem 1.5rem;
+            padding: 1.45rem 1.55rem;
             margin-bottom: 1.25rem;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
         }
 
         .editor-card-header {
@@ -944,6 +1128,7 @@
         }
     </style>
 
+    <meta name="cms-head-boundary">
     @yield('extraHead')
 </head>
 
@@ -1070,7 +1255,46 @@
                 </ul>
             </div>
         </div>
+
+        @auth
+        <div class="sidebar-footer">
+            <form action="{{ route('admin.logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="sidebar-logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Keluar</span>
+                </button>
+            </form>
+        </div>
+        @endauth
     </aside>
+
+    <script nonce="{{ $cspNonce ?? '' }}">
+        (function () {
+            var links = Array.prototype.slice.call(document.querySelectorAll('.admin-sidebar .sidebar-link'));
+            var activeIdx = -1;
+            for (var i = 0; i < links.length; i++) {
+                if (links[i].classList.contains('active')) {
+                    activeIdx = i;
+                    break;
+                }
+            }
+            var dir = 1;
+            try {
+                var prevRaw = sessionStorage.getItem('cms_nav_idx');
+                if (prevRaw !== null && activeIdx !== -1) {
+                    var prevIdx = parseInt(prevRaw, 10);
+                    if (!isNaN(prevIdx)) {
+                        dir = activeIdx < prevIdx ? -1 : 1;
+                    }
+                }
+                if (activeIdx !== -1) {
+                    sessionStorage.setItem('cms_nav_idx', String(activeIdx));
+                }
+            } catch (err) {}
+            document.documentElement.style.setProperty('--cms-enter-y', (dir * 18) + 'px');
+        })();
+    </script>
 
     <div class="admin-shell">
         <header class="admin-header">
@@ -1130,6 +1354,256 @@
                 backdrop.addEventListener('click', closeMenu);
             }
 
+            var sidebarLinks = Array.prototype.slice.call(document.querySelectorAll('.admin-sidebar .sidebar-link'));
+            var mainEl = document.querySelector('.admin-main');
+            var pageCache = new Map();
+            var activeNavController = null;
+
+            function getActiveIndex() {
+                for (var i = 0; i < sidebarLinks.length; i++) {
+                    if (sidebarLinks[i].classList.contains('active')) {
+                        return i;
+                    }
+                }
+                return -1;
+            }
+
+            var pageCspNonce = @json($cspNonce ?? '');
+
+            function syncHeadExtras(doc) {
+                var currentBoundary = document.head.querySelector('meta[name="cms-head-boundary"]');
+                var nextBoundary = doc.head.querySelector('meta[name="cms-head-boundary"]');
+                if (!currentBoundary || !nextBoundary) {
+                    return;
+                }
+                while (currentBoundary.nextSibling) {
+                    document.head.removeChild(currentBoundary.nextSibling);
+                }
+                var node = nextBoundary.nextSibling;
+                while (node) {
+                    var next = node.nextSibling;
+                    if (node.nodeType === 1) {
+                        if (node.tagName === 'STYLE') {
+                            var styleEl = document.createElement('style');
+                            if (pageCspNonce) {
+                                styleEl.setAttribute('nonce', pageCspNonce);
+                            }
+                            styleEl.textContent = node.textContent;
+                            document.head.appendChild(styleEl);
+                        } else {
+                            var imported = document.importNode(node, true);
+                            if (pageCspNonce && imported.hasAttribute && imported.hasAttribute('nonce')) {
+                                imported.setAttribute('nonce', pageCspNonce);
+                            }
+                            document.head.appendChild(imported);
+                        }
+                    }
+                    node = next;
+                }
+            }
+
+            function runScriptsInContainer(container) {
+                if (!container) {
+                    return;
+                }
+                var deferredDomReady = [];
+                var origAddEventListener = document.addEventListener.bind(document);
+                document.addEventListener = function (type, listener, options) {
+                    if (type === 'DOMContentLoaded' && typeof listener === 'function') {
+                        deferredDomReady.push(listener);
+                        return;
+                    }
+                    return origAddEventListener(type, listener, options);
+                };
+
+                try {
+                    var scripts = Array.prototype.slice.call(container.querySelectorAll('script'));
+                    scripts.forEach(function (oldScript) {
+                        var newScript = document.createElement('script');
+                        for (var i = 0; i < oldScript.attributes.length; i++) {
+                            var attr = oldScript.attributes[i];
+                            newScript.setAttribute(attr.name, attr.value);
+                        }
+                        if (pageCspNonce) {
+                            newScript.setAttribute('nonce', pageCspNonce);
+                        }
+                        if (oldScript.textContent) {
+                            newScript.textContent = oldScript.textContent;
+                        }
+                        oldScript.parentNode.replaceChild(newScript, oldScript);
+                    });
+                } finally {
+                    document.addEventListener = origAddEventListener;
+                }
+
+                deferredDomReady.forEach(function (fn) {
+                    try {
+                        fn.call(document, new Event('DOMContentLoaded'));
+                    } catch (err) {
+                        console.error(err);
+                    }
+                });
+            }
+
+            function updateActiveSidebarLink(targetUrl, explicitLink) {
+                var prevIdx = getActiveIndex();
+                var nextIdx = -1;
+                sidebarLinks.forEach(function (link, idx) {
+                    link.classList.remove('active');
+                    if (explicitLink ? link === explicitLink : link.href === targetUrl) {
+                        link.classList.add('active');
+                        nextIdx = idx;
+                    }
+                });
+                if (nextIdx === -1) {
+                    var targetPath = new URL(targetUrl, window.location.origin).pathname;
+                    sidebarLinks.forEach(function (link, idx) {
+                        if (nextIdx === -1 && new URL(link.href, window.location.origin).pathname === targetPath) {
+                            link.classList.add('active');
+                            nextIdx = idx;
+                        }
+                    });
+                }
+                var dir = 1;
+                if (prevIdx !== -1 && nextIdx !== -1) {
+                    dir = nextIdx < prevIdx ? -1 : 1;
+                }
+                try {
+                    if (nextIdx !== -1) {
+                        sessionStorage.setItem('cms_nav_idx', String(nextIdx));
+                    }
+                } catch (err) {}
+                return dir;
+            }
+
+            function replayMainAnimation(dir) {
+                if (!mainEl) {
+                    return;
+                }
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    return;
+                }
+                document.documentElement.style.setProperty('--cms-enter-y', (dir * 18) + 'px');
+                mainEl.style.animation = 'none';
+                void mainEl.offsetWidth;
+                mainEl.style.animation = '';
+            }
+
+            function fetchPageHtml(url, signal) {
+                var cached = pageCache.get(url);
+                if (cached && Date.now() - cached.time < 15000) {
+                    return Promise.resolve(cached.html);
+                }
+                return fetch(url, {
+                    method: 'GET',
+                    credentials: 'same-origin',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    signal: signal
+                }).then(function (res) {
+                    if (!res.ok || res.redirected && new URL(res.url).pathname.indexOf('login') !== -1) {
+                        throw new Error('Fallback to full navigation');
+                    }
+                    return res.text().then(function (html) {
+                        pageCache.set(url, { html: html, time: Date.now() });
+                        return html;
+                    });
+                });
+            }
+
+            function navigateSpa(url, opts) {
+                opts = opts || {};
+                if (activeNavController) {
+                    activeNavController.abort();
+                }
+                activeNavController = typeof AbortController === 'function' ? new AbortController() : null;
+
+                var dir = updateActiveSidebarLink(url, opts.clickedLink || null);
+                if (sidebar && backdrop) {
+                    sidebar.classList.remove('open');
+                    backdrop.classList.remove('open');
+                }
+
+                fetchPageHtml(url, activeNavController ? activeNavController.signal : undefined)
+                    .then(function (html) {
+                        var doc = new DOMParser().parseFromString(html, 'text/html');
+                        var nextMain = doc.querySelector('.admin-main');
+                        if (!nextMain || !mainEl) {
+                            window.location.href = url;
+                            return;
+                        }
+
+                        document.title = doc.title || document.title;
+                        document.querySelectorAll('body > [data-cms-portal], body > #tpBackdrop').forEach(function (el) {
+                            el.remove();
+                        });
+                        syncHeadExtras(doc);
+
+                        mainEl.innerHTML = nextMain.innerHTML;
+                        runScriptsInContainer(mainEl);
+
+                        var currentExtraScripts = document.getElementById('cmsExtraScripts');
+                        var nextExtraScripts = doc.getElementById('cmsExtraScripts');
+                        if (currentExtraScripts && nextExtraScripts) {
+                            currentExtraScripts.innerHTML = nextExtraScripts.innerHTML;
+                            runScriptsInContainer(currentExtraScripts);
+                        }
+
+                        if (!opts.isPopState) {
+                            window.history.pushState({ cmsUrl: url }, '', url);
+                        }
+
+                        if (window.__cmsLenis && typeof window.__cmsLenis.scrollTo === 'function') {
+                            window.__cmsLenis.scrollTo(0, { immediate: true });
+                        } else {
+                            window.scrollTo(0, 0);
+                        }
+
+                        replayMainAnimation(dir);
+                    })
+                    .catch(function (err) {
+                        if (err && err.name === 'AbortError') {
+                            return;
+                        }
+                        window.location.href = url;
+                    });
+            }
+
+            sidebarLinks.forEach(function (link) {
+                link.addEventListener('pointerenter', function () {
+                    var href = link.href;
+                    if (!href || new URL(href, window.location.origin).origin !== window.location.origin) {
+                        return;
+                    }
+                    fetchPageHtml(href).catch(function () {});
+                });
+
+                link.addEventListener('click', function (e) {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === '_blank') {
+                        return;
+                    }
+                    var href = link.href;
+                    if (!href || link.getAttribute('href') === '#') {
+                        return;
+                    }
+                    if (new URL(href, window.location.origin).origin !== window.location.origin) {
+                        return;
+                    }
+                    e.preventDefault();
+                    if (href === window.location.href) {
+                        if (sidebar && backdrop) {
+                            sidebar.classList.remove('open');
+                            backdrop.classList.remove('open');
+                        }
+                        return;
+                    }
+                    navigateSpa(href, { clickedLink: link });
+                });
+            });
+
+            window.addEventListener('popstate', function () {
+                navigateSpa(window.location.href, { isPopState: true });
+            });
+
             if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 return;
             }
@@ -1143,31 +1617,11 @@
                 }
                 requestAnimationFrame(raf);
             }
-
-            if (typeof window.gsap !== 'undefined') {
-                if (typeof window.ScrollTrigger !== 'undefined') {
-                    window.gsap.registerPlugin(window.ScrollTrigger);
-                }
-                window.gsap.from('.page-title, .page-subtitle, .edit-topbar', {
-                    y: 10,
-                    opacity: 0,
-                    duration: 0.45,
-                    stagger: 0.05,
-                    ease: 'power2.out',
-                    clearProps: 'transform,opacity'
-                });
-                window.gsap.from('.stat-card, .editor-card, .cms-alert', {
-                    y: 14,
-                    opacity: 0,
-                    duration: 0.45,
-                    stagger: 0.06,
-                    ease: 'power2.out',
-                    clearProps: 'transform,opacity'
-                });
-            }
         })();
     </script>
 
-    @yield('extraScripts')
+    <div id="cmsExtraScripts">
+        @yield('extraScripts')
+    </div>
 </body>
 </html>
